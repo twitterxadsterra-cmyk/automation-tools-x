@@ -13,39 +13,49 @@
   --bg:#f4f8fd; --card:#ffffff; --ink:#0f2233; --muted:#5b7285; --line:#e2edf5;
   --sky:#0ea5e9; --sky-d:#0284c7; --violet:#6366f1; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
   --grad:linear-gradient(135deg,#0ea5e9,#6366f1);
-  --shadow:0 10px 30px rgba(2,132,199,.10),0 2px 6px rgba(15,34,51,.05);
-  --r:20px;
+  --shadow:0 4px 14px rgba(2,132,199,.07),0 1px 3px rgba(15,34,51,.05);
+  --r:14px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;font-size:14.5px;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif}
-button,[role="button"],select,summary,input:not([type=checkbox]),textarea{min-height:40px}
-input,textarea,select{font:inherit;font-size:15px;width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fbfdff;color:var(--ink);outline:none}
+button,[role="button"],select,summary,input:not([type=checkbox]),textarea{min-height:38px}
+input,textarea,select{font:inherit;font-size:14.5px;width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fbfdff;color:var(--ink);outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.15)}
 textarea{resize:vertical}
-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:11px 0 4px}
 label:first-child{margin-top:0}
-.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 110px}
-.hero{background:var(--grad);border-radius:26px;padding:24px 20px;color:#fff;box-shadow:0 16px 36px rgba(2,132,199,.28)}
-.hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
-.hero p{margin:6px 0 0;opacity:.92;font-size:15px}
-.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 96px}
+.pvbox{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;margin-top:12px}
+.pvtext{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.55;margin-top:5px}
+.ccount{font-size:12.5px;font-weight:700;color:var(--muted)}
+.ccount.over{color:var(--red)}
+.dupwarn{display:none;background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;border-radius:11px;padding:9px 12px;font-size:13px;font-weight:600;margin-top:10px;line-height:1.55}
+.dupwarn.show{display:block}
+.calday{font-size:12.5px;font-weight:800;color:var(--sky-d);margin:16px 0 2px;text-transform:uppercase;letter-spacing:.05em}
+.calday:first-child{margin-top:4px}
+.keywrap{position:relative}
+.keywrap input{padding-right:70px}
+.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--sky-d);font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:30px;padding:4px 8px}
 .side{display:none}
 @media(min-width:1024px){
-  .side{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:252px;background:#fff;border-right:1px solid var(--line);padding:22px 14px;z-index:30;overflow-y:auto}
-  .wrap{margin-left:252px}
+  .side{display:flex;flex-direction:column;gap:1px;position:fixed;left:0;top:0;bottom:0;width:218px;background:#fff;border-right:1px solid var(--line);padding:14px 10px;z-index:30;overflow-y:auto}
+  .wrap{margin-left:218px}
   .bottomnav{display:none!important}
 }
-.side .grp{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 10px 6px}
-.side .grp:first-child{margin-top:0}
-.snav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:transparent;color:var(--muted);border-radius:13px;padding:11px 12px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px}
+.brand{display:flex;align-items:center;gap:9px;padding:2px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:11.5px;flex:0 0 auto}
+.brand .bt{font-weight:800;font-size:14px;letter-spacing:-.01em;line-height:1.15}
+.brand .bs{font-size:11px;color:var(--muted);font-weight:600}
+.side .grp{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 8px 4px}
+.snav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:none;background:transparent;color:var(--muted);border-radius:10px;padding:8px 10px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;min-height:36px}
+.snav svg{flex:0 0 auto;opacity:.8}
 .snav:hover{background:#eef6fc;color:var(--ink)}
-.snav.on{background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(2,132,199,.22)}
-.snav .dot{width:8px;height:8px;border-radius:99px;background:currentColor;opacity:.55;flex:0 0 auto}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 6px)}
-.bnav{flex:1;border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:11.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:12px;min-height:52px}
+.snav.on{background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(2,132,199,.20)}
+.snav .dot{width:7px;height:7px;border-radius:99px;background:currentColor;opacity:.55;flex:0 0 auto}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:4px 4px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 4px)}
+.bnav{flex:1;border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:10.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border-radius:10px;min-height:47px}
 .bnav.on{color:var(--sky-d);background:#eef6fc}
 .sheet{position:fixed;inset:0;background:rgba(15,34,51,.45);z-index:55;display:none}
 .sheet.open{display:block}
@@ -53,8 +63,8 @@ label:first-child{margin-top:0}
 .sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .sheet-grid .snav{border:1.5px solid var(--line);background:#fbfdff;color:var(--ink)}
 .seg{display:flex;gap:8px}
-.seg button{flex:1;border:1.5px solid var(--line);background:#fbfdff;color:var(--muted);border-radius:14px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}
-.seg button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(2,132,199,.22)}
+.seg button{flex:1;border:1.5px solid var(--line);background:#fbfdff;color:var(--muted);border-radius:11px;padding:10px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:42px}
+.seg button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(2,132,199,.20)}
 .ai-status{border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:600;margin-top:12px;display:none;line-height:1.55}
 .ai-status.show{display:block}
 .ai-status.err{background:#fef2f2;color:#b91c1c;border:1.5px solid #fecaca}
@@ -65,25 +75,24 @@ label:first-child{margin-top:0}
 .kwchip{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;color:#5b21b6}
 section.page{display:none}
 section.page.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:14px 0}
-.card h2{margin:0 0 2px;font-size:19px}
-.card h3{margin:0 0 2px;font-size:16px}
-.sub{color:var(--muted);font-size:13.5px;margin:0 0 6px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
-@media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>.card{margin:0}}
-.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
-.stat .n{font-family:"Plus Jakarta Sans";font-size:28px;font-weight:800}
-.stat .l{color:var(--muted);font-size:13px;font-weight:600}
-.stat .bar{height:5px;border-radius:99px;background:var(--grad);margin-top:10px;opacity:.85}
-.btn{border:none;border-radius:14px;padding:11px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(2,132,199,.22);min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 16px;margin:12px 0}
+.card h2{margin:0 0 2px;font-size:16.5px}
+.card h3{margin:0 0 2px;font-size:15px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2>.card{margin:0}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat .n{font-family:"Plus Jakarta Sans";font-size:22px;font-weight:800}
+.stat .l{color:var(--muted);font-size:12.5px;font-weight:600}
+.btn{border:none;border-radius:11px;padding:9px 15px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(2,132,199,.20);min-height:40px}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:#eef6fc;color:var(--sky-d);box-shadow:none;border:1.5px solid var(--line)}
 .btn.danger{background:#fef2f2;color:var(--red);box-shadow:none;border:1.5px solid #fecaca}
 .btn.sm{padding:7px 13px;min-height:38px;font-size:13.5px;border-radius:11px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}
-.item{border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:10px;background:#fbfdff}
-.item .t{font-weight:700;font-size:15.5px;word-break:break-word}
+.item{border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;margin-top:9px;background:#fbfdff}
+.item .t{font-weight:700;font-size:14.5px;word-break:break-word}
 .item .m{color:var(--muted);font-size:13px;word-break:break-all}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
 .p-ready{background:#ecfdf5;color:#047857}.p-testing{background:#fffbeb;color:#b45309}
@@ -101,13 +110,13 @@ section.page.on{display:block}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:#0f2233;color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;font-size:14.5px;box-shadow:0 14px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{opacity:1}
 .kit{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:10px;background:#fbfdff}
-.kit .ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:12px}
+.kit .ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:11px}
 code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 .small{font-size:13px;color:var(--muted)}
 .mt{margin-top:14px}
 .guide{font-family:"Hind Siliguri",sans-serif}
-.guide h2{font-family:"Hind Siliguri",sans-serif;font-size:19px}
-.guide p,.guide li{font-size:15px;line-height:1.75;color:#27455c}
+.guide h2{font-family:"Hind Siliguri",sans-serif;font-size:16.5px}
+.guide p,.guide li{font-size:14.5px;line-height:1.7;color:#27455c}
 .guide ul{margin:6px 0 0;padding-left:20px}
 .guide li{margin-top:3px}
 .guide .gt{font-weight:700;color:var(--ink)}
@@ -115,7 +124,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 .fast-card{max-width:720px;margin:10px auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px 18px}
 .fast-progress-track{height:10px;background:#eef6fc;border-radius:99px;overflow:hidden;margin-top:10px}
 .fast-progress-fill{height:100%;background:var(--grad);border-radius:99px;transition:width .3s ease}
-.fast-account{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:14px 0 2px;word-break:break-word}
+.fast-account{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:12px 0 2px;word-break:break-word}
 .fast-text{white-space:pre-wrap;word-break:break-word;background:#fbfdff;border:1.5px solid var(--line);border-radius:16px;padding:16px;font-size:16px;line-height:1.6;margin-top:14px}
 .fast-actions{display:grid;gap:10px;margin-top:18px}
 @media(min-width:640px){.fast-actions{grid-template-columns:1fr 1fr}.fast-actions .full{grid-column:1/-1}}
@@ -123,25 +132,23 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 </head>
 <body>
 <aside class="side">
+  <div class="brand"><div class="mark">AT</div><div><div class="bt">Automation Tools</div><div class="bs">GitHub Edition</div></div></div>
   <div class="grp">Create</div>
-  <button class="snav on" data-p="dash"><span class="dot"></span>Command Center</button>
-  <button class="snav" data-p="onepost"><span class="dot"></span>One Post → All</button>
-  <button class="snav" data-p="ai"><span class="dot"></span>AI Studio</button>
-  <button class="snav" data-p="studio"><span class="dot"></span>Content Studio</button>
-  <button class="snav" data-p="queue"><span class="dot"></span>Posting Queue</button>
+  <button class="snav on" data-p="dash"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Command Center</button>
+  <button class="snav" data-p="onepost"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>One Post → All</button>
+  <button class="snav" data-p="ai"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI Studio</button>
+  <button class="snav" data-p="studio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Templates</button>
+  <button class="snav" data-p="queue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>Posting Queue</button>
+  <button class="snav" data-p="calendar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
   <div class="grp">Manage</div>
-  <button class="snav" data-p="accounts"><span class="dot"></span>Accounts</button>
-  <button class="snav" data-p="links"><span class="dot"></span>Links</button>
-  <button class="snav" data-p="analytics"><span class="dot"></span>Analytics</button>
-  <button class="snav" data-p="logs"><span class="dot"></span>Logs</button>
-  <button class="snav" data-p="settings"><span class="dot"></span>Settings · Guide</button>
+  <button class="snav" data-p="accounts"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.2 6.5-5.2s5.9 1.8 6.5 5.2"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18.6 15.2c1.6.7 2.6 2.2 2.9 4.3"/></svg>Accounts</button>
+  <button class="snav" data-p="links"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Links</button>
+  <button class="snav" data-p="analytics"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V11M10 20V4M16 20v-6M2.5 20h19"/></svg>Analytics</button>
+  <button class="snav" data-p="logs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>Logs</button>
+  <div class="grp">System</div>
+  <button class="snav" data-p="settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33 1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82 1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings · Guide</button>
 </aside>
 <div class="wrap">
-  <header class="hero">
-    <h1>Automation Tools</h1>
-    <p>GitHub Edition — manage every account's content, posting queue and numbers from one fast dashboard.</p>
-    <div class="chips"><span class="chip">Multi-Account</span><span class="chip">One Post → All Accounts</span><span class="chip">AI Suggestions</span><span class="chip">GitHub Pages + Actions Ready</span></div>
-  </header>
 
   <!-- DASHBOARD -->
   <section class="page on" id="p-dash">
@@ -153,7 +160,10 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <button class="btn" onclick="go('onepost')">+ One Post → All Accounts</button>
         <button class="btn" onclick="startFastMode()">Start Fast Manual Mode</button>
         <button class="btn ghost" onclick="go('ai')">AI Studio</button>
+        <button class="btn ghost" onclick="go('studio')">Templates</button>
+        <button class="btn ghost" onclick="go('calendar')">Calendar</button>
         <button class="btn ghost" onclick="go('accounts')">Add Accounts</button>
+        <button class="btn ghost" onclick="copyAllQueue()">Copy All Pending</button>
         <button class="btn ghost" onclick="exportQueue()">Download queue.json</button>
       </div>
     </div>
@@ -182,8 +192,8 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       </div>
       <div class="card">
         <h2>Bulk Add</h2>
-        <p class="sub">Paste one handle per line — one click adds them all.</p>
-        <label>Handles (one per line)</label>
+        <p class="sub">Paste handles — one per line, or separated by commas — one click adds them all. Duplicates are skipped automatically.</p>
+        <label>Handles (one per line or comma-separated)</label>
         <textarea id="aBulk" rows="6" placeholder="@acc1&#10;@acc2&#10;@acc3"></textarea>
         <label>Category for all of them</label>
         <input id="aBulkCat" placeholder="e.g. News">
@@ -199,21 +209,32 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
   <!-- STUDIO -->
   <section class="page" id="p-studio">
     <div class="card">
-      <h2>Content Studio</h2>
-      <p class="sub">Prepare captions once, save them, and send any saved content into One Post → All Accounts whenever you need it.</p>
+      <h2>Template Library</h2>
+      <p class="sub">Save captions once as reusable templates, then send any template into One Post → All Accounts whenever you need it — no retyping.</p>
       <label>Title</label>
-      <input id="cTitle" placeholder="Name of this content">
+      <input id="cTitle" placeholder="Name of this template">
       <label>Caption</label>
-      <textarea id="cCaption" rows="3" placeholder="Write the post text..."></textarea>
+      <textarea id="cCaption" rows="3" placeholder="Write the post text..." oninput="updStudioCount()"></textarea>
+      <div class="row between" style="margin-top:4px"><span class="small">Links count as 23 characters, like on X.</span><span class="ccount" id="cCount">0 / 280</span></div>
       <label>Link</label>
-      <input id="cLink" placeholder="https://...">
+      <input id="cLink" placeholder="https://..." oninput="updStudioCount()">
       <label>Hashtags</label>
-      <input id="cTags" placeholder="#viral #news">
-      <button class="btn mt" style="width:100%" onclick="addContent()">Save Content</button>
+      <input id="cTags" placeholder="#viral #news" oninput="updStudioCount()">
+      <button class="btn mt" style="width:100%" onclick="addContent()">Save Template</button>
     </div>
     <div class="card">
-      <h2>Saved Content</h2>
+      <h2>Saved Templates</h2>
       <div id="contentList"></div>
+    </div>
+    <div class="card">
+      <h2>Hashtag Bank</h2>
+      <p class="sub">Keep your best-performing hashtag sets here. "Use in One Post" drops a set straight into the hashtag field; Copy works anywhere.</p>
+      <label>Set name</label>
+      <input id="hbName" placeholder="e.g. News core tags">
+      <label>Hashtags</label>
+      <input id="hbTags" placeholder="#news #viral #trending">
+      <button class="btn mt" style="width:100%" onclick="addTagSet()">Save Hashtag Set</button>
+      <div id="tagBankList"></div>
     </div>
   </section>
 
@@ -221,7 +242,9 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
   <section class="page" id="p-ai">
     <div class="card">
       <h2>AI Studio — Captions, Keywords &amp; Hashtags</h2>
-      <p class="sub">Get caption ideas, hooks, keywords and hashtag sets for any topic. You use your <b>own</b> API key — it is stored only in this browser, never in the code, the repo, or backups.</p>
+      <p class="sub">Get caption ideas, hooks, keywords and hashtag sets for any topic, powered by your own Groq or Gemini key from the Secret Vault below.</p>
+      <h3 style="margin-top:14px">Secret Vault — API Keys</h3>
+      <p class="sub">Your Groq and Gemini keys live in this vault, masked. They are stored <b>only in this browser</b> (localStorage) — never in the code, the repo, exports or backups — and are sent only to Groq or Google when you press Generate. GitHub Secrets are a separate thing, used only by the optional Actions workflow under Settings; this page cannot and does not put keys there.</p>
       <label>AI Provider</label>
       <div class="seg">
         <button id="provGroq" class="on" onclick="setAiProvider('groq')">Groq — Fastest</button>
@@ -230,10 +253,10 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <p class="small" id="aiProvNote" style="margin-top:10px;line-height:1.6"><b>Groq</b> answers in about a second — best for speed and bulk ideas. <b>Gemini</b> is a little slower but usually writes noticeably better Bangla. Both use the latest models with automatic fallback: if one model is busy or rate-limited, the next model in the chain tries automatically.</p>
       <div class="grid2" style="margin-top:6px">
         <div><label>Key label</label><input id="aiKeyLabel" placeholder="e.g. My main key"></div>
-        <div><label>API key for the selected provider</label><input id="aiKeyVal" type="password" placeholder="Paste your API key" autocomplete="off"></div>
+        <div><label>API key for the selected provider</label><div class="keywrap"><input id="aiKeyVal" type="password" placeholder="Paste your API key" autocomplete="off"><button type="button" class="eye" id="aiKeyEye" onclick="toggleKeyVis()">Show</button></div></div>
       </div>
-      <button class="btn mt" style="width:100%" onclick="addAiKey()">Save Key</button>
-      <p class="small" style="margin-top:10px;line-height:1.6">You can save several keys (for example, a personal and a backup key) and choose which one is active. If the active key turns out to be invalid, the next saved key is tried automatically. Keys are <b>never</b> rotated to dodge quota or rate limits — when quota runs out, you wait or upgrade with the provider.</p>
+      <button class="btn mt" style="width:100%" onclick="addAiKey()">Save Key to Vault</button>
+      <p class="small" style="margin-top:10px;line-height:1.6">Saved keys stay masked — tap Show on a key only when you need to check it. You can save several keys (for example, a personal and a backup key) and choose which one is active. If the active key turns out to be invalid, the next saved key is tried automatically. Keys are <b>never</b> rotated to dodge quota or rate limits — when quota runs out, you wait or upgrade with the provider.</p>
       <div id="aiKeyList"></div>
     </div>
     <div class="card">
@@ -263,11 +286,17 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <h2>One Post → All Accounts</h2>
       <p class="sub">Prepare one post and create a queue entry for every selected account with a single click. At posting time each entry opens on X's official compose page — the final Post tap is always yours.</p>
       <label>Caption</label>
-      <textarea id="oCaption" rows="3" placeholder="Write the post text..."></textarea>
+      <textarea id="oCaption" rows="3" placeholder="Write the post text..." oninput="updPreview()"></textarea>
       <label>Link</label>
-      <input id="oLink" placeholder="https://...">
+      <input id="oLink" placeholder="https://..." oninput="updPreview()">
       <label>Hashtags</label>
-      <input id="oTags" placeholder="#viral #news">
+      <input id="oTags" placeholder="#viral #news" oninput="updPreview()">
+      <div class="pvbox">
+        <div class="row between"><span style="font-weight:800;font-size:13px">Post Preview</span><span class="ccount" id="oCount">0 / 280</span></div>
+        <div class="pvtext" id="oPreview" style="color:var(--muted)">Your post will appear here…</div>
+        <div class="small" style="margin-top:6px">Character count follows X's rule: a link counts as 23 characters.</div>
+      </div>
+      <div class="dupwarn" id="oDup"></div>
       <label>Schedule Time</label>
       <input id="oTime" type="datetime-local">
       <label class="switch"><input type="checkbox" id="oVary"> Slightly change the hashtag order for each account</label>
@@ -291,11 +320,25 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <p class="sub">"Open in X" opens the official compose page with the text already filled in — you press Post yourself.</p>
       <button class="btn" style="width:100%;margin-top:16px;font-size:16px;padding:15px 18px;min-height:54px" onclick="startFastMode()">Start Fast Manual Mode</button>
       <p class="sub" style="margin-top:8px;text-align:center">Post pending items one by one, fast — no API needed. You still press Post on X yourself.</p>
+      <div class="grid2" style="margin-top:14px">
+        <div><label>Search queue</label><input id="qSearch" placeholder="Search text or @account" oninput="renderQueue()"></div>
+        <div><label>Show</label><select id="qFilter" onchange="renderQueue()"><option value="all">All entries</option><option value="Pending">Pending only</option><option value="Done">Done only</option></select></div>
+      </div>
       <div class="row mt">
         <button class="btn" onclick="exportQueue()">Download queue.json (for GitHub Actions)</button>
+        <button class="btn ghost" onclick="copyAllQueue()">Copy All Pending</button>
         <button class="btn ghost" onclick="clearDone()">Clear Done</button>
       </div>
       <div id="queueList"></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="page" id="p-calendar">
+    <div class="card">
+      <h2>Content Calendar</h2>
+      <p class="sub">Every queued post grouped by its scheduled date — what goes out, to which account, and when.</p>
+      <div id="calList"></div>
     </div>
   </section>
 
@@ -364,7 +407,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     </div>
     <div class="card">
       <h2>What This Tool Does Not Do</h2>
-      <p class="small" style="font-size:14px;line-height:1.7">This tool never posts by itself, never auto-likes, comments, follows or messages, uses no proxies or anti-detect browsers, and does not cloak links. Every post opens on X's official page and you confirm it yourself — that is what keeps accounts safe. The GitHub Actions template is for the official API route only. AI Studio works only when you press Generate: your own API key goes straight from your browser to Groq or Google, keys are stored only in this browser, and they are never included in backups or the repo.</p>
+      <p class="small" style="font-size:14px;line-height:1.7">This tool never posts by itself, never auto-likes, comments, follows or messages, uses no proxies or anti-detect browsers, and does not cloak links. There is no cookie-based posting: the tool never asks for, stores or uses X cookies, passwords or session tokens — a tool that posts with your cookie is posting with your login session, which is exactly how accounts get flagged and banned. Posting stays manual through Fast Manual Mode (you press Post on X) or the official-API queue export. Every post opens on X's official page and you confirm it yourself — that is what keeps accounts safe. The GitHub Actions template is for the official API route only. AI Studio works only when you press Generate: your own API key goes straight from your browser to Groq or Google, keys are stored only in this browser, and they are never included in backups or the repo.</p>
     </div>
 
     <div class="card guide">
@@ -380,6 +423,8 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <li><span class="gt">Ready অ্যাকাউন্ট</span> — পোস্ট করার জন্য প্রস্তুত অ্যাকাউন্টের সংখ্যা।</li>
         <li><span class="gt">Pending Queue</span> — কয়টা পোস্ট অপেক্ষা করছে।</li>
         <li><span class="gt">Posted / Done</span> — কয়টা পোস্ট শেষ হয়েছে।</li>
+        <li><span class="gt">Due Today</span> — আজকের তারিখে কয়টা পোস্ট যাওয়ার কথা।</li>
+        <li><span class="gt">Saved Templates</span> — Template Library-তে কয়টা টেমপ্লেট সেভ আছে।</li>
         <li><span class="gt">Clicks ও Earnings</span> — Analytics-এ লেখা হিসাব থেকে মোট যোগফল।</li>
       </ul>
     </div>
@@ -395,8 +440,8 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     </div>
 
     <div class="card guide">
-      <h2>৩. Content Studio (কনটেন্ট সাজানো)</h2>
-      <p>ভালো ক্যাপশন একবার লিখে সেভ করে রাখুন — শিরোনাম, ক্যাপশন, লিংক আর হ্যাশট্যাগসহ। পরে যেকোনো সেভ করা কনটেন্টে <b>"One Post-এ পাঠান"</b> চাপলেই সেটা One Post পেজে বসে যাবে, আবার টাইপ করতে হবে না। কপি বাটনে পুরো লেখাটা কপি হয়।</p>
+      <h2>৩. Template Library (টেমপ্লেট সাজানো)</h2>
+      <p>ভালো ক্যাপশন একবার লিখে টেমপ্লেট হিসেবে সেভ করে রাখুন — শিরোনাম, ক্যাপশন, লিংক আর হ্যাশট্যাগসহ। লেখার সময় নিচে লাইভ ক্যারেক্টার কাউন্ট দেখা যায় (সীমা ২৮০, লিংক ২৩ ক্যারেক্টার হিসেবে ধরা হয়)। পরে যেকোনো সেভ করা টেমপ্লেটে <b>"One Post-এ পাঠান"</b> চাপলেই সেটা One Post পেজে বসে যাবে, আবার টাইপ করতে হবে না। কপি বাটনে পুরো লেখাটা কপি হয়।</p>
     </div>
 
     <div class="card guide">
@@ -444,9 +489,29 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <li><span class="gt">এক key-তে ২-৩ মডেল:</span> প্রতিটা provider-এর latest মডেলগুলো চেইন আকারে সাজানো — Groq: openai/gpt-oss-20b → qwen/qwen3.8-27b → openai/gpt-oss-120b; Gemini: gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite। একটা মডেল busy বা rate-limit হলে পরেরটা নিজে নিজে চেষ্টা করে — এতে এক key-তেই বেশি কাজ পাওয়া যায়।</li>
         <li><span class="gt">Multiple key:</span> label দিয়ে একাধিক key সেভ করা যায়, যেকোনোটা Active বেছে নেওয়া যায়। Active key invalid হলে পরের সেভ করা key নিজে নিজে চেষ্টা করবে। কিন্তু <b>quota/rate limit এড়াতে key ঘোরানো হয় না</b> — quota শেষ হলে অপেক্ষা করতে হবে বা provider-এর প্ল্যান বাড়াতে হবে।</li>
         <li><span class="gt">কোন #tag কোথায়:</span> আউটপুটে তিন সেট আসে — <b>Small reach</b> (niche, প্রতিযোগিতা কম — নতুন পেজের জন্য সেরা), <b>Medium reach</b> (মাঝারি), <b>Large reach</b> (বড়, reach বেশি কিন্তু ডুবে যাওয়ার ঝুঁকিও বেশি)। সবগুলো একসাথে না বসিয়ে প্রতিটা সেট থেকে ১-২টা করে মিশিয়ে নিন। কিওয়ার্ডগুলো হ্যাশট্যাগ হিসেবে নয় — ক্যাপশন, টাইটেল আর রিপ্লাইয়ের ভেতরে স্বাভাবিকভাবে ব্যবহারের জন্য।</li>
-        <li><span class="gt">বাটনগুলো:</span> পছন্দের ক্যাপশনে <b>Send to One Post</b> চাপলে সেটা সরাসরি One Post পেজে বসে যায়, <b>Save to Studio</b> চাপলে Content Studio-তে সেভ থাকে, আর <b>Copy</b> দিয়ে যেকোনো অংশ কপি করা যায়।</li>
+        <li><span class="gt">বাটনগুলো:</span> পছন্দের ক্যাপশনে <b>Send to One Post</b> চাপলে সেটা সরাসরি One Post পেজে বসে যায়, <b>Save as Template</b> চাপলে Template Library-তে টেমপ্লেট হিসেবে সেভ থাকে, আর <b>Copy</b> দিয়ে যেকোনো অংশ কপি করা যায়।</li>
+        <li><span class="gt">Secret Vault:</span> key-গুলো AI Studio পেজের Secret Vault অংশে থাকে — সবসময় ঢাকা (masked) অবস্থায় দেখায়, দরকার হলে Show চেপে দেখা যায়। Vault মানে শুধু এই ব্রাউজারের ভেতরের জায়গা — key কোডে, repo-তে বা Backup ফাইলে কখনো যায় না। GitHub Secrets আলাদা জিনিস, ওটা শুধু Actions workflow-এর জন্য repo-র Settings-এ বসাতে হয়; এই পেজ থেকে সেখানে কিছু পাঠানো যায় না।</li>
         <li><span class="gt">Key-এর নিরাপত্তা:</span> আপনার AI key শুধু এই ব্রাউজারেই থাকে — কোডে, repo-তে বা Backup ফাইলে কখনো যায় না। Generate চাপলেই key সরাসরি Groq/Google-এর কাছে যায়, মাঝখানে অন্য কোনো server নেই। Key কাউকে শেয়ার করবেন না; ফাঁস হলে provider-এর সাইট থেকে সঙ্গে সঙ্গে delete করে নতুন বানান।</li>
         <li><span class="gt">সতর্কতা:</span> AI মাঝে মাঝে ভুল বা বানানো তথ্য দিতে পারে — পোস্ট করার আগে নিজে পড়ে যাচাই করুন। এই টুলের prompt-এ মিথ্যা দাবি, বানানো সংখ্যা আর বিভ্রান্তিকর clickbait নিষেধ করা আছে, তবু শেষ যাচাইটা আপনার।</li>
+      </ul>
+    </div>
+
+    <div class="card guide">
+      <h2>৫গ. পোস্ট প্রিভিউ, ক্যারেক্টার কাউন্ট ও ডুপ্লিকেট সতর্কতা</h2>
+      <ul>
+        <li><span class="gt">লাইভ প্রিভিউ:</span> One Post পেজে ক্যাপশন, লিংক বা হ্যাশট্যাগ বদলালেই নিচের প্রিভিউ বাক্সে সঙ্গে সঙ্গে দেখা যায় পোস্টটা ঠিক কেমন হবে।</li>
+        <li><span class="gt">ক্যারেক্টার কাউন্ট:</span> প্রিভিউর পাশে থাকে কত ক্যারেক্টার হলো — সীমা ২৮০, আর X-এর নিয়মে লিংক ধরা হয় ২৩ ক্যারেক্টার। সীমা ছাড়ালে সংখ্যাটা লাল হয়ে যাবে। Template Library-তেও একই কাউন্ট আছে।</li>
+        <li><span class="gt">ডুপ্লিকেট সতর্কতা:</span> হুবহু একই লেখা আগে থেকেই Queue-তে থাকলে হলুদ সতর্কতা আসবে। আর একই অ্যাকাউন্টে একই পোস্ট আবার কিউ করতে গেলে সেটা বাদ দিয়ে জানিয়ে দেওয়া হবে — হুবহু এক পোস্ট বারবার গেলে spam-এর মতো দেখায়, অ্যাকাউন্টের ক্ষতি হয়।</li>
+        <li><span class="gt">Queue সার্চ ও ফিল্টার:</span> Queue পেজে লেখা বা @handle দিয়ে খুঁজুন, Pending আর Done আলাদা করে দেখুন। <b>Copy All Pending</b> চাপলে সব pending পোস্ট (অ্যাকাউন্ট ও সময়সহ) একসাথে কপি হয়ে যায়।</li>
+      </ul>
+    </div>
+
+    <div class="card guide">
+      <h2>৫ঘ. Hashtag Bank ও Content Calendar</h2>
+      <ul>
+        <li><span class="gt">Hashtag Bank:</span> Templates পেজে থাকে — যেসব হ্যাশট্যাগ সেট ভালো কাজ করে, নাম দিয়ে সেভ করে রাখুন। <b>Use in One Post</b> চাপলেই সেটটা সরাসরি One Post-এর হ্যাশট্যাগ ঘরে বসে যায়, Copy দিয়ে যেকোনো জায়গায় ব্যবহার করা যায়।</li>
+        <li><span class="gt">Content Calendar:</span> বাম মেনুর Calendar পেজে Queue-র সব পোস্ট তারিখ অনুযায়ী সাজানো থাকে — কোন দিনে কোন অ্যাকাউন্টে কী পোস্ট যাবে, এক নজরে পরিকল্পনা দেখা যায়।</li>
+        <li><span class="gt">Bulk Add-এ কমা:</span> অ্যাকাউন্টের handle এখন প্রতি লাইনে একটা করে ছাড়াও কমা দিয়ে আলাদা করেও পেস্ট করা যায় — ডুপ্লিকেট থাকলে নিজে নিজে বাদ পড়ে।</li>
       </ul>
     </div>
 
@@ -551,7 +616,8 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     <div class="row between"><h3 style="margin:0">All Sections</h3><button class="btn ghost sm" onclick="closeMore()">Close</button></div>
     <div class="sheet-grid">
       <button class="snav" data-p="onepost"><span class="dot"></span>One Post → All</button>
-      <button class="snav" data-p="studio"><span class="dot"></span>Content Studio</button>
+      <button class="snav" data-p="studio"><span class="dot"></span>Templates</button>
+      <button class="snav" data-p="calendar"><span class="dot"></span>Calendar</button>
       <button class="snav" data-p="links"><span class="dot"></span>Links</button>
       <button class="snav" data-p="analytics"><span class="dot"></span>Analytics</button>
       <button class="snav" data-p="logs"><span class="dot"></span>Logs</button>
@@ -564,7 +630,10 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 <script>
 var KEY='atg_github_v1';
 var D=load();
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.accounts)return d;}catch(e){}return{accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[]};}
+function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+if(!d||!d.accounts)d={};
+['accounts','contents','queue','links','analytics','logs','tagbank'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
+return d;}
 function save(){localStorage.setItem(KEY,JSON.stringify(D));}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -599,7 +668,7 @@ function addAccount(){
   document.getElementById('aHandle').value='';document.getElementById('aNote').value='';
 }
 function bulkAccounts(){
-  var lines=document.getElementById('aBulk').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  var lines=document.getElementById('aBulk').value.split(/[\n,;]+/).map(function(s){return s.trim();}).filter(Boolean);
   if(!lines.length){toast('Paste the handles first');return;}
   var cat=document.getElementById('aBulkCat').value.trim(),added=0;
   lines.forEach(function(h){if(h[0]!=='@')h='@'+h;if(!D.accounts.some(function(a){return a.handle.toLowerCase()===h.toLowerCase();})){D.accounts.push({id:uid(),handle:h,cat:cat,status:'Ready',note:''});added++;}});
@@ -613,14 +682,15 @@ function addContent(){
   var t=document.getElementById('cTitle').value.trim(),c=document.getElementById('cCaption').value.trim();
   if(!t&&!c){toast('Write a title or a caption first');return;}
   D.contents.unshift({id:uid(),title:t,caption:c,link:document.getElementById('cLink').value.trim(),tags:document.getElementById('cTags').value.trim()});
-  log('Content saved: '+(t||c.slice(0,30)));save();render();toast('Content saved');
+  log('Template saved: '+(t||c.slice(0,30)));save();render();toast('Template saved');
   ['cTitle','cCaption','cLink','cTags'].forEach(function(i){document.getElementById(i).value='';});
+  updStudioCount();
 }
 function delContent(id){D.contents=D.contents.filter(function(x){return x.id!==id;});save();render();}
 function useContent(id){
   var x=D.contents.find(function(c){return c.id===id;});if(!x)return;
   document.getElementById('oCaption').value=x.caption;document.getElementById('oLink').value=x.link;document.getElementById('oTags').value=x.tags;
-  go('onepost');toast('Loaded into One Post — now create the queue');
+  updPreview();go('onepost');toast('Loaded into One Post — now create the queue');
 }
 
 /* ONE POST -> ALL */
@@ -632,15 +702,20 @@ function createAllQueue(){
   if(!cap&&!link){toast('Write a caption or a link first');return;}
   var checks=[].slice.call(document.querySelectorAll('#oAccList input[type=checkbox]:checked'));
   if(!checks.length){toast('Select at least one account');return;}
-  var vary=document.getElementById('oVary').checked,stag=document.getElementById('oStagger').checked,made=0;
+  var vary=document.getElementById('oVary').checked,stag=document.getElementById('oStagger').checked,made=0,skipped=0;
   checks.forEach(function(cb,i){
     var base=time?new Date(time).getTime():Date.now();
     if(stag)base+=i*5*60000;
     var tg=vary?rotateTags(tags,i):tags;
-    D.queue.push({id:uid(),account:cb.value,text:fullText(cap,link,tg),at:new Date(base).toISOString(),status:'Pending'});
+    var txt=fullText(cap,link,tg);
+    if(D.queue.some(function(q){return q.account===cb.value&&q.text===txt&&q.status==='Pending';})){skipped++;return;}
+    D.queue.push({id:uid(),account:cb.value,text:txt,at:new Date(base).toISOString(),status:'Pending'});
     made++;
   });
-  log('One Post → queue created for '+made+' accounts');save();render();toast(made+' queue entries created');go('queue');
+  log('One Post → queue created for '+made+' accounts'+(skipped?' ('+skipped+' duplicates skipped)':''));
+  save();render();
+  toast(made+' queue entries created'+(skipped?' · '+skipped+' duplicate'+(skipped===1?'':'s')+' skipped':''));
+  if(made)go('queue');
 }
 
 /* QUEUE */
@@ -651,6 +726,93 @@ function clearDone(){D.queue=D.queue.filter(function(q){return q.status!=='Done'
 function exportQueue(){
   var out=D.queue.filter(function(q){return q.status==='Pending';}).sort(function(a,b){return a.at<b.at?-1:1;}).map(function(q){return{account:q.account,text:q.text,scheduled_at:q.at};});
   dl('queue.json',JSON.stringify(out,null,2),'application/json');toast(out.length+' pending entries exported');
+}
+
+/* PREVIEW + CHARACTER COUNT (X counts a link as 23 characters) */
+function xLen(t){var urls=t.match(/https?:\/\/\S+/g)||[];return t.replace(/https?:\/\/\S+/g,'').length+urls.length*23;}
+function updPreview(){
+  var cap=document.getElementById('oCaption');if(!cap)return;
+  var t=fullText(cap.value.trim(),document.getElementById('oLink').value.trim(),document.getElementById('oTags').value.trim());
+  var pv=document.getElementById('oPreview'),cc=document.getElementById('oCount'),dup=document.getElementById('oDup');
+  pv.textContent=t||'Your post will appear here…';pv.style.color=t?'var(--ink)':'var(--muted)';
+  var n=xLen(t);cc.textContent=n+' / 280';cc.classList.toggle('over',n>280);
+  if(t&&D.queue.some(function(q){return q.text===t;})){
+    dup.textContent='Duplicate warning: this exact post text is already in the queue. Posting identical text everywhere can look like spam — vary the wording or hashtags.';
+    dup.classList.add('show');
+  }else dup.classList.remove('show');
+}
+function updStudioCount(){
+  var cc=document.getElementById('cCount');if(!cc)return;
+  var t=fullText(document.getElementById('cCaption').value.trim(),document.getElementById('cLink').value.trim(),document.getElementById('cTags').value.trim());
+  var n=xLen(t);cc.textContent=n+' / 280';cc.classList.toggle('over',n>280);
+}
+
+/* QUEUE SEARCH / FILTER / COPY ALL */
+function renderQueue(){
+  var el=document.getElementById('queueList');if(!el)return;
+  var sEl=document.getElementById('qSearch'),fEl=document.getElementById('qFilter');
+  var s=sEl?sEl.value.trim().toLowerCase():'',f=fEl?fEl.value:'all';
+  var all=D.queue.slice().sort(function(a,b){return a.at<b.at?-1:1;}).filter(function(q){
+    if(f!=='all'&&q.status!==f)return false;
+    if(s&&q.text.toLowerCase().indexOf(s)<0&&q.account.toLowerCase().indexOf(s)<0)return false;
+    return true;
+  });
+  el.innerHTML=all.length?all.map(function(q){return queueItem(q,false);}).join(''):'<div class="empty">'+(D.queue.length?'No entries match your search or filter.':'The queue is empty.')+'</div>';
+}
+function copyAllQueue(){
+  var pend=D.queue.filter(function(q){return q.status==='Pending';}).sort(function(a,b){return a.at<b.at?-1:1;});
+  if(!pend.length){toast('No pending entries to copy');return;}
+  copyTxt(pend.map(function(q){return q.account+' · '+fmtT(q.at)+'\n'+q.text;}).join('\n\n---\n\n'));
+}
+
+/* HASHTAG BANK */
+function addTagSet(){
+  var n=document.getElementById('hbName').value.trim(),t=document.getElementById('hbTags').value.trim();
+  if(!t){toast('Write the hashtags first');return;}
+  D.tagbank.unshift({id:uid(),name:n||'Hashtag set',tags:t});
+  log('Hashtag set saved: '+(n||t.slice(0,30)));save();render();toast('Hashtag set saved');
+  document.getElementById('hbName').value='';document.getElementById('hbTags').value='';
+}
+function delTagSet(id){D.tagbank=D.tagbank.filter(function(x){return x.id!==id;});save();render();}
+function copyTagSet(id){var x=D.tagbank.find(function(t){return t.id===id;});if(x)copyTxt(x.tags);}
+function useTagSet(id){
+  var x=D.tagbank.find(function(t){return t.id===id;});if(!x)return;
+  document.getElementById('oTags').value=x.tags;updPreview();go('onepost');toast('Hashtags loaded into One Post');
+}
+function renderTagBank(){
+  var el=document.getElementById('tagBankList');if(!el)return;
+  el.innerHTML=D.tagbank.length?D.tagbank.map(function(x){
+    return '<div class="item"><div class="t">'+esc(x.name)+'</div><div class="tagset">'+
+    x.tags.split(/\s+/).filter(Boolean).map(function(t){return '<span class="tagchip">'+esc(t)+'</span>';}).join('')+'</div>'+
+    '<div class="row mt"><button class="btn sm" onclick="useTagSet(\''+x.id+'\')">Use in One Post</button>'+
+    '<button class="btn ghost sm" onclick="copyTagSet(\''+x.id+'\')">Copy</button>'+
+    '<button class="btn danger sm" onclick="delTagSet(\''+x.id+'\')">Delete</button></div></div>';
+  }).join(''):'<div class="empty">No hashtag sets saved yet.</div>';
+}
+
+/* CONTENT CALENDAR — queue grouped by scheduled date */
+function renderCalendar(){
+  var el=document.getElementById('calList');if(!el)return;
+  if(!D.queue.length){el.innerHTML='<div class="empty">Nothing scheduled yet — create posts from One Post → All Accounts.</div>';return;}
+  var groups={},order=[];
+  D.queue.slice().sort(function(a,b){return a.at<b.at?-1:1;}).forEach(function(q){
+    var key=new Date(q.at).toLocaleDateString('en-CA');
+    if(!groups[key]){groups[key]=[];order.push(key);}
+    groups[key].push(q);
+  });
+  el.innerHTML=order.map(function(key){
+    var head=new Date(groups[key][0].at).toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    return '<div class="calday">'+esc(head)+' · '+groups[key].length+' post'+(groups[key].length===1?'':'s')+'</div>'+
+    groups[key].map(function(q){return queueItem(q,true);}).join('');
+  }).join('');
+}
+
+/* SECRET VAULT — show/hide for the key input and saved keys */
+var aiRevealed={};
+function toggleAiReveal(id){aiRevealed[id]=!aiRevealed[id];renderAiKeys();}
+function toggleKeyVis(){
+  var i=document.getElementById('aiKeyVal'),b=document.getElementById('aiKeyEye');
+  var show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show';
 }
 
 /* FAST MANUAL MODE — grouped by account, with a switch reminder between accounts */
@@ -786,8 +948,9 @@ function renderAiKeys(){
   el.innerHTML=aiStore.keys.map(function(x){
     var isActive=aiStore.active[x.provider]===x.id;
     return '<div class="item"><div class="row between"><span class="t">'+esc(x.label)+'</span><span class="pill '+(x.provider==='groq'?'p-pending':'p-testing')+'">'+(x.provider==='groq'?'Groq':'Gemini')+'</span></div>'+
-    '<div class="m">'+esc(maskKey(x.key))+'</div>'+
+    '<div class="m" style="word-break:break-all">'+esc(aiRevealed[x.id]?x.key:maskKey(x.key))+'</div>'+
     '<div class="row mt">'+(isActive?'<span class="pill p-ready">Active</span>':'<button class="btn ghost sm" onclick="useAiKey(\''+x.id+'\')">Use This Key</button>')+
+    '<button class="btn ghost sm" onclick="toggleAiReveal(\''+x.id+'\')">'+(aiRevealed[x.id]?'Hide':'Show')+'</button>'+
     '<button class="btn danger sm" onclick="delAiKey(\''+x.id+'\')">Delete</button></div></div>';
   }).join('');
 }
@@ -910,7 +1073,7 @@ function renderAiResult(model){
   h+=o.captions.map(function(c,i){
     return '<div class="item"><div style="white-space:pre-wrap;word-break:break-word">'+esc(c)+'</div>'+
     '<div class="row mt"><button class="btn sm" onclick="sendAiCaption('+i+')">Send to One Post</button>'+
-    '<button class="btn ghost sm" onclick="saveAiCaption('+i+')">Save to Studio</button>'+
+    '<button class="btn ghost sm" onclick="saveAiCaption('+i+')">Save as Template</button>'+
     '<button class="btn ghost sm" onclick="copyTxt(aiResult.captions['+i+'])">Copy</button></div></div>';
   }).join('');
   if(o.hooks.length){
@@ -938,14 +1101,14 @@ function saveAiCaption(i){
   if(!aiResult)return;
   var topic=document.getElementById('aiTopic').value.trim();
   D.contents.unshift({id:uid(),title:topic?('AI: '+topic):'AI caption',caption:aiResult.captions[i],link:document.getElementById('aiLink').value.trim(),tags:aiTagsLine()});
-  log('AI caption saved to Content Studio');save();render();toast('Saved to Content Studio');
+  log('AI caption saved to Template Library');save();render();toast('Saved to Template Library');
 }
 function sendAiCaption(i){
   if(!aiResult)return;
   document.getElementById('oCaption').value=aiResult.captions[i];
   document.getElementById('oLink').value=document.getElementById('aiLink').value.trim();
   document.getElementById('oTags').value=aiTagsLine();
-  go('onepost');toast('Loaded into One Post — select accounts and create the queue');
+  updPreview();go('onepost');toast('Loaded into One Post — select accounts and create the queue');
 }
 
 /* LINKS */
@@ -971,7 +1134,7 @@ function dl(name,content,type){var b=new Blob([content],{type:type||'text/plain'
 function backup(){dl('automation-tools-backup.json',JSON.stringify(D,null,2),'application/json');}
 function restore(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.accounts)throw 0;D=d;save();render();toast('Backup restored');}catch(e){toast('That file is not a valid backup');}};r.readAsText(f);}
 var resetArmed=false;
-function resetAll(){if(!resetArmed){resetArmed=true;toast('Tap again to delete ALL data');setTimeout(function(){resetArmed=false;},3000);return;}resetArmed=false;D={accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[]};save();render();toast('All data deleted');}
+function resetAll(){if(!resetArmed){resetArmed=true;toast('Tap again to delete ALL data');setTimeout(function(){resetArmed=false;},3000);return;}resetArmed=false;D={accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[],tagbank:[]};save();render();toast('All data deleted');}
 function dlKit(k){
   if(k==='yml')dl('post-queue.yml','# .github/workflows/post-queue.yml\n# Queue-driven posting via the OFFICIAL X API only.\n# Add your own API credentials as GitHub Secrets: X_API_KEY, X_API_SECRET,\n# X_ACCESS_TOKEN, X_ACCESS_SECRET. Never commit credentials to the repo.\nname: Post Queue\non:\n  schedule:\n    - cron: "*/30 * * * *"\n  workflow_dispatch:\njobs:\n  post:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: "3.12"\n      - run: pip install -r requirements.txt\n      - name: Post due entries from queue.json\n        env:\n          X_API_KEY: ${{ secrets.X_API_KEY }}\n          X_API_SECRET: ${{ secrets.X_API_SECRET }}\n          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}\n          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}\n        run: python post_from_queue.py\n');
   if(k==='req')dl('requirements.txt','tweepy>=4.14\n');
@@ -979,7 +1142,7 @@ function dlKit(k){
 }
 
 /* RENDER */
-function statCard(n,l){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div><div class="bar"></div></div>';}
+function statCard(n,l){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>';}
 function queueItem(q,mini){
   return '<div class="item"><div class="row between"><span class="t">'+esc(q.account)+'</span>'+pill(q.status)+'</div>'+
   '<div style="white-space:pre-wrap;word-break:break-word;margin-top:4px">'+esc(q.text)+'</div>'+
@@ -992,9 +1155,12 @@ function render(){
   var done=D.queue.filter(function(q){return q.status==='Done';}).length;
   var earn=D.analytics.reduce(function(s,x){return s+x.earn;},0);
   var totClicks=D.analytics.reduce(function(s,x){return s+x.clicks;},0);
+  var todayStr=new Date().toLocaleDateString('en-CA');
+  var dueToday=pend.filter(function(q){return new Date(q.at).toLocaleDateString('en-CA')===todayStr;}).length;
   document.getElementById('stats').innerHTML=
     statCard(D.accounts.length,'Total Accounts')+statCard(ready,'Ready Accounts')+
-    statCard(pend.length,'Pending Queue')+statCard(done,'Posted (Done)')+
+    statCard(pend.length,'Pending Queue')+statCard(dueToday,'Due Today')+
+    statCard(done,'Posted (Done)')+statCard(D.contents.length,'Saved Templates')+
     statCard(totClicks.toLocaleString(),'Total Clicks')+statCard('$'+earn.toFixed(2),'Total Earnings');
   var sq=pend.slice().sort(function(a,b){return a.at<b.at?-1:1;});
   document.getElementById('dashQueue').innerHTML=sq.length?sq.slice(0,5).map(function(q){return queueItem(q,true);}).join(''):'<div class="empty">The queue is empty — prepare a post from One Post → All Accounts.</div>';
@@ -1011,9 +1177,8 @@ function render(){
   document.getElementById('contentList').innerHTML=D.contents.length?D.contents.map(function(c){
     return '<div class="item"><div class="t">'+esc(c.title||'(No title)')+'</div><div style="white-space:pre-wrap">'+esc(fullText(c.caption,c.link,c.tags))+'</div>'+
     '<div class="row mt"><button class="btn sm" onclick="useContent(\''+c.id+'\')">Send to One Post</button><button class="btn ghost sm" onclick="copyContent(\''+c.id+'\')">Copy</button><button class="btn danger sm" onclick="delContent(\''+c.id+'\')">Delete</button></div></div>';
-  }).join(''):'<div class="empty">No content saved yet.</div>';
-  var all=D.queue.slice().sort(function(a,b){return a.at<b.at?-1:1;});
-  document.getElementById('queueList').innerHTML=all.length?all.map(function(q){return queueItem(q,false);}).join(''):'<div class="empty">The queue is empty.</div>';
+  }).join(''):'<div class="empty">No templates saved yet.</div>';
+  renderQueue();renderTagBank();renderCalendar();
   document.getElementById('linkList').innerHTML=D.links.length?D.links.map(function(l){
     return '<div class="item"><div class="t">'+esc(l.name)+'</div><div class="m">'+esc(l.url)+'</div>'+(l.note?'<div class="m">'+esc(l.note)+'</div>':'')+
     '<div class="row mt"><button class="btn ghost sm" onclick="copyLink(\''+l.id+'\')">Copy</button><button class="btn danger sm" onclick="delLink(\''+l.id+'\')">Delete</button></div></div>';
@@ -1034,6 +1199,7 @@ document.getElementById('oTime').value=now.toISOString().slice(0,16);
 document.getElementById('anDate').value=now.toISOString().slice(0,10);
 render();
 setAiProvider('groq');
+updPreview();
 </script>
 </body>
 </html>
