@@ -164,7 +164,6 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <button class="btn ghost" onclick="go('calendar')">Calendar</button>
         <button class="btn ghost" onclick="go('accounts')">Add Accounts</button>
         <button class="btn ghost" onclick="copyAllQueue()">Copy All Pending</button>
-        <button class="btn ghost" onclick="exportQueue()">Download queue.json</button>
       </div>
     </div>
     <div class="card">
@@ -244,7 +243,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <h2>AI Studio — Captions, Keywords &amp; Hashtags</h2>
       <p class="sub">Get caption ideas, hooks, keywords and hashtag sets for any topic, powered by your own Groq or Gemini key from the Secret Vault below.</p>
       <h3 style="margin-top:14px">Secret Vault — API Keys</h3>
-      <p class="sub">Your Groq and Gemini keys live in this vault, masked. They are stored <b>only in this browser</b> (localStorage) — never in the code, the repo, exports or backups — and are sent only to Groq or Google when you press Generate. GitHub Secrets are a separate thing, used only by the optional Actions workflow under Settings; this page cannot and does not put keys there.</p>
+      <p class="sub">Your Groq and Gemini keys live in this vault, masked. They are stored <b>only in this browser</b> (localStorage) — never in the code, the repo, exports or backups — and are sent only to Groq or Google when you press Generate.</p>
       <label>AI Provider</label>
       <div class="seg">
         <button id="provGroq" class="on" onclick="setAiProvider('groq')">Groq — Fastest</button>
@@ -325,7 +324,6 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <div><label>Show</label><select id="qFilter" onchange="renderQueue()"><option value="all">All entries</option><option value="Pending">Pending only</option><option value="Done">Done only</option></select></div>
       </div>
       <div class="row mt">
-        <button class="btn" onclick="exportQueue()">Download queue.json (for GitHub Actions)</button>
         <button class="btn ghost" onclick="copyAllQueue()">Copy All Pending</button>
         <button class="btn ghost" onclick="clearDone()">Clear Done</button>
       </div>
@@ -389,12 +387,9 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
   <!-- SETTINGS + GITHUB KIT + BENGALI GUIDE -->
   <section class="page" id="p-settings">
     <div class="card">
-      <h2>GitHub Kit — Hosting Files</h2>
-      <p class="sub">Everything you need to run this on GitHub Pages + Actions. This page itself is your <code>index.html</code> — upload it to a repo, turn on Settings → Pages, and it goes live.</p>
-      <div class="kit"><div class="ic">YML</div><div style="flex:1"><b>.github/workflows/post-queue.yml</b><div class="small">Workflow template that reads queue.json on a schedule. To actually post, add your own official X API credentials in GitHub Secrets — the spots are marked in the file.</div></div><button class="btn sm" onclick="dlKit('yml')">Download</button></div>
-      <div class="kit"><div class="ic">TXT</div><div style="flex:1"><b>requirements.txt</b><div class="small">Python packages the Actions script needs.</div></div><button class="btn sm" onclick="dlKit('req')">Download</button></div>
-      <div class="kit"><div class="ic">MD</div><div style="flex:1"><b>README.md — Setup Guide</b><div class="small">Step by step: create the repo, enable Pages, upload queue.json, set up Secrets.</div></div><button class="btn sm" onclick="dlKit('readme')">Download</button></div>
-      <div class="kit"><div class="ic">JSON</div><div style="flex:1"><b>queue.json</b><div class="small">Exported from the Queue page as <code>{account, text, scheduled_at}</code> — keep this file in the repo so Actions can read it.</div></div><button class="btn sm" onclick="exportQueue()">Download</button></div>
+      <h2>Hosting — GitHub Pages</h2>
+      <p class="sub">This page is a single self-contained file — it is your <code>index.html</code>. Upload it to a GitHub repo, turn on Settings → Pages (Deploy from a branch → main / root), and it goes live. There is no server and no automatic posting: all data stays in this browser, and every post is made by you through Fast Manual Mode.</p>
+      <div class="kit"><div class="ic">MD</div><div style="flex:1"><b>README.md — Setup Guide</b><div class="small">Step by step: create the repo, upload index.html, enable Pages.</div></div><button class="btn sm" onclick="dlKit('readme')">Download</button></div>
     </div>
     <div class="card">
       <h2>Backup, Restore &amp; Reset</h2>
@@ -407,7 +402,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     </div>
     <div class="card">
       <h2>What This Tool Does Not Do</h2>
-      <p class="small" style="font-size:14px;line-height:1.7">This tool never posts by itself, never auto-likes, comments, follows or messages, uses no proxies or anti-detect browsers, and does not cloak links. There is no cookie-based posting: the tool never asks for, stores or uses X cookies, passwords or session tokens — a tool that posts with your cookie is posting with your login session, which is exactly how accounts get flagged and banned. Posting stays manual through Fast Manual Mode (you press Post on X) or the official-API queue export. Every post opens on X's official page and you confirm it yourself — that is what keeps accounts safe. The GitHub Actions template is for the official API route only. AI Studio works only when you press Generate: your own API key goes straight from your browser to Groq or Google, keys are stored only in this browser, and they are never included in backups or the repo.</p>
+      <p class="small" style="font-size:14px;line-height:1.7">This tool never posts by itself, never auto-likes, comments, follows or messages, uses no proxies or anti-detect browsers, and does not cloak links. There is no cookie-based posting: the tool never asks for, stores or uses X cookies, passwords or session tokens — a tool that posts with your cookie is posting with your login session, which is exactly how accounts get flagged and banned. Posting is Fast Manual Mode only: every post opens on X's official compose page and you press Post yourself — that is what keeps accounts safe. There is no automatic or offline posting of any kind. AI Studio works only when you press Generate: your own API key goes straight from your browser to Groq or Google, keys are stored only in this browser, and they are never included in backups or the repo.</p>
     </div>
 
     <div class="card guide">
@@ -458,7 +453,6 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <ul>
         <li><span class="gt">"X-এ খুলুন" বাটন:</span> X-এর অফিসিয়াল compose পেজ খুলবে, ক্যাপশন-লিংক ভরা অবস্থায়। শেষ <b>Post</b> বাটনটা আপনি নিজে চাপবেন — এই টুল নিজে পোস্ট করে না।</li>
         <li><span class="gt">Done বাটন:</span> পোস্ট হয়ে গেলে Done চাপুন, হিসাব মিলে যাবে।</li>
-        <li><span class="gt">queue.json এক্সপোর্ট:</span> Pending পোস্টগুলো <code>{account, text, scheduled_at}</code> আকারে ফাইল হয়ে ডাউনলোড হয় — এই ফাইলটাই GitHub Actions ব্যবহার করে (নিচে দেখুন)।</li>
         <li><span class="gt">Clear Done:</span> শেষ হওয়া এন্ট্রিগুলো একসাথে মুছে ফেলে।</li>
       </ul>
     </div>
@@ -490,7 +484,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <li><span class="gt">Multiple key:</span> label দিয়ে একাধিক key সেভ করা যায়, যেকোনোটা Active বেছে নেওয়া যায়। Active key invalid হলে পরের সেভ করা key নিজে নিজে চেষ্টা করবে। কিন্তু <b>quota/rate limit এড়াতে key ঘোরানো হয় না</b> — quota শেষ হলে অপেক্ষা করতে হবে বা provider-এর প্ল্যান বাড়াতে হবে।</li>
         <li><span class="gt">কোন #tag কোথায়:</span> আউটপুটে তিন সেট আসে — <b>Small reach</b> (niche, প্রতিযোগিতা কম — নতুন পেজের জন্য সেরা), <b>Medium reach</b> (মাঝারি), <b>Large reach</b> (বড়, reach বেশি কিন্তু ডুবে যাওয়ার ঝুঁকিও বেশি)। সবগুলো একসাথে না বসিয়ে প্রতিটা সেট থেকে ১-২টা করে মিশিয়ে নিন। কিওয়ার্ডগুলো হ্যাশট্যাগ হিসেবে নয় — ক্যাপশন, টাইটেল আর রিপ্লাইয়ের ভেতরে স্বাভাবিকভাবে ব্যবহারের জন্য।</li>
         <li><span class="gt">বাটনগুলো:</span> পছন্দের ক্যাপশনে <b>Send to One Post</b> চাপলে সেটা সরাসরি One Post পেজে বসে যায়, <b>Save as Template</b> চাপলে Template Library-তে টেমপ্লেট হিসেবে সেভ থাকে, আর <b>Copy</b> দিয়ে যেকোনো অংশ কপি করা যায়।</li>
-        <li><span class="gt">Secret Vault:</span> key-গুলো AI Studio পেজের Secret Vault অংশে থাকে — সবসময় ঢাকা (masked) অবস্থায় দেখায়, দরকার হলে Show চেপে দেখা যায়। Vault মানে শুধু এই ব্রাউজারের ভেতরের জায়গা — key কোডে, repo-তে বা Backup ফাইলে কখনো যায় না। GitHub Secrets আলাদা জিনিস, ওটা শুধু Actions workflow-এর জন্য repo-র Settings-এ বসাতে হয়; এই পেজ থেকে সেখানে কিছু পাঠানো যায় না।</li>
+        <li><span class="gt">Secret Vault:</span> key-গুলো AI Studio পেজের Secret Vault অংশে থাকে — সবসময় ঢাকা (masked) অবস্থায় দেখায়, দরকার হলে Show চেপে দেখা যায়। Vault মানে শুধু এই ব্রাউজারের ভেতরের জায়গা — key কোডে, repo-তে বা Backup ফাইলে কখনো যায় না।</li>
         <li><span class="gt">Key-এর নিরাপত্তা:</span> আপনার AI key শুধু এই ব্রাউজারেই থাকে — কোডে, repo-তে বা Backup ফাইলে কখনো যায় না। Generate চাপলেই key সরাসরি Groq/Google-এর কাছে যায়, মাঝখানে অন্য কোনো server নেই। Key কাউকে শেয়ার করবেন না; ফাঁস হলে provider-এর সাইট থেকে সঙ্গে সঙ্গে delete করে নতুন বানান।</li>
         <li><span class="gt">সতর্কতা:</span> AI মাঝে মাঝে ভুল বা বানানো তথ্য দিতে পারে — পোস্ট করার আগে নিজে পড়ে যাচাই করুন। এই টুলের prompt-এ মিথ্যা দাবি, বানানো সংখ্যা আর বিভ্রান্তিকর clickbait নিষেধ করা আছে, তবু শেষ যাচাইটা আপনার।</li>
       </ul>
@@ -539,15 +533,12 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     </div>
 
     <div class="card guide">
-      <h2>৯. GitHub Actions দিয়ে শিডিউল পোস্টিং</h2>
-      <p>GitHub Actions হলো GitHub-এর server-এ সময় অনুযায়ী script চালানোর ব্যবস্থা। ব্যবস্থাটা এমন:</p>
+      <h2>৯. পোস্টিং — শুধু Fast Manual Mode</h2>
+      <p>এই টুলে পোস্ট করার একটাই পথ: <b>Fast Manual Mode</b>। কোনো অটোমেটিক বা অফলাইন পোস্টিং নেই — ফোন বন্ধ থাকলে কোনো পোস্ট যাবে না, কারণ পোস্টটা আপনাকেই করতে হয়।</p>
       <ul>
-        <li>Queue থেকে <code>queue.json</code> এক্সপোর্ট করে repo-তে রাখুন।</li>
-        <li><code>.github/workflows/post-queue.yml</code> ফাইলটা নির্দিষ্ট সময় পরপর (cron) জেগে queue.json পড়ে, যেসব পোস্টের সময় হয়ে গেছে সেগুলো পাঠায়।</li>
-        <li>পোস্ট হয় X-এর <b>অফিসিয়াল API</b> দিয়ে — তাই আপনার নিজের API credential লাগবে, আর সেগুলো রাখতে হয় repo-র <b>Settings → Secrets</b>-এ, কখনো কোডে নয়।</li>
-        <li><span class="gt">খরচ:</span> X API এখন pay-per-use — আগে credit কিনতে হয়। সাধারণ পোস্টে প্রতি পোস্টে প্রায় $0.015 কাটে, কিন্তু <b>লিংকসহ পোস্টে প্রায় $0.20</b> — লিংক পোস্টের খরচ অনেক বেশি। তাই দিনে কয়টা পোস্ট যাবে, হিসাব করে ঠিক করুন।</li>
-        <li><span class="gt">ফোন অফলাইন থাকলেও চলবে:</span> কাজটা GitHub-এর server-এ হয়, আপনার ফোনে নয়। ফোন বন্ধ থাকলেও শিডিউল অনুযায়ী পোস্ট হবে। তবে Actions ২৪ ঘণ্টার server না — কাজ শুরু হয়ে শেষ হয়ে যায়, মাঝে মাঝে কয়েক মিনিট দেরি হতে পারে।</li>
-        <li>API credential না থাকলে workflow পোস্ট করবে না — তখন এই পেজের Queue থেকে "X-এ খুলুন" দিয়ে নিজে পোস্ট করাটাই পথ।</li>
+        <li>Queue-তে পোস্ট সাজিয়ে রাখুন, সময় হলে <b>Start Fast Manual Mode</b> চাপুন।</li>
+        <li>পোস্টগুলো অ্যাকাউন্ট অনুযায়ী সাজানো আসে — অ্যাকাউন্ট বদলানোর সময় Switch Reminder পর্দা আসবে, X-এর ভেতরে নিজে অ্যাকাউন্ট বদলে নিন।</li>
+        <li>প্রতিটা পোস্ট X-এর অফিসিয়াল compose পেজে খোলে, লেখা ভরা অবস্থায় — শেষ <b>Post</b> বাটনটা আপনি নিজে চাপেন। এতে কোনো API খরচ নেই, আর অ্যাকাউন্টও নিরাপদ থাকে।</li>
       </ul>
     </div>
 
@@ -557,7 +548,6 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <li>কোনো লিংক ক্লোকিং বা ছদ্ম-প্রিভিউ ট্রিক নয় — এতে X আর বিজ্ঞাপন নেটওয়ার্ক দুই জায়গাতেই অ্যাকাউন্ট ব্যান হয়।</li>
         <li>অটো লাইক, অটো কমেন্ট, অটো ফলো বা অটো মেসেজ — কোনোটাই এই টুলে নেই, ব্যবহারও করবেন না।</li>
         <li>পাসওয়ার্ড, কুকি, সেশন টোকেন — এই পেজে, repo-তে, কোথাও রাখবেন না।</li>
-        <li>API টোকেন রাখার একমাত্র জায়গা GitHub Secrets। কোডে বা ফাইলে লিখলে যে কেউ নিয়ে নিতে পারবে।</li>
         <li>AI Studio-র Groq/Gemini key শুধু নিজের ব্রাউজারে রাখুন — repo, Backup ফাইল বা চ্যাটে কখনো পাঠাবেন না।</li>
         <li>প্রতিটা পোস্ট নিজে দেখে confirm করুন — এটাই অ্যাকাউন্ট নিরাপদ রাখার আসল উপায়।</li>
       </ul>
@@ -723,10 +713,6 @@ function openX(id){var q=D.queue.find(function(x){return x.id===id;});if(!q)retu
 function doneQ(id){D.queue.forEach(function(q){if(q.id===id){q.status='Done';log('Post marked Done: '+q.account);}});save();render();toast('Marked Done');}
 function delQ(id){D.queue=D.queue.filter(function(q){return q.id!==id;});save();render();}
 function clearDone(){D.queue=D.queue.filter(function(q){return q.status!=='Done';});save();render();toast('Done entries cleared');}
-function exportQueue(){
-  var out=D.queue.filter(function(q){return q.status==='Pending';}).sort(function(a,b){return a.at<b.at?-1:1;}).map(function(q){return{account:q.account,text:q.text,scheduled_at:q.at};});
-  dl('queue.json',JSON.stringify(out,null,2),'application/json');toast(out.length+' pending entries exported');
-}
 
 /* PREVIEW + CHARACTER COUNT (X counts a link as 23 characters) */
 function xLen(t){var urls=t.match(/https?:\/\/\S+/g)||[];return t.replace(/https?:\/\/\S+/g,'').length+urls.length*23;}
@@ -1136,9 +1122,7 @@ function restore(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.o
 var resetArmed=false;
 function resetAll(){if(!resetArmed){resetArmed=true;toast('Tap again to delete ALL data');setTimeout(function(){resetArmed=false;},3000);return;}resetArmed=false;D={accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[],tagbank:[]};save();render();toast('All data deleted');}
 function dlKit(k){
-  if(k==='yml')dl('post-queue.yml','# .github/workflows/post-queue.yml\n# Queue-driven posting via the OFFICIAL X API only.\n# Add your own API credentials as GitHub Secrets: X_API_KEY, X_API_SECRET,\n# X_ACCESS_TOKEN, X_ACCESS_SECRET. Never commit credentials to the repo.\nname: Post Queue\non:\n  schedule:\n    - cron: "*/30 * * * *"\n  workflow_dispatch:\njobs:\n  post:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: "3.12"\n      - run: pip install -r requirements.txt\n      - name: Post due entries from queue.json\n        env:\n          X_API_KEY: ${{ secrets.X_API_KEY }}\n          X_API_SECRET: ${{ secrets.X_API_SECRET }}\n          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}\n          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}\n        run: python post_from_queue.py\n');
-  if(k==='req')dl('requirements.txt','tweepy>=4.14\n');
-  if(k==='readme')dl('README.md','# Automation Tools — GitHub Setup\n\n## 1. Create the repo\nCreate a new Public repository on GitHub (GitHub Pages needs a Public repo on the free plan).\n\n## 2. Upload the files\n- Upload this page as `index.html`\n- Upload the exported `queue.json`\n- Put `post-queue.yml` in `.github/workflows/`\n- Put `requirements.txt` in the root\n\n## 3. Turn on GitHub Pages\nSettings → Pages → Source: Deploy from a branch → main / root → Save.\n\n## 4. GitHub Actions (optional, official API only)\nAdd your own X developer credentials under Settings → Secrets and variables → Actions:\nX_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET.\nWithout API credentials the workflow cannot post — in that case use the Queue page\nand post manually through the official compose page.\n\n## Warning\nNever put passwords, cookies or tokens in the repo. Public code is visible to everyone.\n');
+  if(k==='readme')dl('README.md','# Automation Tools — GitHub Pages Setup\n\n## 1. Create the repo\nCreate a new Public repository on GitHub (GitHub Pages needs a Public repo on the free plan).\n\n## 2. Upload the file\nUpload this page as `index.html` in the repo root. That is the only file the site needs.\n\n## 3. Turn on GitHub Pages\nSettings > Pages > Source: Deploy from a branch > main / root > Save.\nYour site goes live at username.github.io/repo-name.\n\n## How posting works\nPosting is Fast Manual Mode only: queue posts in the dashboard, start Fast Manual Mode,\nand press Post on X yourself for each one. There is no automatic or offline posting.\nAll data is stored only in your browser - take a backup from Settings before changing phones.\n\n## Warning\nNever put passwords, cookies or tokens in the repo. Public code is visible to everyone.\n');
 }
 
 /* RENDER */
