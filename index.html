@@ -18,7 +18,24 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;font-size:14.5px;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bnsub{display:block;font-family:"Hind Siliguri",sans-serif;font-size:13.5px;font-weight:500;color:var(--muted);margin-top:2px;line-height:1.45}
+.btn .bnsub{color:rgba(255,255,255,.88)}
+.btn.ghost .bnsub{color:var(--muted)}
+.saved-ind{position:fixed;top:10px;right:12px;z-index:80;background:#ecfdf5;color:#047857;border:1.5px solid #a7f3d0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 4px 14px rgba(4,120,87,.15)}
+.saved-ind.show{opacity:1}
+.step{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:18px 16px;margin-top:12px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow);min-height:84px}
+.step:active{transform:scale(.99)}
+.step .num{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
+.step .st{font-size:18px;font-weight:800;line-height:1.25}
+.step .sd{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.45}
+.step.primary{border-color:transparent;background:var(--grad);color:#fff}
+.step.primary .num{background:#fff;color:var(--sky-d)}
+.step.primary .sd,.step.primary .bnsub{color:rgba(255,255,255,.9)}
+.countline{text-align:center;font-size:15px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;margin-top:14px}
+.backup-banner{display:none;background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;border-radius:14px;padding:13px 14px;margin-top:14px;font-size:14.5px;line-height:1.55}
+.backup-banner.show{display:block}
+.big-backup{border:2px solid var(--sky);background:#f0f9ff}
 h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif}
 button,[role="button"],select,summary,input:not([type=checkbox]),textarea{min-height:38px}
 input,textarea,select{font:inherit;font-size:14.5px;width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fbfdff;color:var(--ink);outline:none}
@@ -54,12 +71,20 @@ label:first-child{margin-top:0}
 .snav:hover{background:#eef6fc;color:var(--ink)}
 .snav.on{background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(2,132,199,.20)}
 .snav .dot{width:7px;height:7px;border-radius:99px;background:currentColor;opacity:.55;flex:0 0 auto}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:4px 4px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 4px)}
-.bnav{flex:1;border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:10.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border-radius:10px;min-height:47px}
-.bnav.on{color:var(--sky-d);background:#eef6fc}
+.bottomnav{position:fixed;left:0;top:0;bottom:0;width:64px;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:2px;background:rgba(255,255,255,.98);border-right:1px solid var(--line);padding:8px 5px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);overflow-y:auto}
+.bnav{flex:0 0 auto;width:100%;border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:9.5px;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 1px;border-radius:10px;min-height:54px;text-align:center}
+.bnav.on{color:#fff;background:var(--grad)}
+.bnav svg{flex:0 0 auto}
+@media(max-width:1023px){
+  .wrap{margin-left:64px;padding:12px 12px 48px}
+  body{padding-bottom:0}
+  .fast-overlay{left:64px}
+  .toast{left:calc(50% + 32px)}
+}
 .sheet{position:fixed;inset:0;background:rgba(15,34,51,.45);z-index:55;display:none}
 .sheet.open{display:block}
 .sheet-box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);max-height:82vh;overflow-y:auto}
+@media(max-width:1023px){.sheet-box{left:64px;border-radius:24px 0 0 0}}
 .sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .sheet-grid .snav{border:1.5px solid var(--line);background:#fbfdff;color:var(--ink)}
 .seg{display:flex;gap:8px}
@@ -150,26 +175,19 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 </aside>
 <div class="wrap">
 
-  <!-- DASHBOARD -->
+  <!-- DASHBOARD — simple 3-step home -->
   <section class="page on" id="p-dash">
-    <div class="stats" id="stats"></div>
+    <h2 style="font-size:22px;margin:6px 0 0">Start Here<span class="bnsub">মাত্র ৩ ধাপে পোস্ট করুন</span></h2>
+    <p class="sub" style="font-size:15px">Follow the 3 steps in order. That is all you need.</p>
+    <button class="step" onclick="go('accounts')"><span class="num">1</span><span><span class="st">Add Accounts</span><span class="bnsub">আপনার X অ্যাকাউন্টগুলো যোগ করুন</span><span class="sd">Add your X accounts once.</span></span></button>
+    <button class="step" onclick="go('onepost')"><span class="num">2</span><span><span class="st">Write One Post</span><span class="bnsub">একটা পোস্ট লিখে সব অ্যাকাউন্টে পাঠান</span><span class="sd">Write once — it goes to every account you pick.</span></span></button>
+    <button class="step primary" onclick="startFastMode()"><span class="num">3</span><span><span class="st">Start Fast Manual Mode</span><span class="bnsub">একে একে পোস্ট করুন — শেষ Post বাটন আপনি চাপবেন</span><span class="sd">Post one by one. You press Post on X yourself.</span></span></button>
+    <div class="countline" id="homeCounts">0 accounts · 0 posts waiting</div>
+    <div class="backup-banner" id="backupReminder"><b>No backup yet.</b> Your data lives only in this browser. Download a backup so a hard refresh or browser cleanup never costs you your work.<span class="bnsub">ব্যাকআপ নিন — ডেটা শুধু এই ব্রাউজারেই থাকে</span><button class="btn sm mt" onclick="backup()">Download Backup Now</button></div>
     <div class="card">
-      <h2>Quick Actions</h2>
-      <p class="sub">The most-used jobs, one tap away.</p>
-      <div class="row mt">
-        <button class="btn" onclick="go('onepost')">+ One Post → All Accounts</button>
-        <button class="btn" onclick="startFastMode()">Start Fast Manual Mode</button>
-        <button class="btn ghost" onclick="go('ai')">AI Studio</button>
-        <button class="btn ghost" onclick="go('studio')">Templates</button>
-        <button class="btn ghost" onclick="go('calendar')">Calendar</button>
-        <button class="btn ghost" onclick="go('accounts')">Add Accounts</button>
-        <button class="btn ghost" onclick="copyAllQueue()">Copy All Pending</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Pending Queue</h2>
-      <p class="sub">Sorted by scheduled time — earliest first.</p>
+      <h2 style="font-size:17px">Waiting Posts<span class="bnsub">যেসব পোস্ট এখনো বাকি</span></h2>
       <div id="dashQueue"></div>
+      <button class="btn ghost mt" style="width:100%" onclick="go('queue')">Open Full Queue</button>
     </div>
   </section>
 
@@ -177,7 +195,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
   <section class="page" id="p-accounts">
     <div class="grid2">
       <div class="card">
-        <h2>Add Account</h2>
+        <h2>Add Account<span class="bnsub">একটা করে অ্যাকাউন্ট যোগ করুন</span></h2>
         <p class="sub">Add accounts one by one. There is no password, token or cookie field — never store those anywhere.</p>
         <label>Handle (e.g. @myaccount)</label>
         <input id="aHandle" placeholder="@username">
@@ -240,7 +258,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
   <!-- AI STUDIO -->
   <section class="page" id="p-ai">
     <div class="card">
-      <h2>AI Studio — Captions, Keywords &amp; Hashtags</h2>
+      <h2>AI Studio — Captions, Keywords &amp; Hashtags<span class="bnsub">AI দিয়ে ক্যাপশন ও হ্যাশট্যাগ বানান</span></h2>
       <p class="sub">Get caption ideas, hooks, keywords and hashtag sets for any topic, powered by your own Groq or Gemini key from the Secret Vault below.</p>
       <h3 style="margin-top:14px">Secret Vault — API Keys</h3>
       <p class="sub">Your Groq and Gemini keys live in this vault, masked. They are stored <b>only in this browser</b> (localStorage) — never in the code, the repo, exports or backups — and are sent only to Groq or Google when you press Generate.</p>
@@ -282,8 +300,8 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
   <!-- ONE POST -->
   <section class="page" id="p-onepost">
     <div class="card">
-      <h2>One Post → All Accounts</h2>
-      <p class="sub">Prepare one post and create a queue entry for every selected account with a single click. At posting time each entry opens on X's official compose page — the final Post tap is always yours.</p>
+      <h2>One Post → All Accounts<span class="bnsub">এক পোস্ট, সব অ্যাকাউন্টে</span></h2>
+      <p class="sub">Write one post — one tap creates a queue entry for every account you select. Each post opens on X's official compose page, and the final Post tap is always yours.</p>
       <label>Caption</label>
       <textarea id="oCaption" rows="3" placeholder="Write the post text..." oninput="updPreview()"></textarea>
       <label>Link</label>
@@ -315,7 +333,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
   <!-- QUEUE -->
   <section class="page" id="p-queue">
     <div class="card">
-      <h2>Posting Queue</h2>
+      <h2>Posting Queue<span class="bnsub">পোস্টের লাইন — এখান থেকে পোস্ট শুরু করুন</span></h2>
       <p class="sub">"Open in X" opens the official compose page with the text already filled in — you press Post yourself.</p>
       <button class="btn" style="width:100%;margin-top:16px;font-size:16px;padding:15px 18px;min-height:54px" onclick="startFastMode()">Start Fast Manual Mode</button>
       <p class="sub" style="margin-top:8px;text-align:center">Post pending items one by one, fast — no API needed. You still press Post on X yourself.</p>
@@ -391,12 +409,13 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <p class="sub">This page is a single self-contained file — it is your <code>index.html</code>. Upload it to a GitHub repo, turn on Settings → Pages (Deploy from a branch → main / root), and it goes live. There is no server and no automatic posting: all data stays in this browser, and every post is made by you through Fast Manual Mode.</p>
       <div class="kit"><div class="ic">MD</div><div style="flex:1"><b>README.md — Setup Guide</b><div class="small">Step by step: create the repo, upload index.html, enable Pages.</div></div><button class="btn sm" onclick="dlKit('readme')">Download</button></div>
     </div>
-    <div class="card">
-      <h2>Backup, Restore &amp; Reset</h2>
-      <p class="sub">All data lives in this browser only. Take a backup before changing phones or browsers.</p>
+    <div class="card big-backup">
+      <h2>Backup &amp; Restore — Keep Your Data Safe<span class="bnsub">ব্যাকআপ নিন, যাতে hard refresh-এও কিছু না হারায়</span></h2>
+      <p class="sub" style="font-size:15px">Your data is auto-saved in this browser on every change (you will see “Saved ✓”), and a second copy is kept in IndexedDB. Still download a backup file before changing phones or clearing the browser — the file is the only copy that survives a new device.</p>
+      <p class="small" id="backupStatus" style="font-weight:700"></p>
       <div class="row mt">
-        <button class="btn" onclick="backup()">Download Backup</button>
-        <label class="btn ghost" style="margin:0;display:inline-flex;align-items:center;cursor:pointer">Restore<input type="file" accept=".json" hidden onchange="restore(this)"></label>
+        <button class="btn" style="min-height:52px;font-size:16px" onclick="backup()">Download Backup</button>
+        <label class="btn ghost" style="margin:0;display:inline-flex;align-items:center;cursor:pointer;min-height:52px">Restore Backup<input type="file" accept=".json" hidden onchange="restore(this)"></label>
         <button class="btn danger" onclick="resetAll()">Delete All Data</button>
       </div>
     </div>
@@ -521,7 +540,9 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     <div class="card guide">
       <h2>৭. Backup / Restore / Reset</h2>
       <ul>
-        <li><span class="gt">Backup:</span> সব ডেটা একটা JSON ফাইলে ডাউনলোড হয়। ফোন বদলানো বা ব্রাউজার পরিষ্কার করার আগে অবশ্যই নিয়ে রাখুন — ডেটা শুধু এই ব্রাউজারেই থাকে।</li>
+        <li><span class="gt">অটো-সেভ:</span> প্রতিটা বদলের সঙ্গে সঙ্গে ডেটা নিজে নিজে সেভ হয় — উপরে ডানদিকে <b>Saved ✓</b> দেখলেই বুঝবেন সেভ হয়েছে। Hard refresh করলেও ডেটা থাকে, কারণ একই ডেটার দুইটা কপি থাকে: ব্রাউজারের localStorage-তে আর IndexedDB-তে। একটা মুছে গেলে অন্যটা থেকে ডেটা ফিরে আসে।</li>
+        <li><span class="gt">বাম পাশের মেনু:</span> ফোনেও সব ফিচার বাম পাশের সরু রেইলে থাকে — Home, Accounts, One Post, AI Studio, Queue, Templates, Calendar আর More (Links, Analytics, Logs, Settings)।</li>
+        <li><span class="gt">Backup:</span> সব ডেটা একটা JSON ফাইলে ডাউনলোড হয়। ফোন বদলানো বা ব্রাউজার পরিষ্কার করার আগে অবশ্যই নিয়ে রাখুন — ডেটা শুধু এই ব্রাউজারেই থাকে। ডেটা থাকলে কিন্তু ব্যাকআপ না নেওয়া থাকলে Home পেজে হলুদ সতর্কতা দেখাবে।</li>
         <li><span class="gt">Restore:</span> ব্যাকআপ ফাইলটা বেছে দিলেই সব ডেটা ফিরে আসে।</li>
         <li><span class="gt">Reset:</span> সব ডেটা মুছে একদম খালি অবস্থায় ফেরত যায় (দুবার চাপ দিয়ে নিশ্চিত করতে হয়)।</li>
       </ul>
@@ -594,20 +615,20 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     </div>
   </div>
 </div>
-<nav class="bottomnav">
-  <button class="bnav on" data-p="dash"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></button>
-  <button class="bnav" data-p="accounts"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.2 6.5-5.2s5.9 1.8 6.5 5.2"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18.6 15.2c1.6.7 2.6 2.2 2.9 4.3"/></svg><span>Accounts</span></button>
-  <button class="bnav" data-p="ai"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>AI Studio</span></button>
-  <button class="bnav" data-p="queue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg><span>Queue</span></button>
-  <button class="bnav" onclick="openMore()"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/></svg><span>More</span></button>
+<nav class="bottomnav" aria-label="Main menu">
+  <button class="bnav on" data-p="dash"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></button>
+  <button class="bnav" data-p="accounts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.2 6.5-5.2s5.9 1.8 6.5 5.2"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18.6 15.2c1.6.7 2.6 2.2 2.9 4.3"/></svg><span>Accounts</span></button>
+  <button class="bnav" data-p="onepost"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>One Post</span></button>
+  <button class="bnav" data-p="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>AI Studio</span></button>
+  <button class="bnav" data-p="queue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg><span>Queue</span></button>
+  <button class="bnav" data-p="studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Templates</span></button>
+  <button class="bnav" data-p="calendar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
+  <button class="bnav" onclick="openMore()"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/></svg><span>More</span></button>
 </nav>
 <div class="sheet" id="moreSheet">
   <div class="sheet-box">
     <div class="row between"><h3 style="margin:0">All Sections</h3><button class="btn ghost sm" onclick="closeMore()">Close</button></div>
     <div class="sheet-grid">
-      <button class="snav" data-p="onepost"><span class="dot"></span>One Post → All</button>
-      <button class="snav" data-p="studio"><span class="dot"></span>Templates</button>
-      <button class="snav" data-p="calendar"><span class="dot"></span>Calendar</button>
       <button class="snav" data-p="links"><span class="dot"></span>Links</button>
       <button class="snav" data-p="analytics"><span class="dot"></span>Analytics</button>
       <button class="snav" data-p="logs"><span class="dot"></span>Logs</button>
@@ -615,16 +636,91 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     </div>
   </div>
 </div>
+<div class="saved-ind" id="savedInd">Saved ✓</div>
 <div class="toast" id="toast"></div>
 
 <script>
 var KEY='atg_github_v1';
+var BKKEY='atg_last_backup_v1';
 var D=load();
-function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY));}catch(e){}
-if(!d||!d.accounts)d={};
-['accounts','contents','queue','links','analytics','logs','tagbank'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
-return d;}
-function save(){localStorage.setItem(KEY,JSON.stringify(D));}
+function normalizeData(d){
+  if(!d||typeof d!=='object')d={};
+  ['accounts','contents','queue','links','analytics','logs','tagbank'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
+  return d;
+}
+function load(){
+  /* Never wipe on load: parse what exists, merge/normalize missing lists only. */
+  var d=null;
+  try{var raw=localStorage.getItem(KEY);if(raw)d=JSON.parse(raw);}catch(e){}
+  return normalizeData(d);
+}
+function dataIsEmpty(d){return !d.accounts.length&&!d.queue.length&&!d.contents.length&&!d.links.length&&!d.analytics.length&&!d.logs.length&&!d.tagbank.length;}
+/* IndexedDB — second copy of the same state */
+var _idb=null;
+function idbOpen(){
+  return new Promise(function(res,rej){
+    if(_idb){res(_idb);return;}
+    if(!window.indexedDB){rej(new Error('no idb'));return;}
+    var rq=indexedDB.open('atg_db_v1',1);
+    rq.onupgradeneeded=function(){rq.result.createObjectStore('state');};
+    rq.onsuccess=function(){_idb=rq.result;res(_idb);};
+    rq.onerror=function(){rej(rq.error);};
+  });
+}
+function idbPut(k,v){
+  return idbOpen().then(function(db){
+    return new Promise(function(res){
+      try{var tx=db.transaction('state','readwrite');tx.objectStore('state').put(v,k);tx.oncomplete=function(){res(true);};tx.onerror=function(){res(false);};}catch(e){res(false);}
+    });
+  }).catch(function(){return false;});
+}
+function idbGet(k){
+  return idbOpen().then(function(db){
+    return new Promise(function(res){
+      try{var rq=db.transaction('state','readonly').objectStore('state').get(k);rq.onsuccess=function(){res(rq.result||null);};rq.onerror=function(){res(null);};}catch(e){res(null);}
+    });
+  }).catch(function(){return null;});
+}
+var _saveTimer=null,_savedTimer=null;
+function showSaved(){
+  var el=document.getElementById('savedInd');if(!el)return;
+  el.classList.add('show');
+  clearTimeout(_savedTimer);
+  _savedTimer=setTimeout(function(){el.classList.remove('show');},1600);
+}
+function save(){
+  /* Save on every change: localStorage immediately, IndexedDB mirror debounced. */
+  try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}
+  showSaved();
+  clearTimeout(_saveTimer);
+  _saveTimer=setTimeout(function(){
+    idbPut('main',{ts:Date.now(),data:D});
+  },250);
+}
+function restoreFromIdbIfNeeded(){
+  if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){});}
+  idbGet('main').then(function(rec){
+    if(!rec||!rec.data)return;
+    if(dataIsEmpty(D)&&!dataIsEmpty(normalizeData(rec.data))){
+      D=normalizeData(rec.data);
+      try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}
+      if(typeof render==='function')render();
+      toast('Your saved data was restored');
+    }else{
+      /* Keep the IDB copy fresh from the live state */
+      idbPut('main',{ts:Date.now(),data:D});
+    }
+  });
+  idbGet('ai').then(function(rec){
+    if(!rec||!rec.data)return;
+    var hasLocal=false;
+    try{hasLocal=!!localStorage.getItem('atg_ai_keys_v1');}catch(e){}
+    if(!hasLocal&&rec.data.keys&&rec.data.keys.length){
+      try{localStorage.setItem('atg_ai_keys_v1',JSON.stringify(rec.data));}catch(e){}
+      if(typeof aiStore!=='undefined'){aiStore=rec.data;if(typeof renderAiKeys==='function')renderAiKeys();}
+    }
+  });
+}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2200);}
@@ -892,7 +988,7 @@ var aiProvider='groq';
 var aiStore=loadAiStore();
 var aiResult=null;
 function loadAiStore(){try{var s=JSON.parse(localStorage.getItem(AIK));if(s&&s.keys)return s;}catch(e){}return{keys:[],active:{groq:'',gemini:''}};}
-function saveAiStore(){localStorage.setItem(AIK,JSON.stringify(aiStore));}
+function saveAiStore(){try{localStorage.setItem(AIK,JSON.stringify(aiStore));}catch(e){}showSaved();idbPut('ai',aiStore);}
 function setAiProvider(p){
   aiProvider=p;
   document.getElementById('provGroq').classList.toggle('on',p==='groq');
@@ -1117,8 +1213,8 @@ function addLogManual(){var t=document.getElementById('logText').value.trim();if
 
 /* SETTINGS */
 function dl(name,content,type){var b=new Blob([content],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
-function backup(){dl('automation-tools-backup.json',JSON.stringify(D,null,2),'application/json');}
-function restore(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.accounts)throw 0;D=d;save();render();toast('Backup restored');}catch(e){toast('That file is not a valid backup');}};r.readAsText(f);}
+function backup(){dl('automation-tools-backup.json',JSON.stringify(D,null,2),'application/json');try{localStorage.setItem(BKKEY,String(Date.now()));}catch(e){}setTimeout(render,50);toast('Backup downloaded — keep this file safe');}
+function restore(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||!Array.isArray(d.accounts))throw 0;D=normalizeData(d);save();render();toast('Backup restored');}catch(e){toast('That file is not a valid backup');}};r.readAsText(f);}
 var resetArmed=false;
 function resetAll(){if(!resetArmed){resetArmed=true;toast('Tap again to delete ALL data');setTimeout(function(){resetArmed=false;},3000);return;}resetArmed=false;D={accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[],tagbank:[]};save();render();toast('All data deleted');}
 function dlKit(k){
@@ -1141,13 +1237,16 @@ function render(){
   var totClicks=D.analytics.reduce(function(s,x){return s+x.clicks;},0);
   var todayStr=new Date().toLocaleDateString('en-CA');
   var dueToday=pend.filter(function(q){return new Date(q.at).toLocaleDateString('en-CA')===todayStr;}).length;
-  document.getElementById('stats').innerHTML=
-    statCard(D.accounts.length,'Total Accounts')+statCard(ready,'Ready Accounts')+
-    statCard(pend.length,'Pending Queue')+statCard(dueToday,'Due Today')+
-    statCard(done,'Posted (Done)')+statCard(D.contents.length,'Saved Templates')+
-    statCard(totClicks.toLocaleString(),'Total Clicks')+statCard('$'+earn.toFixed(2),'Total Earnings');
+  var hc=document.getElementById('homeCounts');
+  if(hc)hc.textContent=D.accounts.length+' account'+(D.accounts.length===1?'':'s')+' · '+pend.length+' post'+(pend.length===1?'':'s')+' waiting'+(dueToday?' · '+dueToday+' due today':'')+(done?' · '+done+' posted':'');
+  var hasData=D.accounts.length||D.queue.length||D.contents.length||D.links.length;
+  var lastBk=0;try{lastBk=+localStorage.getItem(BKKEY)||0;}catch(e){}
+  var br=document.getElementById('backupReminder');
+  if(br)br.classList.toggle('show',!!hasData&&!lastBk);
+  var bs=document.getElementById('backupStatus');
+  if(bs)bs.textContent=lastBk?('Last backup: '+new Date(lastBk).toLocaleString()):(hasData?'No backup taken yet — download one now.':'No data yet — a backup reminder will appear once you add data.');
   var sq=pend.slice().sort(function(a,b){return a.at<b.at?-1:1;});
-  document.getElementById('dashQueue').innerHTML=sq.length?sq.slice(0,5).map(function(q){return queueItem(q,true);}).join(''):'<div class="empty">The queue is empty — prepare a post from One Post → All Accounts.</div>';
+  document.getElementById('dashQueue').innerHTML=sq.length?sq.slice(0,5).map(function(q){return queueItem(q,true);}).join(''):'<div class="empty">Nothing waiting yet. Tap Step 2 above to write your first post.</div>';
   document.getElementById('accCount').textContent=D.accounts.length;
   document.getElementById('accList').innerHTML=D.accounts.length?D.accounts.map(function(a){
     return '<div class="item"><div class="row between"><span class="t">'+esc(a.handle)+'</span>'+pill(a.status)+'</div>'+
@@ -1184,6 +1283,7 @@ document.getElementById('anDate').value=now.toISOString().slice(0,10);
 render();
 setAiProvider('groq');
 updPreview();
+restoreFromIdbIfNeeded();
 </script>
 </body>
 </html>
