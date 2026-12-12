@@ -10,36 +10,53 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f8fd; --card:#ffffff; --ink:#0f2233; --muted:#5b7285; --line:#e2edf5;
-  --sky:#0ea5e9; --sky-d:#0284c7; --violet:#6366f1; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+  --bg:#f6f8fb; --card:#ffffff; --ink:#101828; --muted:#667085; --line:#eaecf0;
+  --sky:#0ea5e9; --sky-d:#0284c7; --violet:#6366f1; --green:#12b76a; --amber:#f79009; --red:#f04438;
   --grad:linear-gradient(135deg,#0ea5e9,#6366f1);
-  --shadow:0 4px 14px rgba(2,132,199,.07),0 1px 3px rgba(15,34,51,.05);
-  --r:14px;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.04);
+  --r:20px;
+  --r-sm:14px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;font-size:15px;line-height:1.55;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .bnsub{display:block;font-family:"Hind Siliguri",sans-serif;font-size:13.5px;font-weight:500;color:var(--muted);margin-top:2px;line-height:1.45}
 .btn .bnsub{color:rgba(255,255,255,.88)}
 .btn.ghost .bnsub{color:var(--muted)}
 .saved-ind{position:fixed;top:10px;right:12px;z-index:80;background:#ecfdf5;color:#047857;border:1.5px solid #a7f3d0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 4px 14px rgba(4,120,87,.15)}
 .saved-ind.show{opacity:1}
-.step{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:18px 16px;margin-top:12px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow);min-height:84px}
+.step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;margin-top:8px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow-sm);min-height:64px;transition:transform .15s ease,box-shadow .15s ease;animation:fadeUp .35s ease both}
+.step:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
 .step:active{transform:scale(.99)}
-.step .num{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
-.step .st{font-size:18px;font-weight:800;line-height:1.25}
-.step .sd{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.45}
-.step.primary{border-color:transparent;background:var(--grad);color:#fff}
+.step .num{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800}
+.step .st{font-size:15.5px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.step .sd{font-size:13px;color:var(--muted);margin-top:1px;line-height:1.4}
+.step.primary{border-color:transparent;background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(14,165,233,.25)}
 .step.primary .num{background:#fff;color:var(--sky-d)}
-.step.primary .sd,.step.primary .bnsub{color:rgba(255,255,255,.9)}
+.step.primary .sd,.step.primary .bnsub{color:rgba(255,255,255,.92)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .15s,box-shadow .15s;text-align:center}
+.tile:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.tile:active{transform:scale(.97)}
+.tile .tic{width:32px;height:32px;border-radius:10px;background:#f0f9ff;color:var(--sky-d);display:grid;place-items:center}
+.tile .tl{font-size:11px;font-weight:700;line-height:1.2}
+.tile .tb{font-size:10px;color:var(--muted);font-family:"Hind Siliguri",sans-serif;line-height:1.2}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:var(--shadow-sm)}
+.chip:active{transform:scale(.97)}
 .countline{text-align:center;font-size:15px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;margin-top:14px}
 .backup-banner{display:none;background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;border-radius:14px;padding:13px 14px;margin-top:14px;font-size:14.5px;line-height:1.55}
 .backup-banner.show{display:block}
 .big-backup{border:2px solid var(--sky);background:#f0f9ff}
 h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif}
 button,[role="button"],select,summary,input:not([type=checkbox]),textarea{min-height:38px}
-input,textarea,select{font:inherit;font-size:14.5px;width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fbfdff;color:var(--ink);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.15)}
+input,textarea,select{font:inherit;font-size:14px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#f9fafb;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.14)}
 textarea{resize:vertical}
 label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:11px 0 4px}
 label:first-child{margin-top:0}
@@ -65,26 +82,26 @@ label:first-child{margin-top:0}
 .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:11.5px;flex:0 0 auto}
 .brand .bt{font-weight:800;font-size:14px;letter-spacing:-.01em;line-height:1.15}
 .brand .bs{font-size:11px;color:var(--muted);font-weight:600}
-.side .grp{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 8px 4px}
-.snav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:none;background:transparent;color:var(--muted);border-radius:10px;padding:8px 10px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;min-height:36px}
+.side .grp{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 8px 3px}
+.snav{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;background:transparent;color:var(--muted);border-radius:12px;padding:7px 9px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;min-height:34px;transition:all .15s}
 .snav svg{flex:0 0 auto;opacity:.8}
 .snav:hover{background:#eef6fc;color:var(--ink)}
 .snav.on{background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(2,132,199,.20)}
 .snav .dot{width:7px;height:7px;border-radius:99px;background:currentColor;opacity:.55;flex:0 0 auto}
-.bottomnav{position:fixed;left:0;top:0;bottom:0;width:64px;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:2px;background:rgba(255,255,255,.98);border-right:1px solid var(--line);padding:8px 5px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);overflow-y:auto}
-.bnav{flex:0 0 auto;width:100%;border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:9.5px;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 1px;border-radius:10px;min-height:54px;text-align:center}
-.bnav.on{color:#fff;background:var(--grad)}
+.bottomnav{position:fixed;left:0;top:0;bottom:0;width:58px;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:2px;background:rgba(255,255,255,.98);border-right:1px solid var(--line);padding:8px 4px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);overflow-y:auto}
+.bnav{flex:0 0 auto;width:100%;border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:9px;line-height:1.15;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px;border-radius:12px;min-height:48px;text-align:center;transition:all .15s}
+.bnav.on{color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(14,165,233,.25)}
 .bnav svg{flex:0 0 auto}
 @media(max-width:1023px){
-  .wrap{margin-left:64px;padding:12px 12px 48px}
+  .wrap{margin-left:58px;padding:10px 10px 40px}
   body{padding-bottom:0}
-  .fast-overlay{left:64px}
-  .toast{left:calc(50% + 32px)}
+  .fast-overlay{left:58px}
+  .toast{left:calc(50% + 29px)}
 }
 .sheet{position:fixed;inset:0;background:rgba(15,34,51,.45);z-index:55;display:none}
 .sheet.open{display:block}
 .sheet-box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);max-height:82vh;overflow-y:auto}
-@media(max-width:1023px){.sheet-box{left:64px;border-radius:24px 0 0 0}}
+@media(max-width:1023px){.sheet-box{left:58px;border-radius:24px 0 0 0}}
 .sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .sheet-grid .snav{border:1.5px solid var(--line);background:#fbfdff;color:var(--ink)}
 .seg{display:flex;gap:8px}
@@ -100,20 +117,21 @@ label:first-child{margin-top:0}
 .kwchip{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;color:#5b21b6}
 section.page{display:none}
 section.page.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px 16px;margin:12px 0}
-.card h2{margin:0 0 2px;font-size:16.5px}
-.card h3{margin:0 0 2px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:14px 14px;margin:10px 0;animation:fadeUp .3s ease both}
+.card h2{margin:0 0 2px;font-size:15.5px;letter-spacing:-.01em}
+.card h3{margin:0 0 2px;font-size:14.5px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 6px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2>.card{margin:0}}
 .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;box-shadow:var(--shadow)}
 .stat .n{font-family:"Plus Jakarta Sans";font-size:22px;font-weight:800}
 .stat .l{color:var(--muted);font-size:12.5px;font-weight:600}
-.btn{border:none;border-radius:11px;padding:9px 15px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(2,132,199,.20);min-height:40px}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:#eef6fc;color:var(--sky-d);box-shadow:none;border:1.5px solid var(--line)}
-.btn.danger{background:#fef2f2;color:var(--red);box-shadow:none;border:1.5px solid #fecaca}
-.btn.sm{padding:7px 13px;min-height:38px;font-size:13.5px;border-radius:11px}
+.btn{border:none;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(14,165,233,.22);min-height:38px;transition:transform .12s,box-shadow .12s,opacity .12s}
+.btn:hover{box-shadow:0 8px 20px rgba(14,165,233,.28)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--sky-d);box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:var(--red);box-shadow:var(--shadow-sm);border:1px solid #fecdca}
+.btn.sm{padding:6px 11px;min-height:32px;font-size:12.5px;border-radius:999px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}
 .item{border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;margin-top:9px;background:#fbfdff}
@@ -145,14 +163,21 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 .guide ul{margin:6px 0 0;padding-left:20px}
 .guide li{margin-top:3px}
 .guide .gt{font-weight:700;color:var(--ink)}
-.fast-overlay{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;padding:16px 14px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 24px)}
-.fast-card{max-width:720px;margin:10px auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px 18px}
-.fast-progress-track{height:10px;background:#eef6fc;border-radius:99px;overflow:hidden;margin-top:10px}
+.fast-overlay{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;padding:12px 12px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 20px)}
+.fast-card{max-width:680px;margin:6px auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px 16px;animation:popIn .25s ease both}
+.fast-progress-track{height:8px;background:#eaecf0;border-radius:99px;overflow:hidden;margin-top:8px}
 .fast-progress-fill{height:100%;background:var(--grad);border-radius:99px;transition:width .3s ease}
-.fast-account{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:12px 0 2px;word-break:break-word}
-.fast-text{white-space:pre-wrap;word-break:break-word;background:#fbfdff;border:1.5px solid var(--line);border-radius:16px;padding:16px;font-size:16px;line-height:1.6;margin-top:14px}
-.fast-actions{display:grid;gap:10px;margin-top:18px}
+.fast-account{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:10px 0 2px;word-break:break-word;line-height:1.1}
+.fast-account-huge{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.05;word-break:break-word;margin:10px 0 4px}
+.fast-avatar{width:56px;height:56px;border-radius:18px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;margin:0 auto;box-shadow:0 8px 20px rgba(14,165,233,.25)}
+.fast-text{white-space:pre-wrap;word-break:break-word;background:#f9fafb;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:15px;line-height:1.6;margin-top:12px}
+.fast-actions{display:grid;gap:8px;margin-top:14px}
 @media(min-width:640px){.fast-actions{grid-template-columns:1fr 1fr}.fast-actions .full{grid-column:1/-1}}
+.fast-primary{width:100%;min-height:54px;font-size:16px;border-radius:16px!important}
+.fast-secondary{width:100%;min-height:48px;border-radius:14px!important}
+.switch-note{background:#fffbeb;border:1px solid #fedf89;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.55;text-align:left}
+.item{border:1px solid var(--line);border-radius:16px;padding:10px 11px;margin-top:8px;background:#fff;box-shadow:var(--shadow-sm)}
+.stat{border-radius:16px}
 </style>
 </head>
 <body>
@@ -175,13 +200,23 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 </aside>
 <div class="wrap">
 
-  <!-- DASHBOARD — simple 3-step home -->
+  <!-- DASHBOARD — simple 3-step home, compact -->
   <section class="page on" id="p-dash">
-    <h2 style="font-size:22px;margin:6px 0 0">Start Here<span class="bnsub">মাত্র ৩ ধাপে পোস্ট করুন</span></h2>
-    <p class="sub" style="font-size:15px">Follow the 3 steps in order. That is all you need.</p>
-    <button class="step" onclick="go('accounts')"><span class="num">1</span><span><span class="st">Add Accounts</span><span class="bnsub">আপনার X অ্যাকাউন্টগুলো যোগ করুন</span><span class="sd">Add your X accounts once.</span></span></button>
-    <button class="step" onclick="go('onepost')"><span class="num">2</span><span><span class="st">Write One Post</span><span class="bnsub">একটা পোস্ট লিখে সব অ্যাকাউন্টে পাঠান</span><span class="sd">Write once — it goes to every account you pick.</span></span></button>
-    <button class="step primary" onclick="startFastMode()"><span class="num">3</span><span><span class="st">Start Fast Manual Mode</span><span class="bnsub">একে একে পোস্ট করুন — শেষ Post বাটন আপনি চাপবেন</span><span class="sd">Post one by one. You press Post on X yourself.</span></span></button>
+    <h2 style="font-size:20px;margin:4px 0 0;letter-spacing:-.02em">Start Here<span class="bnsub">মাত্র ৩ ধাপে পোস্ট করুন</span></h2>
+    <p class="sub" style="font-size:13.5px">Follow the 3 steps in order.</p>
+    <button class="step" onclick="go('accounts')"><span class="num">1</span><span><span class="st">Add Accounts</span><span class="bnsub">অ্যাকাউন্ট যোগ করুন</span><span class="sd">Add once, use every day.</span></span></button>
+    <button class="step" onclick="go('onepost')"><span class="num">2</span><span><span class="st">Write One Post</span><span class="bnsub">একটা পোস্ট লিখুন</span><span class="sd">One post → all accounts.</span></span></button>
+    <button class="step primary" onclick="startFastMode()"><span class="num">3</span><span><span class="st">Start Fast Manual Mode</span><span class="bnsub">একে একে পোস্ট করুন</span><span class="sd">You press Post on X yourself.</span></span></button>
+    <div class="tiles" aria-label="Quick features">
+      <button class="tile" onclick="go('ai')"><span class="tic">✦</span><span class="tl">AI Studio</span><span class="tb">ক্যাপশন</span></button>
+      <button class="tile" onclick="go('studio')"><span class="tic">▦</span><span class="tl">Templates</span><span class="tb">টেমপ্লেট</span></button>
+      <button class="tile" onclick="go('queue')"><span class="tic">☰</span><span class="tl">Queue</span><span class="tb">লাইন</span></button>
+      <button class="tile" onclick="go('calendar')"><span class="tic">◷</span><span class="tl">Calendar</span><span class="tb">ক্যালেন্ডার</span></button>
+      <button class="tile" onclick="go('links')"><span class="tic">↗</span><span class="tl">Links</span><span class="tb">লিংক</span></button>
+      <button class="tile" onclick="go('analytics')"><span class="tic">↗</span><span class="tl">Stats</span><span class="tb">হিসাব</span></button>
+      <button class="tile" onclick="go('logs')"><span class="tic">≡</span><span class="tl">Logs</span><span class="tb">রেকর্ড</span></button>
+      <button class="tile" onclick="go('settings')"><span class="tic">⚙</span><span class="tl">Settings</span><span class="tb">সেটিংস</span></button>
+    </div>
     <div class="countline" id="homeCounts">0 accounts · 0 posts waiting</div>
     <div class="backup-banner" id="backupReminder"><b>No backup yet.</b> Your data lives only in this browser. Download a backup so a hard refresh or browser cleanup never costs you your work.<span class="bnsub">ব্যাকআপ নিন — ডেটা শুধু এই ব্রাউজারেই থাকে</span><button class="btn sm mt" onclick="backup()">Download Backup Now</button></div>
     <div class="card">
@@ -578,16 +613,17 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 <!-- FAST MANUAL MODE -->
 <div class="fast-overlay" id="fastOverlay" style="display:none" role="dialog" aria-modal="true" aria-label="Fast Manual Mode">
   <div class="fast-card">
-    <div id="fastSwitch" style="display:none;text-align:center;padding:8px 2px 2px">
-      <span class="pill p-login">Switch Account First</span>
-      <div class="fast-account" id="fastSwitchHandle">@account</div>
-      <p class="sub" id="fastSwitchMeta" style="font-size:15px">Account 1 of 1</p>
-      <p class="small" style="line-height:1.65;margin-top:10px">The next posts belong to this account. Posts are grouped by account, so you only switch when this screen appears. Open X, switch to <b id="fastSwitchHandle2">@account</b> using X's own account switcher, then come back and tap “Switched — Continue”. This tool cannot switch accounts for you — X only allows switching inside X itself.</p>
-      <div class="fast-actions">
-        <button class="btn full" style="min-height:52px;font-size:16px" onclick="window.open('https://x.com/account/switch','_blank')">Open X — Switch Account</button>
-        <button class="btn" style="min-height:50px" onclick="confirmSwitched()">Switched — Continue</button>
-        <button class="btn danger" onclick="exitFastMode()">Exit Fast Mode</button>
-      </div>
+    <div id="fastSwitch" style="display:none;text-align:center;padding:6px 2px 2px">
+      <div class="fast-avatar" aria-hidden="true">↔</div>
+      <span class="pill p-login" style="margin-top:10px">Switch Account</span>
+      <div class="fast-account-huge" id="fastSwitchHandle">@account</div>
+      <p class="sub" id="fastSwitchMeta" style="font-size:13.5px;margin:0">Account 1 of 1</p>
+      <p style="font-family:'Hind Siliguri',sans-serif;font-size:15px;line-height:1.5;margin:12px 0 0;font-weight:600">নিচের বাটনে চাপুন → X-এ এই অ্যাকাউন্টটা সিলেক্ট করুন → ফিরে এসে Continue চাপুন</p>
+      <p class="small" style="margin-top:6px">Switch to <b id="fastSwitchHandle2">@account</b> inside X. A web page cannot switch for you — X allows it only inside X.</p>
+      <div class="switch-note" style="margin-top:12px"><b style="font-family:'Hind Siliguri',sans-serif">কেন অটো হয় না?</b> <span style="font-family:'Hind Siliguri',sans-serif">ব্রাউজার পেজ বা এক্সটেনশন ছাড়া কোনো ওয়েবসাইট X-এর অ্যাকাউন্ট বদলাতে পারে না। তাই এই একটা ট্যাপ আপনাকেই করতে হয় — এটাই নিরাপদ পথ।</span></div>
+      <button class="btn fast-primary" style="margin-top:14px" onclick="openSwitchPage()">Open X — Switch Account</button>
+      <button class="btn ghost fast-secondary" style="margin-top:8px;width:100%" onclick="confirmSwitched()">✓ Switched — Continue</button>
+      <button class="btn danger sm" style="margin-top:10px" onclick="exitFastMode()">Exit</button>
     </div>
     <div id="fastMain">
       <div class="row between">
@@ -598,13 +634,13 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <div class="fast-account" id="fastAccount">@account</div>
       <div class="m small" id="fastMeta">Scheduled: —</div>
       <div class="fast-text" id="fastText"></div>
-      <p class="small" style="margin-top:12px;line-height:1.6">Tap “Open X &amp; Post” — X opens with the text filled in. Press <b>Post</b> on X yourself, come back here, then tap “Done — Next”.</p>
+      <p style="font-family:'Hind Siliguri',sans-serif;font-size:13.5px;line-height:1.55;margin-top:10px;color:var(--muted)">Open X চাপুন → X-এ <b>Post</b> নিজে চাপুন → ফিরে Done চাপুন</p>
       <div class="fast-actions">
-        <button class="btn full" style="min-height:52px;font-size:16px" onclick="fastOpenX()">Open X &amp; Post</button>
-        <button class="btn" style="min-height:50px" onclick="fastDoneNext()">Done — Next</button>
-        <button class="btn ghost" style="min-height:50px" onclick="fastSkip()">Skip</button>
-        <button class="btn ghost" onclick="fastCopy()">Copy Text</button>
-        <button class="btn danger" onclick="exitFastMode()">Exit Fast Mode</button>
+        <button class="btn full fast-primary" onclick="fastOpenX()">Open X &amp; Post</button>
+        <button class="btn fast-secondary" onclick="fastDoneNext()">Done — Next</button>
+        <button class="btn ghost fast-secondary" onclick="fastSkip()">Skip</button>
+        <button class="btn ghost" onclick="fastCopy()">Copy</button>
+        <button class="btn danger" onclick="exitFastMode()">Exit</button>
       </div>
     </div>
     <div id="fastComplete" style="display:none;text-align:center;padding:18px 4px 6px">
@@ -723,7 +759,24 @@ function restoreFromIdbIfNeeded(){
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2200);}
+var _toastTimer=null;
+function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){t.classList.remove('show');},2400);}
+/* Open an external page via a real anchor click — survives popup blockers that stop window.open() called from JS. Must be called synchronously inside a tap/click handler. */
+function openUrl(url){
+  try{
+    var a=document.createElement('a');
+    a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){if(a.parentNode)a.parentNode.removeChild(a);},300);
+    return true;
+  }catch(e){
+    try{var w=window.open(url,'_blank');return !!w;}catch(e2){return false;}
+  }
+}
+function openCompose(text){return openUrl('https://x.com/intent/post?text='+encodeURIComponent(text||''));}
+function openSwitchPage(){if(!openUrl('https://x.com/account/switch'))toast('Popup blocked — open x.com/account/switch in a new tab manually');}
 function log(txt){D.logs.unshift({id:uid(),at:new Date().toISOString(),text:txt});}
 function fmtT(iso){if(!iso)return'—';var d=new Date(iso);return d.toLocaleString('en-US',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
 function pill(s){var m={'Ready':'p-ready','Testing':'p-testing','Login Issue':'p-login','Dead':'p-dead','Pending':'p-pending','Done':'p-done'};return '<span class="pill '+(m[s]||'p-pending')+'">'+esc(s)+'</span>';}
@@ -734,7 +787,9 @@ function go(p){
   document.querySelectorAll('[data-p]').forEach(function(b){b.classList.toggle('on',b.dataset.p===p);});
   document.querySelectorAll('section.page').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p);});
   closeMore();
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='calendar')renderCalendar();
+  if(p==='queue')renderQueue();
+  window.scrollTo(0,0);
 }
 function openMore(){document.getElementById('moreSheet').classList.add('open');}
 function closeMore(){var s=document.getElementById('moreSheet');if(s)s.classList.remove('open');}
@@ -758,6 +813,7 @@ function bulkAccounts(){
   if(!lines.length){toast('Paste the handles first');return;}
   var cat=document.getElementById('aBulkCat').value.trim(),added=0;
   lines.forEach(function(h){if(h[0]!=='@')h='@'+h;if(!D.accounts.some(function(a){return a.handle.toLowerCase()===h.toLowerCase();})){D.accounts.push({id:uid(),handle:h,cat:cat,status:'Ready',note:''});added++;}});
+  if(!added){toast('All those accounts are already added — nothing new');return;}
   log('Bulk add: '+added+' accounts');save();render();document.getElementById('aBulk').value='';toast(added+' accounts added');
 }
 function delAccount(id){D.accounts=D.accounts.filter(function(a){return a.id!==id;});save();render();toast('Deleted');}
@@ -798,14 +854,15 @@ function createAllQueue(){
     D.queue.push({id:uid(),account:cb.value,text:txt,at:new Date(base).toISOString(),status:'Pending'});
     made++;
   });
+  if(!made){toast('Nothing new added — this exact post is already queued for the selected account'+(checks.length===1?'':'s'));return;}
   log('One Post → queue created for '+made+' accounts'+(skipped?' ('+skipped+' duplicates skipped)':''));
   save();render();
   toast(made+' queue entries created'+(skipped?' · '+skipped+' duplicate'+(skipped===1?'':'s')+' skipped':''));
-  if(made)go('queue');
+  go('queue');
 }
 
 /* QUEUE */
-function openX(id){var q=D.queue.find(function(x){return x.id===id;});if(!q)return;window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(q.text),'_blank');}
+function openX(id){var q=D.queue.find(function(x){return x.id===id;});if(!q){toast('This entry is gone — refresh the queue');return;}if(!openCompose(q.text))toast('Popup blocked — use Copy, then paste on X');}
 function doneQ(id){D.queue.forEach(function(q){if(q.id===id){q.status='Done';log('Post marked Done: '+q.account);}});save();render();toast('Marked Done');}
 function delQ(id){D.queue=D.queue.filter(function(q){return q.id!==id;});save();render();}
 function clearDone(){D.queue=D.queue.filter(function(q){return q.status!=='Done';});save();render();toast('Done entries cleared');}
@@ -901,11 +958,13 @@ function toggleKeyVis(){
 var fastState={active:false,groups:[],gi:0,idx:0,posted:0,skipped:0,total:0,needSwitch:true};
 function startFastMode(){
   var pend=D.queue.filter(function(q){return q.status==='Pending';}).sort(function(a,b){return a.at<b.at?-1:1;});
-  if(!pend.length){toast('No pending entries — create a queue first');go('queue');return;}
+  if(!pend.length){toast('No pending posts — write a post in Step 2 first');go('queue');return;}
+  var ov=document.getElementById('fastOverlay');
+  if(!ov){toast('Fast Mode could not open — reload the page and try again');return;}
   var order=[],map={};
   pend.forEach(function(q){if(!map[q.account]){map[q.account]=[];order.push(q.account);}map[q.account].push(q.id);});
   fastState={active:true,groups:order.map(function(a){return{account:a,ids:map[a]};}),gi:0,idx:0,posted:0,skipped:0,total:pend.length,needSwitch:true};
-  document.getElementById('fastOverlay').style.display='block';
+  ov.style.display='block';ov.scrollTop=0;
   document.body.style.overflow='hidden';
   window.scrollTo(0,0);
   showFast();
@@ -952,22 +1011,26 @@ function showFast(){
   document.getElementById('fastText').textContent=q.text;
   document.getElementById('fastOverlay').scrollTop=0;
 }
-function confirmSwitched(){fastState.needSwitch=false;showFast();}
+function confirmSwitched(){if(!fastState.active)return;fastState.needSwitch=false;showFast();}
 function fastOpenX(){
-  var q=fastCurrent();if(!q)return;
-  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(q.text),'_blank');
+  var q=fastCurrent();if(!q){toast('Nothing left to post');showFast();return;}
+  if(openCompose(q.text)){toast('X opened — press Post there, then tap Done — Next here');}
+  else{toast('Popup blocked — tap Copy, open X yourself and paste');}
 }
 function fastDoneNext(){
+  if(!fastState.active)return;
   var q=fastCurrent();if(!q){showFast();return;}
   q.status='Done';log('Post marked Done (Fast Mode): '+q.account);
   fastState.posted++;fastState.idx++;save();render();showFast();
 }
 function fastSkip(){
+  if(!fastState.active)return;
   if(!fastCurrent()){showFast();return;}
   fastState.skipped++;fastState.idx++;showFast();
 }
 function fastCopy(){
-  var q=fastCurrent();if(q)copyTxt(q.text);
+  var q=fastCurrent();if(!q){toast('Nothing to copy');return;}
+  copyTxt(q.text);
 }
 function exitFastMode(){
   var posted=fastState.posted;
@@ -1196,7 +1259,23 @@ function sendAiCaption(i){
 /* LINKS */
 function addLink(){var n=document.getElementById('lName').value.trim(),u=document.getElementById('lUrl').value.trim();if(!u){toast('Enter a URL first');return;}D.links.unshift({id:uid(),name:n||u,url:u,note:document.getElementById('lNote').value.trim()});save();render();toast('Link saved');['lName','lUrl','lNote'].forEach(function(i){document.getElementById(i).value='';});}
 function delLink(id){D.links=D.links.filter(function(x){return x.id!==id;});save();render();}
-function copyTxt(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('Copied');});}
+function copyTxt(t){
+  t=String(t==null?'':t);
+  if(!t){toast('Nothing to copy');return;}
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';ta.style.left='0';ta.style.top='0';
+      document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+      var ok=document.execCommand&&document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(ok?'Copied':'Copy failed — long-press the text and copy manually');
+    }catch(e){toast('Copy failed — long-press the text and copy manually');}
+  }
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(t).then(function(){toast('Copied');}).catch(function(){fallback();});
+  }else fallback();
+}
 function copyContent(id){var c=D.contents.find(function(x){return x.id===id;});if(c)copyTxt(fullText(c.caption,c.link,c.tags));}
 function copyLink(id){var l=D.links.find(function(x){return x.id===id;});if(l)copyTxt(l.url);}
 
@@ -1209,12 +1288,12 @@ function addAnalytics(){
 function delAn(id){D.analytics=D.analytics.filter(function(x){return x.id!==id;});save();render();}
 
 /* LOGS */
-function addLogManual(){var t=document.getElementById('logText').value.trim();if(!t)return;log(t);save();render();document.getElementById('logText').value='';toast('Log added');}
+function addLogManual(){var t=document.getElementById('logText').value.trim();if(!t){toast('Write a log entry first');return;}log(t);save();render();document.getElementById('logText').value='';toast('Log added');}
 
 /* SETTINGS */
-function dl(name,content,type){var b=new Blob([content],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+function dl(name,content,type){var b=new Blob([content],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},600);}
 function backup(){dl('automation-tools-backup.json',JSON.stringify(D,null,2),'application/json');try{localStorage.setItem(BKKEY,String(Date.now()));}catch(e){}setTimeout(render,50);toast('Backup downloaded — keep this file safe');}
-function restore(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||!Array.isArray(d.accounts))throw 0;D=normalizeData(d);save();render();toast('Backup restored');}catch(e){toast('That file is not a valid backup');}};r.readAsText(f);}
+function restore(inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||!Array.isArray(d.accounts))throw 0;D=normalizeData(d);save();render();toast('Backup restored');}catch(e){toast('That file is not a valid backup');}};r.onerror=function(){toast('Could not read that file — try again');};r.readAsText(f);}
 var resetArmed=false;
 function resetAll(){if(!resetArmed){resetArmed=true;toast('Tap again to delete ALL data');setTimeout(function(){resetArmed=false;},3000);return;}resetArmed=false;D={accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[],tagbank:[]};save();render();toast('All data deleted');}
 function dlKit(k){
@@ -1261,7 +1340,8 @@ function render(){
     return '<div class="item"><div class="t">'+esc(c.title||'(No title)')+'</div><div style="white-space:pre-wrap">'+esc(fullText(c.caption,c.link,c.tags))+'</div>'+
     '<div class="row mt"><button class="btn sm" onclick="useContent(\''+c.id+'\')">Send to One Post</button><button class="btn ghost sm" onclick="copyContent(\''+c.id+'\')">Copy</button><button class="btn danger sm" onclick="delContent(\''+c.id+'\')">Delete</button></div></div>';
   }).join(''):'<div class="empty">No templates saved yet.</div>';
-  renderQueue();renderTagBank();renderCalendar();
+  renderQueue();renderTagBank();
+  if(document.getElementById('p-calendar').classList.contains('on'))renderCalendar();
   document.getElementById('linkList').innerHTML=D.links.length?D.links.map(function(l){
     return '<div class="item"><div class="t">'+esc(l.name)+'</div><div class="m">'+esc(l.url)+'</div>'+(l.note?'<div class="m">'+esc(l.note)+'</div>':'')+
     '<div class="row mt"><button class="btn ghost sm" onclick="copyLink(\''+l.id+'\')">Copy</button><button class="btn danger sm" onclick="delLink(\''+l.id+'\')">Delete</button></div></div>';
