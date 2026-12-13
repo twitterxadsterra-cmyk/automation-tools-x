@@ -178,6 +178,18 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 .switch-note{background:#fffbeb;border:1px solid #fedf89;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.55;text-align:left}
 .item{border:1px solid var(--line);border-radius:16px;padding:10px 11px;margin-top:8px;background:#fff;box-shadow:var(--shadow-sm)}
 .stat{border-radius:16px}
+.speedbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.speedbar .btn{flex:1;min-width:120px}
+.recentrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rchip{border:1px solid var(--line);background:#f0f9ff;color:var(--sky-d);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rchip:active{transform:scale(.97)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.successbar{display:none;background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:14px;padding:12px;margin-top:12px}
+.successbar.show{display:block}
+.fast-sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 0 calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 4px);margin-top:12px;z-index:5}
+.fast-sticky .btn{width:100%;min-height:56px;font-size:16.5px;border-radius:16px}
+.kbdhint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.kbdhint b{background:#eef6fc;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -349,10 +361,25 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
         <div class="small" style="margin-top:6px">Character count follows X's rule: a link counts as 23 characters.</div>
       </div>
       <div class="dupwarn" id="oDup"></div>
+      <div class="speedbar">
+        <button class="btn ghost" type="button" onclick="reuseLastPost()">↺ Reuse Last Post<span class="bnsub">আগের পোস্ট আবার</span></button>
+        <button class="btn ghost" type="button" onclick="applyDefaults(true)">⚡ Apply Defaults<span class="bnsub">ডিফল্ট লিংক + হ্যাশট্যাগ</span></button>
+      </div>
+      <div id="recentWrap" style="display:none"><label style="margin-top:12px">Recent captions — tap to reuse</label><div class="recentrow" id="recentRow"></div></div>
+      <label>Bulk captions — one per line (optional, fastest for many posts)</label>
+      <textarea id="oBulkCaps" rows="3" placeholder="Caption 1&#10;Caption 2&#10;Caption 3"></textarea>
+      <p class="small">Bulk mode: every line becomes a post for every selected account, using the link + hashtags above.</p>
       <label>Schedule Time</label>
       <input id="oTime" type="datetime-local">
       <label class="switch"><input type="checkbox" id="oVary"> Slightly change the hashtag order for each account</label>
-      <label class="switch"><input type="checkbox" id="oStagger"> Stagger each account's time by 5 minutes</label>
+      <label class="switch"><input type="checkbox" id="oStagger" checked> Stagger posts apart</label>
+      <div class="chiprow" role="group" aria-label="Stagger gap">
+        <span class="small" style="align-self:center;font-weight:700">Gap:</span>
+        <button type="button" class="chip stag-chip" data-min="0" onclick="setStagger(0)">0 min</button>
+        <button type="button" class="chip stag-chip on" data-min="5" onclick="setStagger(5)">5 min</button>
+        <button type="button" class="chip stag-chip" data-min="15" onclick="setStagger(15)">15 min</button>
+      </div>
+      <div class="successbar" id="onePostDone"><b>Queue ready ✓</b><span class="bnsub">কিউ তৈরি — এখনই Fast Mode শুরু করুন</span><button class="btn mt" style="width:100%;min-height:52px;font-size:16px" onclick="startFastMode()">▶ Start Fast Mode Now</button><button class="btn ghost sm mt" style="width:100%" onclick="go('queue')">View Queue Instead</button></div>
       <div class="row between mt">
         <h3>Select Accounts</h3>
         <div class="row">
@@ -362,6 +389,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       </div>
       <div id="oAccList"></div>
       <button class="btn mt" style="width:100%" onclick="createAllQueue()">Create Queue for All Selected</button>
+      <button class="btn ghost mt" style="width:100%" onclick="createBulkQueue()">Create Queue from Bulk Lines</button>
     </div>
   </section>
 
@@ -378,6 +406,7 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       </div>
       <div class="row mt">
         <button class="btn ghost" onclick="copyAllQueue()">Copy All Pending</button>
+        <button class="btn ghost" onclick="duplicateTomorrow()">Duplicate Pending → Tomorrow</button>
         <button class="btn ghost" onclick="clearDone()">Clear Done</button>
       </div>
       <div id="queueList"></div>
@@ -403,6 +432,15 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <button class="btn mt" style="width:100%" onclick="addLink()">Save Link</button>
     </div>
     <div class="card"><h2>Saved Links</h2><div id="linkList"></div></div>
+    <div class="card">
+      <h2>Speed Defaults<span class="bnsub">প্রতিবার অটো বসবে</span></h2>
+      <p class="sub">Pick a default link and a default hashtag set once. In One Post, “Apply Defaults” fills any empty link/hashtag field with these — no retyping, no hunting through lists.</p>
+      <label>Default link</label>
+      <select id="defLinkSel" onchange="saveDefaults()"><option value="">— None —</option></select>
+      <label>Default hashtag set</label>
+      <select id="defTagSel" onchange="saveDefaults()"><option value="">— None —</option></select>
+      <label class="switch"><input type="checkbox" id="defAuto" onchange="saveDefaults()"> Auto-apply defaults when a field is empty at queue time</label>
+    </div>
   </section>
 
   <!-- ANALYTICS -->
@@ -637,11 +675,12 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <p style="font-family:'Hind Siliguri',sans-serif;font-size:13.5px;line-height:1.55;margin-top:10px;color:var(--muted)">Open X চাপুন → X-এ <b>Post</b> নিজে চাপুন → ফিরে Done চাপুন</p>
       <div class="fast-actions">
         <button class="btn full fast-primary" onclick="fastOpenX()">Open X &amp; Post</button>
-        <button class="btn fast-secondary" onclick="fastDoneNext()">Done — Next</button>
         <button class="btn ghost fast-secondary" onclick="fastSkip()">Skip</button>
         <button class="btn ghost" onclick="fastCopy()">Copy</button>
         <button class="btn danger" onclick="exitFastMode()">Exit</button>
       </div>
+      <p class="small" style="margin-top:8px;text-align:center">Opening X also copies the text automatically — if X opens empty, just paste.</p>
+      <div class="fast-sticky"><button class="btn" onclick="fastDoneNext()">✓ Done — Next Post</button><div class="kbdhint">Desktop keys: <b>Enter</b> Done · <b>O</b> Open X · <b>C</b> Copy · <b>S</b> Skip</div></div>
     </div>
     <div id="fastComplete" style="display:none;text-align:center;padding:18px 4px 6px">
       <div style="font-size:34px;font-weight:800;letter-spacing:-.02em">All done</div>
@@ -681,8 +720,19 @@ var BKKEY='atg_last_backup_v1';
 var D=load();
 function normalizeData(d){
   if(!d||typeof d!=='object')d={};
-  ['accounts','contents','queue','links','analytics','logs','tagbank'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
+  ['accounts','contents','queue','links','analytics','logs','tagbank','recent'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
+  if(!d.settings||typeof d.settings!=='object')d.settings={};
+  if(typeof d.settings.defaultLinkId!=='string')d.settings.defaultLinkId='';
+  if(typeof d.settings.defaultTagSetId!=='string')d.settings.defaultTagSetId='';
+  if(typeof d.settings.staggerMin!=='number')d.settings.staggerMin=5;
+  if(typeof d.settings.autoDefaults!=='boolean')d.settings.autoDefaults=true;
+  if(typeof d.settings.lastSwitched!=='string')d.settings.lastSwitched='';
+  if(!('lastPost' in d))d.lastPost=null;
   return d;
+}
+function pushRecent(cap){
+  cap=(cap||'').trim();if(!cap)return;
+  D.recent=[cap].concat(D.recent.filter(function(x){return x!==cap;})).slice(0,8);
 }
 function load(){
   /* Never wipe on load: parse what exists, merge/normalize missing lists only. */
@@ -787,8 +837,12 @@ function go(p){
   document.querySelectorAll('[data-p]').forEach(function(b){b.classList.toggle('on',b.dataset.p===p);});
   document.querySelectorAll('section.page').forEach(function(s){s.classList.toggle('on',s.id==='p-'+p);});
   closeMore();
+  /* Lazy: heavy lists render only when their page is opened */
   if(p==='calendar')renderCalendar();
   if(p==='queue')renderQueue();
+  if(p==='studio')renderTagBank();
+  if(p==='links')renderDefaults();
+  if(p==='onepost'){renderRecent();syncStaggerChips();}
   window.scrollTo(0,0);
 }
 function openMore(){document.getElementById('moreSheet').classList.add('open');}
@@ -837,28 +891,118 @@ function useContent(id){
 
 /* ONE POST -> ALL */
 function selAll(v){document.querySelectorAll('#oAccList input[type=checkbox]').forEach(function(c){c.checked=v;});}
+/* SPEED: defaults, recent, stagger presets */
+function defaultLinkUrl(){var l=D.links.find(function(x){return x.id===D.settings.defaultLinkId;});return l?l.url:'';}
+function defaultTagsText(){var t=D.tagbank.find(function(x){return x.id===D.settings.defaultTagSetId;});return t?t.tags:'';}
+function applyDefaults(manual){
+  var linkEl=document.getElementById('oLink'),tagEl=document.getElementById('oTags'),filled=[];
+  if(linkEl&&!linkEl.value.trim()&&defaultLinkUrl()){linkEl.value=defaultLinkUrl();filled.push('link');}
+  if(tagEl&&!tagEl.value.trim()&&defaultTagsText()){tagEl.value=defaultTagsText();filled.push('hashtags');}
+  if(filled.length)updPreview();
+  if(manual)toast(filled.length?('Defaults added: '+filled.join(' + ')):'Nothing to add — set defaults in Links page, or fields are already filled');
+  return filled.length>0;
+}
+function saveDefaults(){
+  var ls=document.getElementById('defLinkSel'),ts=document.getElementById('defTagSel'),au=document.getElementById('defAuto');
+  if(ls)D.settings.defaultLinkId=ls.value;
+  if(ts)D.settings.defaultTagSetId=ts.value;
+  if(au)D.settings.autoDefaults=au.checked;
+  save();toast('Speed defaults saved');
+}
+function renderDefaults(){
+  var ls=document.getElementById('defLinkSel'),ts=document.getElementById('defTagSel'),au=document.getElementById('defAuto');
+  if(ls){ls.innerHTML='<option value="">— None —</option>'+D.links.map(function(l){return '<option value="'+l.id+'"'+(D.settings.defaultLinkId===l.id?' selected':'')+'>'+esc(l.name)+'</option>';}).join('');}
+  if(ts){ts.innerHTML='<option value="">— None —</option>'+D.tagbank.map(function(t){return '<option value="'+t.id+'"'+(D.settings.defaultTagSetId===t.id?' selected':'')+'>'+esc(t.name)+'</option>';}).join('');}
+  if(au)au.checked=!!D.settings.autoDefaults;
+}
+function setStagger(m){D.settings.staggerMin=m;save();syncStaggerChips();toast(m===0?'No stagger — all at the same time':('Stagger gap: '+m+' min'));}
+function syncStaggerChips(){document.querySelectorAll('.stag-chip').forEach(function(c){c.classList.toggle('on',+c.getAttribute('data-min')===D.settings.staggerMin);});}
+function renderRecent(){
+  var w=document.getElementById('recentWrap'),r=document.getElementById('recentRow');if(!w||!r)return;
+  if(!D.recent.length){w.style.display='none';return;}
+  w.style.display='block';
+  r.innerHTML=D.recent.map(function(c,i){return '<button type="button" class="rchip" onclick="useRecent('+i+')" title="'+esc(c)+'">'+esc(c.length>42?c.slice(0,42)+'…':c)+'</button>';}).join('');
+}
+function useRecent(i){var c=D.recent[i];if(!c)return;document.getElementById('oCaption').value=c;updPreview();toast('Caption loaded — tap Create Queue');}
+function reuseLastPost(){
+  if(!D.lastPost){toast('No previous post yet — create one queue first');return;}
+  document.getElementById('oCaption').value=D.lastPost.caption||'';
+  document.getElementById('oLink').value=D.lastPost.link||'';
+  document.getElementById('oTags').value=D.lastPost.tags||'';
+  updPreview();toast('Last post loaded — edit if needed, then Create Queue');
+}
 function rotateTags(tags,n){if(!tags)return'';var a=tags.split(/\s+/).filter(Boolean);if(a.length<2)return tags;n=n%a.length;return a.slice(n).concat(a.slice(0,n)).join(' ');}
+function selectedAccounts(){return [].slice.call(document.querySelectorAll('#oAccList input[type=checkbox]:checked')).map(function(c){return c.value;});}
+function showQueueReady(made,skipped){
+  var bar=document.getElementById('onePostDone');
+  if(bar)bar.classList.add('show');
+  toast(made+' queue entries created'+(skipped?' · '+skipped+' duplicate'+(skipped===1?'':'s')+' skipped':'')+' — Start Fast Mode below');
+  if(bar)bar.scrollIntoView({behavior:'smooth',block:'center'});
+}
 function createAllQueue(){
+  if(D.settings.autoDefaults)applyDefaults(false);
   var cap=document.getElementById('oCaption').value.trim(),link=document.getElementById('oLink').value.trim(),tags=document.getElementById('oTags').value.trim();
   var time=document.getElementById('oTime').value;
   if(!cap&&!link){toast('Write a caption or a link first');return;}
-  var checks=[].slice.call(document.querySelectorAll('#oAccList input[type=checkbox]:checked'));
-  if(!checks.length){toast('Select at least one account');return;}
-  var vary=document.getElementById('oVary').checked,stag=document.getElementById('oStagger').checked,made=0,skipped=0;
-  checks.forEach(function(cb,i){
+  var accs=selectedAccounts();
+  if(!accs.length){toast('Select at least one account');return;}
+  var vary=document.getElementById('oVary').checked,stag=document.getElementById('oStagger').checked,gap=D.settings.staggerMin,made=0,skipped=0;
+  accs.forEach(function(acc,i){
     var base=time?new Date(time).getTime():Date.now();
-    if(stag)base+=i*5*60000;
+    if(stag)base+=i*gap*60000;
     var tg=vary?rotateTags(tags,i):tags;
     var txt=fullText(cap,link,tg);
-    if(D.queue.some(function(q){return q.account===cb.value&&q.text===txt&&q.status==='Pending';})){skipped++;return;}
-    D.queue.push({id:uid(),account:cb.value,text:txt,at:new Date(base).toISOString(),status:'Pending'});
+    if(D.queue.some(function(q){return q.account===acc&&q.text===txt&&q.status==='Pending';})){skipped++;return;}
+    D.queue.push({id:uid(),account:acc,text:txt,at:new Date(base).toISOString(),status:'Pending'});
     made++;
   });
-  if(!made){toast('Nothing new added — this exact post is already queued for the selected account'+(checks.length===1?'':'s'));return;}
+  if(!made){toast('Nothing new added — this exact post is already queued for the selected account'+(accs.length===1?'':'s'));return;}
+  D.lastPost={caption:cap,link:link,tags:tags};pushRecent(cap);
   log('One Post → queue created for '+made+' accounts'+(skipped?' ('+skipped+' duplicates skipped)':''));
-  save();render();
-  toast(made+' queue entries created'+(skipped?' · '+skipped+' duplicate'+(skipped===1?'':'s')+' skipped':''));
-  go('queue');
+  save();render();renderRecent();
+  showQueueReady(made,skipped);
+}
+function createBulkQueue(){
+  if(D.settings.autoDefaults)applyDefaults(false);
+  var raw=document.getElementById('oBulkCaps').value;
+  var lines=raw.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+  var link=document.getElementById('oLink').value.trim(),tags=document.getElementById('oTags').value.trim();
+  if(!lines.length){toast('Paste captions first — one per line in the Bulk box');return;}
+  var accs=selectedAccounts();
+  if(!accs.length){toast('Select at least one account');return;}
+  var time=document.getElementById('oTime').value;
+  var stag=document.getElementById('oStagger').checked,gap=D.settings.staggerMin,made=0,skipped=0,counter=0;
+  lines.forEach(function(cap){
+    accs.forEach(function(acc){
+      var base=time?new Date(time).getTime():Date.now();
+      if(stag)base+=counter*gap*60000;
+      counter++;
+      var txt=fullText(cap,link,tags);
+      if(D.queue.some(function(q){return q.account===acc&&q.text===txt&&q.status==='Pending';})){skipped++;return;}
+      D.queue.push({id:uid(),account:acc,text:txt,at:new Date(base).toISOString(),status:'Pending'});
+      made++;
+    });
+    pushRecent(cap);
+  });
+  if(lines.length)D.lastPost={caption:lines[0],link:link,tags:tags};
+  if(!made){toast('Nothing new added — all of these are already queued');return;}
+  log('Bulk → '+made+' queue entries from '+lines.length+' captions');
+  save();render();renderRecent();
+  document.getElementById('oBulkCaps').value='';
+  showQueueReady(made,skipped);
+}
+function duplicateTomorrow(){
+  var pend=D.queue.filter(function(q){return q.status==='Pending';});
+  if(!pend.length){toast('No pending posts to duplicate');return;}
+  var made=0,skipped=0;
+  pend.forEach(function(q){
+    var at=new Date(new Date(q.at).getTime()+24*3600000).toISOString();
+    if(D.queue.some(function(x){return x.account===q.account&&x.text===q.text&&x.at===at&&x.status==='Pending';})){skipped++;return;}
+    D.queue.push({id:uid(),account:q.account,text:q.text,at:at,status:'Pending'});made++;
+  });
+  if(!made){toast('Already duplicated for tomorrow');return;}
+  log('Queue duplicated to tomorrow: '+made+' posts');save();render();
+  toast(made+' posts copied to tomorrow'+(skipped?' · '+skipped+' already there':''));
 }
 
 /* QUEUE */
@@ -963,7 +1107,10 @@ function startFastMode(){
   if(!ov){toast('Fast Mode could not open — reload the page and try again');return;}
   var order=[],map={};
   pend.forEach(function(q){if(!map[q.account]){map[q.account]=[];order.push(q.account);}map[q.account].push(q.id);});
-  fastState={active:true,groups:order.map(function(a){return{account:a,ids:map[a]};}),gi:0,idx:0,posted:0,skipped:0,total:pend.length,needSwitch:true};
+  var firstAcc=order[0];
+  var skipFirstSwitch=(firstAcc===D.settings.lastSwitched);
+  fastState={active:true,groups:order.map(function(a){return{account:a,ids:map[a]};}),gi:0,idx:0,posted:0,skipped:0,total:pend.length,needSwitch:!skipFirstSwitch};
+  if(skipFirstSwitch)setTimeout(function(){toast('Already on '+firstAcc+' — switch screen skipped');},60);
   ov.style.display='block';ov.scrollTop=0;
   document.body.style.overflow='hidden';
   window.scrollTo(0,0);
@@ -978,7 +1125,9 @@ function fastCurrent(){
       if(q&&q.status==='Pending')return q;
       fastState.idx++;
     }
-    fastState.gi++;fastState.idx=0;fastState.needSwitch=true;
+    fastState.gi++;fastState.idx=0;
+    var nxt=fastState.groups[fastState.gi];
+    fastState.needSwitch=nxt?(nxt.account!==D.settings.lastSwitched):true;
   }
   return null;
 }
@@ -1011,11 +1160,25 @@ function showFast(){
   document.getElementById('fastText').textContent=q.text;
   document.getElementById('fastOverlay').scrollTop=0;
 }
-function confirmSwitched(){if(!fastState.active)return;fastState.needSwitch=false;showFast();}
+function confirmSwitched(){if(!fastState.active)return;var g=fastGroup();if(g){D.settings.lastSwitched=g.account;save();}fastState.needSwitch=false;showFast();}
+function copyTextSync(t){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';ta.style.left='0';ta.style.top='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+    var ok=document.execCommand&&document.execCommand('copy');
+    document.body.removeChild(ta);
+    if(ok)return true;
+  }catch(e){}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(function(){});return true;}
+  return false;
+}
 function fastOpenX(){
   var q=fastCurrent();if(!q){toast('Nothing left to post');showFast();return;}
-  if(openCompose(q.text)){toast('X opened — press Post there, then tap Done — Next here');}
-  else{toast('Popup blocked — tap Copy, open X yourself and paste');}
+  var opened=openCompose(q.text);
+  var copied=copyTextSync(q.text);
+  if(opened)toast(copied?'X opened + text copied — press Post on X, then Done here':'X opened — press Post there, then tap Done here');
+  else toast(copied?'Popup blocked — text copied, open X yourself and paste':'Popup blocked — tap Copy, open X yourself and paste');
 }
 function fastDoneNext(){
   if(!fastState.active)return;
@@ -1040,6 +1203,18 @@ function exitFastMode(){
   go('queue');
   if(posted)toast(posted+' posted in Fast Mode');
 }
+document.addEventListener('keydown',function(e){
+  if(!fastState.active)return;
+  var t=e.target,tag=t&&t.tagName?t.tagName.toLowerCase():'';
+  if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var sw=document.getElementById('fastSwitch');
+  var switchVisible=sw&&sw.style.display!=='none';
+  if(e.key==='Enter'){e.preventDefault();if(switchVisible)confirmSwitched();else fastDoneNext();}
+  else if(e.key==='o'||e.key==='O'){if(!switchVisible)fastOpenX();}
+  else if(e.key==='c'||e.key==='C'){if(!switchVisible)fastCopy();}
+  else if(e.key==='s'||e.key==='S'){if(!switchVisible)fastSkip();}
+});
 
 /* AI STUDIO */
 var AIK='atg_ai_keys_v1';
@@ -1213,7 +1388,8 @@ function generateAI(){
 function aiTagsLine(){if(!aiResult)return'';return aiResult.hashtags.medium.concat(aiResult.hashtags.large).join(' ');}
 function renderAiResult(model){
   var o=aiResult;if(!o)return;
-  var h='<p class="small" style="margin-top:14px">Generated with <b>'+esc(model)+'</b> · Topic: '+esc(document.getElementById('aiTopic').value.trim())+'</p>';
+  var h='<button class="btn mt" style="width:100%;min-height:52px;font-size:16px" onclick="useBestCaptionToQueue()">⚡ Use Best Caption → Create Queue</button><p class="small" style="margin-top:6px;text-align:center">One tap: best caption + link + hashtags go to One Post and the queue is created for all Ready accounts.</p>';
+  h+='<p class="small" style="margin-top:14px">Generated with <b>'+esc(model)+'</b> · Topic: '+esc(document.getElementById('aiTopic').value.trim())+'</p>';
   h+='<h3 style="margin-top:16px">Caption Variations</h3>';
   h+=o.captions.map(function(c,i){
     return '<div class="item"><div style="white-space:pre-wrap;word-break:break-word">'+esc(c)+'</div>'+
@@ -1255,6 +1431,16 @@ function sendAiCaption(i){
   document.getElementById('oTags').value=aiTagsLine();
   updPreview();go('onepost');toast('Loaded into One Post — select accounts and create the queue');
 }
+function useBestCaptionToQueue(){
+  if(!aiResult||!aiResult.captions.length){toast('Generate captions first');return;}
+  if(!D.accounts.length){toast('Add an account first — Step 1 on Home');go('accounts');return;}
+  document.getElementById('oCaption').value=aiResult.captions[0];
+  document.getElementById('oLink').value=document.getElementById('aiLink').value.trim();
+  document.getElementById('oTags').value=aiTagsLine();
+  updPreview();go('onepost');
+  /* Ready accounts are pre-checked in the list — create immediately */
+  createAllQueue();
+}
 
 /* LINKS */
 function addLink(){var n=document.getElementById('lName').value.trim(),u=document.getElementById('lUrl').value.trim();if(!u){toast('Enter a URL first');return;}D.links.unshift({id:uid(),name:n||u,url:u,note:document.getElementById('lNote').value.trim()});save();render();toast('Link saved');['lName','lUrl','lNote'].forEach(function(i){document.getElementById(i).value='';});}
@@ -1295,7 +1481,7 @@ function dl(name,content,type){var b=new Blob([content],{type:type||'text/plain'
 function backup(){dl('automation-tools-backup.json',JSON.stringify(D,null,2),'application/json');try{localStorage.setItem(BKKEY,String(Date.now()));}catch(e){}setTimeout(render,50);toast('Backup downloaded — keep this file safe');}
 function restore(inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||!Array.isArray(d.accounts))throw 0;D=normalizeData(d);save();render();toast('Backup restored');}catch(e){toast('That file is not a valid backup');}};r.onerror=function(){toast('Could not read that file — try again');};r.readAsText(f);}
 var resetArmed=false;
-function resetAll(){if(!resetArmed){resetArmed=true;toast('Tap again to delete ALL data');setTimeout(function(){resetArmed=false;},3000);return;}resetArmed=false;D={accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[],tagbank:[]};save();render();toast('All data deleted');}
+function resetAll(){if(!resetArmed){resetArmed=true;toast('Tap again to delete ALL data');setTimeout(function(){resetArmed=false;},3000);return;}resetArmed=false;D=normalizeData({accounts:[],contents:[],queue:[],links:[],analytics:[],logs:[],tagbank:[],recent:[]});save();render();toast('All data deleted');}
 function dlKit(k){
   if(k==='readme')dl('README.md','# Automation Tools — GitHub Pages Setup\n\n## 1. Create the repo\nCreate a new Public repository on GitHub (GitHub Pages needs a Public repo on the free plan).\n\n## 2. Upload the file\nUpload this page as `index.html` in the repo root. That is the only file the site needs.\n\n## 3. Turn on GitHub Pages\nSettings > Pages > Source: Deploy from a branch > main / root > Save.\nYour site goes live at username.github.io/repo-name.\n\n## How posting works\nPosting is Fast Manual Mode only: queue posts in the dashboard, start Fast Manual Mode,\nand press Post on X yourself for each one. There is no automatic or offline posting.\nAll data is stored only in your browser - take a backup from Settings before changing phones.\n\n## Warning\nNever put passwords, cookies or tokens in the repo. Public code is visible to everyone.\n');
 }
@@ -1340,8 +1526,12 @@ function render(){
     return '<div class="item"><div class="t">'+esc(c.title||'(No title)')+'</div><div style="white-space:pre-wrap">'+esc(fullText(c.caption,c.link,c.tags))+'</div>'+
     '<div class="row mt"><button class="btn sm" onclick="useContent(\''+c.id+'\')">Send to One Post</button><button class="btn ghost sm" onclick="copyContent(\''+c.id+'\')">Copy</button><button class="btn danger sm" onclick="delContent(\''+c.id+'\')">Delete</button></div></div>';
   }).join(''):'<div class="empty">No templates saved yet.</div>';
-  renderQueue();renderTagBank();
+  /* Lazy render: only the visible page's heavy list is rebuilt */
+  if(document.getElementById('p-queue').classList.contains('on'))renderQueue();
+  if(document.getElementById('p-studio').classList.contains('on'))renderTagBank();
   if(document.getElementById('p-calendar').classList.contains('on'))renderCalendar();
+  if(document.getElementById('p-links').classList.contains('on'))renderDefaults();
+  if(document.getElementById('p-onepost').classList.contains('on'))renderRecent();
   document.getElementById('linkList').innerHTML=D.links.length?D.links.map(function(l){
     return '<div class="item"><div class="t">'+esc(l.name)+'</div><div class="m">'+esc(l.url)+'</div>'+(l.note?'<div class="m">'+esc(l.note)+'</div>':'')+
     '<div class="row mt"><button class="btn ghost sm" onclick="copyLink(\''+l.id+'\')">Copy</button><button class="btn danger sm" onclick="delLink(\''+l.id+'\')">Delete</button></div></div>';
@@ -1361,6 +1551,7 @@ var now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
 document.getElementById('oTime').value=now.toISOString().slice(0,16);
 document.getElementById('anDate').value=now.toISOString().slice(0,10);
 render();
+renderRecent();syncStaggerChips();renderDefaults();
 setAiProvider('groq');
 updPreview();
 restoreFromIdbIfNeeded();
