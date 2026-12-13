@@ -190,6 +190,36 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
 .fast-sticky .btn{width:100%;min-height:56px;font-size:16.5px;border-radius:16px}
 .kbdhint{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 .kbdhint b{background:#eef6fc;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11.5px}
+/* --- Premium clarity pass v9 --- */
+:root{--r:24px;--shadow:0 2px 4px rgba(16,24,40,.04),0 12px 32px rgba(16,24,40,.06);--shadow-sm:0 1px 3px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.04)}
+body{background:#f8fafc}
+.card{padding:20px 18px;margin:14px 0;border-radius:24px}
+.card h2{font-size:17px;letter-spacing:-.02em}
+.more-wrap{margin-top:16px;border:1.5px solid var(--line);border-radius:18px;background:#fbfdff;overflow:hidden}
+.more-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:none;padding:14px 16px;cursor:pointer;font:inherit;text-align:left}
+.more-head b{font-size:14px}
+.more-head span{font-size:12px;color:var(--muted);font-weight:700}
+.more-body{display:none;padding:4px 16px 16px;background:#fff;border-top:1px solid var(--line)}
+.more-body.open{display:block;animation:fadeUp .25s ease both}
+.more-chev{transition:transform .2s}
+.more-wrap.open .more-chev{transform:rotate(180deg)}
+.autotag-box{margin-top:12px;border:1.5px solid #e0e7ff;background:linear-gradient(180deg,#f5f7ff,#fff);border-radius:16px;padding:12px 13px;display:none}
+.autotag-box.show{display:block;animation:fadeUp .25s ease both}
+.autotag-box h4{margin:0;font-size:13px}
+.reach-row{margin-top:10px}
+.reach-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4338ca}
+.reach-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.reach-tag{border:1px solid #ddd6fe;background:#fff;color:#4f46e5;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700}
+.apply-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.mode-seg{display:flex;background:#f1f5f9;border-radius:999px;padding:4px;gap:4px}
+.mode-seg button{flex:1;border:none;background:transparent;border-radius:999px;padding:9px 10px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--muted)}
+.mode-seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.short-badge{display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800}
+.char-pill{font-size:11px;font-weight:800;background:#f1f5f9;border-radius:999px;padding:3px 8px;color:var(--muted)}
+.char-pill.ok{background:#ecfdf5;color:#047857}
+.cta-select{margin-top:8px}
+.premium-hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}
+.onepost-primary{position:sticky;bottom:10px;z-index:3;box-shadow:0 10px 24px rgba(2,132,199,.22)!important}
 </style>
 </head>
 <body>
@@ -324,9 +354,31 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
       <div id="aiKeyList"></div>
     </div>
     <div class="card">
-      <h2>Generate Suggestions</h2>
+      <h2>Generate Suggestions<span class="bnsub">ক্যাপশন বানান — short বা standard</span></h2>
+      <label>Caption style</label>
+      <div class="mode-seg" role="group" aria-label="Caption length">
+        <button type="button" id="modeStandard" class="on" onclick="setCaptionMode('standard')">Standard</button>
+        <button type="button" id="modeShort" onclick="setCaptionMode('short')">Short Caption · ~50 chars</button>
+      </div>
+      <div id="shortOpts" style="display:none;margin-top:12px">
+        <span class="short-badge">Short mode · English · ~50 characters</span>
+        <p class="small" style="margin-top:8px;line-height:1.6">Each caption stays around 50 characters and ends with an <b>honest</b> call-to-action only — no fake offers, no countdown tricks, no “click to claim” promises.</p>
+        <label>Honest CTA ending</label>
+        <select id="aiCta" class="cta-select">
+          <option value="Watch the video">Watch the video</option>
+          <option value="See the photo">See the photo</option>
+          <option value="Watch till the end">Watch till the end</option>
+          <option value="Check this out">Check this out</option>
+          <option value="See more inside">See more inside</option>
+          <option value="">No CTA — just the caption</option>
+        </select>
+        <div class="row mt" style="gap:6px">
+          <button type="button" class="btn ghost sm" onclick="previewLocalShort()">Preview local short ideas (no key needed)</button>
+        </div>
+        <div id="localShortOut"></div>
+      </div>
       <label>Topic / niche</label>
-      <input id="aiTopic" placeholder="e.g. Funny baby moments, Budget travel in Bangladesh, Cricket highlights">
+      <input id="aiTopic" placeholder="e.g. Funny baby moments, Budget travel in Bangladesh, Cricket highlights" oninput="if(captionMode==='short')previewLocalShort(true)">
       <div class="grid2">
         <div><label>Language</label>
           <select id="aiLang"><option>English</option><option>Bangla</option><option>Mixed</option></select></div>
@@ -344,52 +396,80 @@ code{background:#eef6fc;padding:2px 7px;border-radius:7px;font-size:13px}
     </div>
   </section>
 
-  <!-- ONE POST -->
+  <!-- ONE POST — clean, one primary action -->
   <section class="page" id="p-onepost">
     <div class="card">
-      <h2>One Post → All Accounts<span class="bnsub">এক পোস্ট, সব অ্যাকাউন্টে</span></h2>
-      <p class="sub">Write one post — one tap creates a queue entry for every account you select. Each post opens on X's official compose page, and the final Post tap is always yours.</p>
-      <label>Caption</label>
-      <textarea id="oCaption" rows="3" placeholder="Write the post text..." oninput="updPreview()"></textarea>
+      <h2>One Post → All Accounts<span class="bnsub">এক পোস্ট, সব অ্যাকাউন্টে — সহজভাবে</span></h2>
+      <p class="sub">Write one post. One tap creates the queue. You always press Post on X yourself.</p>
+
+      <label>Caption <span style="font-weight:500;text-transform:none;letter-spacing:0">— type here, hashtags auto-suggest below</span></label>
+      <textarea id="oCaption" rows="3" placeholder="Write the post text... e.g. Funny baby tries first lemon" oninput="updPreview();scheduleAutoTags()"></textarea>
+
+      <div class="autotag-box" id="autoTagBox" aria-live="polite">
+        <div class="row between"><h4>✦ Auto Hashtags — SEO</h4><span class="char-pill" id="autoTagCount">from your caption</span></div>
+        <p class="small" style="margin-top:4px">Made from your caption keywords. Pick a set — no repetition, no spam. <span style="font-family:'Hind Siliguri'">এক ট্যাপে বসে যাবে</span></p>
+        <div id="autoTagSets"></div>
+        <div class="apply-row">
+          <button type="button" class="btn sm" onclick="applyAutoTagSet('balanced')">Apply Balanced Mix</button>
+          <button type="button" class="btn ghost sm" onclick="applyAutoTagSet('small')">Small Only</button>
+          <button type="button" class="btn ghost sm" onclick="applyAutoTagSet('medium')">Medium Only</button>
+          <button type="button" class="btn ghost sm" onclick="applyAutoTagSet('large')">Large Only</button>
+        </div>
+      </div>
+
       <label>Link</label>
       <input id="oLink" placeholder="https://..." oninput="updPreview()">
       <label>Hashtags</label>
-      <input id="oTags" placeholder="#viral #news" oninput="updPreview()">
+      <input id="oTags" placeholder="#viral #news — or use Auto above" oninput="updPreview()">
+
       <div class="pvbox">
         <div class="row between"><span style="font-weight:800;font-size:13px">Post Preview</span><span class="ccount" id="oCount">0 / 280</span></div>
         <div class="pvtext" id="oPreview" style="color:var(--muted)">Your post will appear here…</div>
-        <div class="small" style="margin-top:6px">Character count follows X's rule: a link counts as 23 characters.</div>
+        <div class="small" style="margin-top:6px">X counts a link as 23 characters.</div>
       </div>
       <div class="dupwarn" id="oDup"></div>
-      <div class="speedbar">
-        <button class="btn ghost" type="button" onclick="reuseLastPost()">↺ Reuse Last Post<span class="bnsub">আগের পোস্ট আবার</span></button>
-        <button class="btn ghost" type="button" onclick="applyDefaults(true)">⚡ Apply Defaults<span class="bnsub">ডিফল্ট লিংক + হ্যাশট্যাগ</span></button>
-      </div>
-      <div id="recentWrap" style="display:none"><label style="margin-top:12px">Recent captions — tap to reuse</label><div class="recentrow" id="recentRow"></div></div>
-      <label>Bulk captions — one per line (optional, fastest for many posts)</label>
-      <textarea id="oBulkCaps" rows="3" placeholder="Caption 1&#10;Caption 2&#10;Caption 3"></textarea>
-      <p class="small">Bulk mode: every line becomes a post for every selected account, using the link + hashtags above.</p>
-      <label>Schedule Time</label>
-      <input id="oTime" type="datetime-local">
-      <label class="switch"><input type="checkbox" id="oVary"> Slightly change the hashtag order for each account</label>
-      <label class="switch"><input type="checkbox" id="oStagger" checked> Stagger posts apart</label>
-      <div class="chiprow" role="group" aria-label="Stagger gap">
-        <span class="small" style="align-self:center;font-weight:700">Gap:</span>
-        <button type="button" class="chip stag-chip" data-min="0" onclick="setStagger(0)">0 min</button>
-        <button type="button" class="chip stag-chip on" data-min="5" onclick="setStagger(5)">5 min</button>
-        <button type="button" class="chip stag-chip" data-min="15" onclick="setStagger(15)">15 min</button>
-      </div>
-      <div class="successbar" id="onePostDone"><b>Queue ready ✓</b><span class="bnsub">কিউ তৈরি — এখনই Fast Mode শুরু করুন</span><button class="btn mt" style="width:100%;min-height:52px;font-size:16px" onclick="startFastMode()">▶ Start Fast Mode Now</button><button class="btn ghost sm mt" style="width:100%" onclick="go('queue')">View Queue Instead</button></div>
+
       <div class="row between mt">
         <h3>Select Accounts</h3>
         <div class="row">
           <button class="btn ghost sm" onclick="selAll(true)">Select All</button>
-          <button class="btn ghost sm" onclick="selAll(false)">Clear All</button>
+          <button class="btn ghost sm" onclick="selAll(false)">Clear</button>
         </div>
       </div>
       <div id="oAccList"></div>
-      <button class="btn mt" style="width:100%" onclick="createAllQueue()">Create Queue for All Selected</button>
-      <button class="btn ghost mt" style="width:100%" onclick="createBulkQueue()">Create Queue from Bulk Lines</button>
+
+      <button class="btn mt onepost-primary" style="width:100%;min-height:54px;font-size:16px" onclick="createAllQueue()">Create Queue for All Selected</button>
+      <div class="successbar" id="onePostDone"><b>Queue ready ✓</b><span class="bnsub">কিউ তৈরি — এখনই Fast Mode শুরু করুন</span><button class="btn mt" style="width:100%;min-height:52px;font-size:16px" onclick="startFastMode()">▶ Start Fast Mode Now</button><button class="btn ghost sm mt" style="width:100%" onclick="go('queue')">View Queue Instead</button></div>
+
+      <!-- Progressive disclosure: everything advanced lives here, closed by default -->
+      <div class="more-wrap" id="moreWrap">
+        <button type="button" class="more-head" onclick="toggleMoreOptions()" aria-expanded="false" id="moreHeadBtn">
+          <span><b>More options</b><span class="bnsub" style="margin-top:0">বাল্ক, সময়, স্ট্যাগার — দরকার হলেই খুলুন</span></span>
+          <span class="more-chev">⌄ Show</span>
+        </button>
+        <div class="more-body" id="moreBody">
+          <div class="speedbar">
+            <button class="btn ghost" type="button" onclick="reuseLastPost()">↺ Reuse Last Post<span class="bnsub">আগের পোস্ট আবার</span></button>
+            <button class="btn ghost" type="button" onclick="applyDefaults(true)">⚡ Apply Defaults<span class="bnsub">ডিফল্ট লিংক + হ্যাশট্যাগ</span></button>
+          </div>
+          <div id="recentWrap" style="display:none"><label style="margin-top:12px">Recent captions — tap to reuse</label><div class="recentrow" id="recentRow"></div></div>
+          <label>Bulk captions — one per line</label>
+          <textarea id="oBulkCaps" rows="3" placeholder="Caption 1&#10;Caption 2&#10;Caption 3"></textarea>
+          <p class="small">Bulk: every line becomes a post for every selected account, using the link + hashtags above.</p>
+          <button class="btn ghost mt" style="width:100%" onclick="createBulkQueue()">Create Queue from Bulk Lines</button>
+          <label>Schedule Time</label>
+          <input id="oTime" type="datetime-local">
+          <label class="switch"><input type="checkbox" id="oVary"> Slightly change hashtag order per account</label>
+          <label class="switch"><input type="checkbox" id="oStagger" checked> Stagger posts apart</label>
+          <div class="chiprow" role="group" aria-label="Stagger gap">
+            <span class="small" style="align-self:center;font-weight:700">Gap:</span>
+            <button type="button" class="chip stag-chip" data-min="0" onclick="setStagger(0)">0 min</button>
+            <button type="button" class="chip stag-chip on" data-min="5" onclick="setStagger(5)">5 min</button>
+            <button type="button" class="chip stag-chip" data-min="15" onclick="setStagger(15)">15 min</button>
+          </div>
+          <p class="small" style="margin-top:10px">Tip: Short captions (~50 chars) are in AI Studio → Short Caption mode, with honest endings like “Watch the video”.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -842,7 +922,7 @@ function go(p){
   if(p==='queue')renderQueue();
   if(p==='studio')renderTagBank();
   if(p==='links')renderDefaults();
-  if(p==='onepost'){renderRecent();syncStaggerChips();}
+  if(p==='onepost'){renderRecent();syncStaggerChips();setTimeout(updateAutoTags,50);}
   window.scrollTo(0,0);
 }
 function openMore(){document.getElementById('moreSheet').classList.add('open');}
@@ -889,6 +969,62 @@ function useContent(id){
   updPreview();go('onepost');toast('Loaded into One Post — now create the queue');
 }
 
+/* MORE OPTIONS — progressive disclosure */
+function toggleMoreOptions(){
+  var body=document.getElementById('moreBody'),wrap=document.getElementById('moreWrap'),btn=document.getElementById('moreHeadBtn');
+  if(!body)return; var open=body.classList.toggle('open'); if(wrap)wrap.classList.toggle('open',open);
+  if(btn){btn.setAttribute('aria-expanded',open?'true':'false'); var chev=btn.querySelector('.more-chev'); if(chev)chev.textContent=open?'⌃ Hide':'⌄ Show';}
+}
+/* AUTO HASHTAGS — local SEO keyword extraction */
+var STOPWORDS=('the,a,an,and,or,for,with,without,from,this,that,these,those,your,you,are,was,were,will,just,very,really,about,into,over,under,when,what,who,how,why,all,any,can,could,should,would,have,has,had,our,its,it,of,to,in,on,at,by,be,is,am,do,does,did,not,no,yes,my,me,we,they,he,she,him,her,them,us,one,two,new,best,top,more,most,like,watch,see,check,video,photo,picture,clip').split(',');
+var currentAutoSets={small:[],medium:[],large:[]};
+var _autoTimer=null;
+function extractKeywords(text){
+  var words=(text||'').toLowerCase().replace(/https?:\/\/\S+/g,' ').replace(/#\w+/g,' ').replace(/[^a-z0-9\s-]/g,' ').split(/[\s-]+/).filter(function(w){return w.length>=3&&STOPWORDS.indexOf(w)<0;});
+  var freq={}; words.forEach(function(w){freq[w]=(freq[w]||0)+1;});
+  return Object.keys(freq).sort(function(a,b){return (freq[b]-freq[a])||(b.length-a.length);}).slice(0,10);
+}
+function toTag(w){return '#'+w.charAt(0).toUpperCase()+w.slice(1);}
+function buildHashtagSets(keywords){
+  if(!keywords||!keywords.length)return{small:[],medium:[],large:[]};
+  var uniq=[]; keywords.forEach(function(k){if(uniq.indexOf(k)<0)uniq.push(k);});
+  var medium=uniq.slice(0,4).map(toTag);
+  var small=[];
+  if(uniq.length>=2){small.push(toTag(uniq[0]+uniq[1]));}
+  if(uniq.length>=3){small.push(toTag(uniq[1]+uniq[2]));}
+  small.push(toTag(uniq[0]+'Daily')); if(small.length>3)small=small.slice(0,3);
+  var largeBase=['#Trending','#Viral','#Explore'];
+  // pick large based on first keyword category hint, keep generic honest broad tags
+  var large=[toTag(uniq[0]),'#Trending','#Viral'].filter(function(v,i,a){return a.indexOf(v)===i;}).slice(0,3);
+  // de-duplicate across sets, no spammy repetition
+  var seen={}; function dedupe(arr){return arr.filter(function(t){var k=t.toLowerCase(); if(seen[k])return false; seen[k]=1; return true;});}
+  small=dedupe(small); medium=dedupe(medium); large=dedupe(large);
+  return{small:small,medium:medium,large:large};
+}
+function scheduleAutoTags(){clearTimeout(_autoTimer); _autoTimer=setTimeout(updateAutoTags,220);}
+function updateAutoTags(){
+  var capEl=document.getElementById('oCaption'); if(!capEl)return;
+  var box=document.getElementById('autoTagBox'),setsEl=document.getElementById('autoTagSets'),cnt=document.getElementById('autoTagCount');
+  var kws=extractKeywords(capEl.value);
+  if(kws.length<1){if(box)box.classList.remove('show'); return;}
+  currentAutoSets=buildHashtagSets(kws);
+  if(cnt)cnt.textContent=kws.length+' keywords found';
+  function row(label,arr){ if(!arr.length)return''; return '<div class="reach-row"><div class="reach-label">'+label+'</div><div class="reach-tags">'+arr.map(function(t){return '<span class="reach-tag">'+esc(t)+'</span>';}).join('')+'</div></div>';}
+  if(setsEl)setsEl.innerHTML=row('Small reach · niche',currentAutoSets.small)+row('Medium reach',currentAutoSets.medium)+row('Large reach · broad',currentAutoSets.large);
+  if(box)box.classList.add('show');
+}
+function applyAutoTagSet(kind){
+  var tags=[];
+  if(kind==='small')tags=currentAutoSets.small;
+  else if(kind==='medium')tags=currentAutoSets.medium;
+  else if(kind==='large')tags=currentAutoSets.large;
+  else tags=[].concat(currentAutoSets.small.slice(0,1),currentAutoSets.medium.slice(0,2),currentAutoSets.large.slice(0,1));
+  if(!tags.length){toast('Type a caption first — hashtags come from your words');return;}
+  var el=document.getElementById('oTags'); if(!el)return;
+  var existing=el.value.split(/\s+/).filter(Boolean); var seen={}; existing.forEach(function(t){seen[t.toLowerCase()]=1;});
+  tags.forEach(function(t){if(!seen[t.toLowerCase()]){existing.push(t); seen[t.toLowerCase()]=1;}});
+  el.value=existing.slice(0,8).join(' '); updPreview(); toast('Hashtags applied — max 8, no repeats');
+}
 /* ONE POST -> ALL */
 function selAll(v){document.querySelectorAll('#oAccList input[type=checkbox]').forEach(function(c){c.checked=v;});}
 /* SPEED: defaults, recent, stagger presets */
@@ -1223,8 +1359,53 @@ var AI_MODELS={
   gemini:['gemini-4-hydrogen','gemini-3.8-flash','gemini-3.5-flash-lite']
 };
 var aiProvider='groq';
+var captionMode='standard';
 var aiStore=loadAiStore();
 var aiResult=null;
+function setCaptionMode(m){
+  captionMode=m;
+  var s=document.getElementById('modeStandard'),sh=document.getElementById('modeShort'),opts=document.getElementById('shortOpts'),lang=document.getElementById('aiLang');
+  if(s)s.classList.toggle('on',m==='standard');
+  if(sh)sh.classList.toggle('on',m==='short');
+  if(opts)opts.style.display=m==='short'?'block':'none';
+  if(m==='short'&&lang)lang.value='English';
+  if(m==='short')previewLocalShort(true);
+}
+function honestCta(){var el=document.getElementById('aiCta');return el?el.value:'';}
+function makeShortCaption(base,cta){
+  var t=(base||'').replace(/\s+/g,' ').trim(); if(!t)return'';
+  var suffix=cta?(' — '+cta):'';
+  var max=50; var target=max-suffix.length;
+  if(target<18)target=18;
+  if(t.length>target)t=t.slice(0,target).replace(/\s+\S*$/,'').trim();
+  // pad lightly if too short with honest filler, never fake promise
+  var out=t+suffix; if(out.length>58)out=out.slice(0,58).trim();
+  return out;
+}
+function previewLocalShort(silent){
+  var out=document.getElementById('localShortOut'); if(!out)return;
+  var topic=(document.getElementById('aiTopic')||{}).value||''; topic=topic.trim();
+  if(!topic){if(!silent)toast('Write a topic first'); out.innerHTML=''; return;}
+  var cta=honestCta();
+  var bases=[
+    topic.charAt(0).toUpperCase()+topic.slice(1)+' you will love',
+    'This '+topic.toLowerCase()+' moment is pure joy',
+    topic.charAt(0).toUpperCase()+topic.slice(1)+' — short and sweet',
+    'A little '+topic.toLowerCase()+' to brighten your day',
+    topic.charAt(0).toUpperCase()+topic.slice(1)+' in one quick moment'
+  ];
+  var caps=bases.map(function(b){return makeShortCaption(b,cta);});
+  out.innerHTML='<label style="margin-top:12px">Local short previews · tap to use</label>'+caps.map(function(c,i){return '<div class="item"><div class="row between"><span style="white-space:pre-wrap;word-break:break-word">'+esc(c)+'</span><span class="char-pill '+(c.length>=38&&c.length<=58?'ok':'')+'">'+c.length+' chars</span></div><div class="row mt"><button type="button" class="btn sm" onclick="useLocalShort('+i+')">Send to One Post</button><button type="button" class="btn ghost sm" onclick="copyTxt(localShortCaps['+i+'])">Copy</button></div></div>';}).join('');
+  window.localShortCaps=caps;
+}
+function useLocalShort(i){
+  var c=(window.localShortCaps||[])[i]; if(!c)return;
+  var capEl=document.getElementById('oCaption'); if(capEl)capEl.value=c;
+  // auto hashtags from this short caption
+  var kws=extractKeywords(c); var sets=buildHashtagSets(kws); var mix=[].concat(sets.small.slice(0,1),sets.medium.slice(0,2));
+  var tagEl=document.getElementById('oTags'); if(tagEl&&mix.length)tagEl.value=mix.join(' ');
+  updPreview(); scheduleAutoTags(); go('onepost'); toast('Short caption loaded — check hashtags, then Create Queue');
+}
 function loadAiStore(){try{var s=JSON.parse(localStorage.getItem(AIK));if(s&&s.keys)return s;}catch(e){}return{keys:[],active:{groq:'',gemini:''}};}
 function saveAiStore(){try{localStorage.setItem(AIK,JSON.stringify(aiStore));}catch(e){}showSaved();idbPut('ai',aiStore);}
 function setAiProvider(p){
@@ -1284,6 +1465,18 @@ function aiPromptText(){
   var tone=document.getElementById('aiTone').value;
   var goal=document.getElementById('aiGoal').value;
   var link=document.getElementById('aiLink').value.trim();
+  var isShort=captionMode==='short';
+  var cta=honestCta();
+  if(isShort){
+    return 'You are a social media copywriter for X (Twitter).\n'+
+    'Topic / niche: '+topic+'\nLanguage: English only\nTone: '+tone+'\nGoal: '+goal+'\n'+(link?'A link will be attached: '+link+'\n':'')+
+    'SHORT CAPTION MODE: Each caption must be about 50 characters total (38-58 chars), in English, short and clear.\n'+
+    (cta?('Every caption MUST end with this exact honest CTA: " — '+cta+'" and the CTA counts inside the 50 characters.\n'):'No CTA ending required.\n')+
+    'Write honest, non-deceptive content only: NO fake offers, NO countdown tricks, NO "click to claim/win", NO invented discounts, numbers, results or testimonials, NO sensitive bait, NO misleading promises. The CTA must be generic and honest like "Watch the video" or "See the photo" only.\n'+
+    'Reply with ONLY a JSON object — no markdown — in exactly this shape:\n'+
+    '{"captions":["","","","",""],"hooks":["","",""],"keywords":[""],"hashtags":{"small":["#"],"medium":["#"],"large":["#"]},"ctas":["","",""]}\n'+
+    'Rules: exactly 5 captions, each 38-58 characters, NO hashtags inside captions. Exactly 3 hooks. Exactly 10 keywords (no #). Hashtag sets: small 3 niche, medium 4 mid, large 3 broad; every tag starts with #. Exactly 3 CTAs, each honest and generic (e.g. Watch the video / See the photo).';
+  }
   return 'You are a social media copywriter for X (Twitter).\n'+
   'Topic / niche: '+topic+'\nLanguage: '+lang+'\nTone: '+tone+'\nGoal: '+goal+'\n'+(link?'A link will be attached to the post: '+link+'\n':'')+
   'Write honest, non-deceptive content only: no fake claims, no invented numbers, results or testimonials, no sensitive or adult bait, no misleading promises, no clickbait lies.\n'+
@@ -1390,9 +1583,12 @@ function renderAiResult(model){
   var o=aiResult;if(!o)return;
   var h='<button class="btn mt" style="width:100%;min-height:52px;font-size:16px" onclick="useBestCaptionToQueue()">⚡ Use Best Caption → Create Queue</button><p class="small" style="margin-top:6px;text-align:center">One tap: best caption + link + hashtags go to One Post and the queue is created for all Ready accounts.</p>';
   h+='<p class="small" style="margin-top:14px">Generated with <b>'+esc(model)+'</b> · Topic: '+esc(document.getElementById('aiTopic').value.trim())+'</p>';
-  h+='<h3 style="margin-top:16px">Caption Variations</h3>';
+  h+='<h3 style="margin-top:16px">Caption Variations'+(captionMode==='short'?' <span class="short-badge">Short · ~50 chars · honest CTA</span>':'')+'</h3>';
+  if(captionMode==='short')h+='<p class="sub">Short captions are English, ~50 characters, with an honest ending only — no fake offers or countdown tricks.</p>';
   h+=o.captions.map(function(c,i){
-    return '<div class="item"><div style="white-space:pre-wrap;word-break:break-word">'+esc(c)+'</div>'+
+    var cc=captionMode==='short'?makeShortCaption(c.replace(/\s+—\s+(Watch the video|See the photo|Watch till the end|Check this out|See more inside)$/i,''),honestCta()):c;
+    if(captionMode==='short')o.captions[i]=cc;
+    return '<div class="item"><div class="row between"><span style="white-space:pre-wrap;word-break:break-word;flex:1">'+esc(cc)+'</span><span class="char-pill '+(cc.length>=38&&cc.length<=58?'ok':'')+'">'+cc.length+' chars</span></div>'+
     '<div class="row mt"><button class="btn sm" onclick="sendAiCaption('+i+')">Send to One Post</button>'+
     '<button class="btn ghost sm" onclick="saveAiCaption('+i+')">Save as Template</button>'+
     '<button class="btn ghost sm" onclick="copyTxt(aiResult.captions['+i+'])">Copy</button></div></div>';
@@ -1428,8 +1624,11 @@ function sendAiCaption(i){
   if(!aiResult)return;
   document.getElementById('oCaption').value=aiResult.captions[i];
   document.getElementById('oLink').value=document.getElementById('aiLink').value.trim();
-  document.getElementById('oTags').value=aiTagsLine();
-  updPreview();go('onepost');toast('Loaded into One Post — select accounts and create the queue');
+  // Prefer AI hashtag sets, but if empty fall back to local SEO extraction from the caption itself
+  var tags=aiTagsLine();
+  if(!tags){var s=buildHashtagSets(extractKeywords(aiResult.captions[i])); tags=[].concat(s.small.slice(0,1),s.medium.slice(0,2),s.large.slice(0,1)).join(' ');}
+  document.getElementById('oTags').value=tags;
+  updPreview();go('onepost'); setTimeout(updateAutoTags,60); toast('Loaded into One Post — hashtags auto-filled, create the queue');
 }
 function useBestCaptionToQueue(){
   if(!aiResult||!aiResult.captions.length){toast('Generate captions first');return;}
