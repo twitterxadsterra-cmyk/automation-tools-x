@@ -260,6 +260,22 @@ body{background:#f8fafc}
 .nextbox{border:1.5px dashed var(--line);background:#fbfdff;border-radius:14px;padding:10px 12px;margin-top:12px;text-align:left}
 .nextlabel{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .nexttext{font-size:13.5px;line-height:1.5;margin-top:3px;white-space:pre-wrap;word-break:break-word;color:#344054}
+/* --- Auto Prepare: zero-input, AI detects topic per account (v12) --- */
+.auto-card{border:1.5px solid #c7d2fe;background:linear-gradient(180deg,#eef2ff,#ffffff 48%);position:relative;overflow:hidden}
+.auto-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.auto-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#6366f1,#0ea5e9);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.auto-detect{background:#fff;border:1.5px dashed #c7d2fe;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600;line-height:1.6;margin-top:12px}
+.auto-detect .catline{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.auto-detect .catchip{background:#eef2ff;border:1px solid #e0e7ff;color:#4338ca;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.auto-detect .catchip.miss{background:#fffbeb;border-color:#fde68a;color:#b45309}
+.auto-go{width:100%;min-height:62px;font-size:17px;border-radius:16px!important;margin-top:12px}
+.auto-go:disabled{opacity:.55;cursor:wait}
+.catfix{display:none;background:#fffbeb;border:1.5px solid #fde68a;border-radius:16px;padding:13px 14px;margin-top:12px}
+.catfix.show{display:block;animation:fadeUp .25s ease both}
+.catfix-row{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:8px;align-items:center;margin-top:8px}
+.catfix-row b{font-size:13.5px;word-break:break-word}
+.cat-edit{display:flex;gap:6px;align-items:center;flex:1;min-width:180px}
+.cat-edit input{flex:1}
 </style>
 </head>
 <body>
@@ -287,7 +303,7 @@ body{background:#f8fafc}
     <h2 style="font-size:20px;margin:4px 0 0;letter-spacing:-.02em">Start Here<span class="bnsub">মাত্র ৩ ধাপে পোস্ট করুন</span></h2>
     <p class="sub" style="font-size:13.5px">Follow the 3 steps in order.</p>
     <button class="step" onclick="go('accounts')"><span class="num">1</span><span><span class="st">Add Accounts</span><span class="bnsub">অ্যাকাউন্ট যোগ করুন</span><span class="sd">Add once, use every day.</span></span></button>
-    <button class="step" onclick="go('onepost')"><span class="num">2</span><span><span class="st">Write One Post</span><span class="bnsub">একটা পোস্ট লিখুন</span><span class="sd">One post → all accounts.</span></span></button>
+    <button class="step" onclick="openAuto()"><span class="num">2</span><span><span class="st">Auto Prepare Posts</span><span class="bnsub">টপিক লিখতে হবে না — AI নিজে বুঝে নেবে</span><span class="sd">AI detects each account's topic. No typing.</span></span></button>
     <button class="step primary" onclick="startFastMode()"><span class="num">3</span><span><span class="st">Start Fast Manual Mode</span><span class="bnsub">একে একে পোস্ট করুন</span><span class="sd">You press Post on X yourself.</span></span></button>
     <div class="tiles" aria-label="Quick features">
       <button class="tile" onclick="go('ai')"><span class="tic">✦</span><span class="tl">AI Studio</span><span class="tb">ক্যাপশন</span></button>
@@ -300,7 +316,8 @@ body{background:#f8fafc}
       <button class="tile" onclick="go('settings')"><span class="tic">⚙</span><span class="tl">Settings</span><span class="tb">সেটিংস</span></button>
     </div>
     <div class="countline" id="homeCounts">0 accounts · 0 posts waiting</div>
-    <button class="btn" style="width:100%;min-height:54px;font-size:15.5px;margin-top:10px" onclick="openBatch()">⚡ One-Tap Batch — Topic Once, 10 Posts Queued<span class="bnsub">এক টপিকেই ১০টা পোস্টের কিউ</span></button>
+    <button class="btn" style="width:100%;min-height:60px;font-size:16.5px;margin-top:10px" onclick="startAutoFromHome()">✦ Auto Prepare Posts — No Topic, No Typing<span class="bnsub">এক চাপেই AI ক্যাপশন + লিংক + হ্যাশট্যাগ বসিয়ে কিউ তৈরি</span></button>
+    <button class="btn ghost" style="width:100%;min-height:50px;font-size:14.5px;margin-top:8px" onclick="openBatch()">⚡ One-Tap Batch — Type a Topic Yourself<span class="bnsub">নিজে টপিক লিখে ১০টা পোস্টের কিউ</span></button>
     <div class="backup-banner" id="backupReminder"><b>No backup yet.</b> Your data lives only in this browser. Download a backup so a hard refresh or browser cleanup never costs you your work.<span class="bnsub">ব্যাকআপ নিন — ডেটা শুধু এই ব্রাউজারেই থাকে</span><button class="btn sm mt" onclick="backup()">Download Backup Now</button></div>
     <div class="card">
       <h2 style="font-size:17px">Waiting Posts<span class="bnsub">যেসব পোস্ট এখনো বাকি</span></h2>
@@ -317,8 +334,8 @@ body{background:#f8fafc}
         <p class="sub">Add accounts one by one. There is no password, token or cookie field — never store those anywhere.</p>
         <label>Handle (e.g. @myaccount)</label>
         <input id="aHandle" placeholder="@username">
-        <label>Category</label>
-        <input id="aCat" placeholder="e.g. News, Fun, Tech">
+        <label>Category / niche — Auto Prepare detects the topic from this</label>
+        <input id="aCat" placeholder="e.g. Funny baby videos, Cricket highlights, Tech tips">
         <label>Status</label>
         <select id="aStatus"><option>Ready</option><option>Testing</option><option>Login Issue</option><option>Dead</option></select>
         <label>Note (optional)</label>
@@ -330,8 +347,8 @@ body{background:#f8fafc}
         <p class="sub">Paste handles — one per line, or separated by commas — one click adds them all. Duplicates are skipped automatically.</p>
         <label>Handles (one per line or comma-separated)</label>
         <textarea id="aBulk" rows="6" placeholder="@acc1&#10;@acc2&#10;@acc3"></textarea>
-        <label>Category for all of them</label>
-        <input id="aBulkCat" placeholder="e.g. News">
+        <label>Category / niche for all of them (Auto Prepare uses this)</label>
+        <input id="aBulkCat" placeholder="e.g. Funny videos">
         <button class="btn mt" style="width:100%" onclick="bulkAccounts()">Bulk Add Accounts</button>
       </div>
     </div>
@@ -439,8 +456,57 @@ body{background:#f8fafc}
 
   <!-- ONE POST — clean, one primary action -->
   <section class="page" id="p-onepost">
+    <div class="card auto-card" id="autoCard">
+      <div class="row between"><span class="auto-badge">✦ AUTO PREPARE · ZERO INPUT</span><span class="aisug-keypill" id="autoKeyPill">checking key…</span></div>
+      <h2 style="margin-top:10px">Auto Prepare Posts — No Topic, No Typing<span class="bnsub">আপনি কিছুই লিখবেন না — AI প্রতিটা অ্যাকাউন্টের category দেখে টপিক বুঝে ক্যাপশন, লিংক, হ্যাশট্যাগ বসিয়ে কিউ তৈরি করে দেবে</span></h2>
+      <p class="sub">One tap: AI detects each selected account's topic from its saved category, your saved links and template history, writes a different short English caption + hashtags for every account, fills everything in and creates the queue. Then you only tap <b>Open X &amp; Post</b> and press Post on X yourself.</p>
+      <div class="auto-detect" id="autoSummary">—</div>
+      <div class="batch-grid">
+        <div>
+          <label>Posts per account</label>
+          <div class="chiprow" style="margin-top:2px" role="group" aria-label="Posts per account">
+            <button type="button" class="chip auto-per-chip" data-per="1" onclick="setAutoPer(1)">1 each</button>
+            <button type="button" class="chip auto-per-chip on" data-per="2" onclick="setAutoPer(2)">2 each ★</button>
+            <button type="button" class="chip auto-per-chip" data-per="3" onclick="setAutoPer(3)">3 each</button>
+            <button type="button" class="chip auto-per-chip" data-per="5" onclick="setAutoPer(5)">5 each</button>
+          </div>
+        </div>
+        <div>
+          <label>Honest ending (every caption)</label>
+          <select id="autoCta">
+            <option value="Watch the video">Watch the video</option>
+            <option value="See the photo">See the photo</option>
+            <option value="Watch till the end">Watch till the end</option>
+            <option value="Check this out">Check this out</option>
+            <option value="See more inside">See more inside</option>
+            <option value="">No ending — just the caption</option>
+          </select>
+        </div>
+      </div>
+      <div class="row between mt">
+        <h3 style="margin:0">Accounts <span class="small" id="autoAccCount"></span></h3>
+        <div class="row" style="gap:6px">
+          <button type="button" class="btn ghost sm" onclick="batchSelMode('ready')">Ready Only</button>
+          <button type="button" class="btn ghost sm" onclick="batchSelMode('all')">All</button>
+          <button type="button" class="btn ghost sm" onclick="batchSelMode('none')">Clear</button>
+        </div>
+      </div>
+      <div class="batch-accwrap" id="autoAccList"></div>
+      <div class="catfix" id="autoCatFix">
+        <b>One-time setup — these accounts have no category yet</b>
+        <span class="bnsub">AI টপিক বুঝবে category দেখে। একবার লিখে দিন, এরপর আর কখনো লাগবে না। যেমন: Funny baby videos, Cricket highlights</span>
+        <div id="autoCatFixRows"></div>
+        <button type="button" class="btn mt" style="width:100%;min-height:52px" onclick="saveMissingCats(false)">Save Categories &amp; Auto Prepare</button>
+        <button type="button" class="btn ghost sm mt" style="width:100%" onclick="saveMissingCats(true)">Skip These Accounts This Time</button>
+      </div>
+      <button class="btn auto-go" id="autoGoBtn" onclick="startAutoPrepare()">✦ Auto Prepare Posts</button>
+      <p class="small" style="margin-top:8px">Captions are AI-only (your saved Groq/Gemini key) — nothing is generated locally, and no caption is applied without the AI. Saved links rotate automatically. Posting stays manual: you press Post on X.</p>
+      <div class="aisug-status" id="autoStatus" style="margin-top:10px" aria-live="polite"></div>
+      <div class="successbar" id="autoDone"><b id="autoDoneText">Posts ready ✓</b><span class="bnsub">সব তৈরি — এখন শুধু Open X &amp; Post চাপুন, X-এ Post বাটনটা আপনিই চাপবেন</span><button class="btn mt" style="width:100%;min-height:54px;font-size:16px" onclick="startFastMode()">▶ Open X &amp; Post — Start Fast Mode</button><button class="btn ghost sm mt" style="width:100%" onclick="go('queue')">View Queue Instead</button></div>
+      <div id="autoResult"></div>
+    </div>
     <div class="card batch-card" id="batchCard">
-      <div class="row between"><span class="batch-badge">⚡ FASTEST · ONE-TAP BATCH</span><span class="aisug-keypill" id="bKeyPill">checking key…</span></div>
+      <div class="row between"><span class="batch-badge">⚡ MANUAL TOPIC · ONE-TAP BATCH</span><span class="aisug-keypill" id="bKeyPill">checking key…</span></div>
       <h2 style="margin-top:10px">Topic Once → 10 Posts Queued<span class="bnsub">একবার টপিক লিখুন — AI ১০টা আলাদা ক্যাপশন বানিয়ে সব অ্যাকাউন্টে কিউ করে দেবে</span></h2>
       <p class="sub">One tap: AI writes 10 different short English captions + hashtag sets in a single call, your saved links rotate automatically, and posts are distributed across the selected accounts with stagger. Second tap starts Fast Mode — you still press Post on X yourself.</p>
       <label>Topic — টপিক (একবারই লিখুন)</label>
@@ -786,7 +852,19 @@ body{background:#f8fafc}
     </div>
 
     <div class="card guide">
-      <h2>৫ঙ. One-Tap Batch (সবচেয়ে দ্রুত পোস্টিং)</h2>
+      <h2>৫চ. Auto Prepare Posts (টপিক লিখতে হবে না)</h2>
+      <p>এটাই এখন সবচেয়ে সহজ পথ — Home পেজের বড় <b>Auto Prepare Posts</b> বাটন, অথবা One Post পেজের একদম উপরের কার্ড।</p>
+      <ul>
+        <li><span class="gt">আপনি কিছুই লিখবেন না:</span> বাটনে এক চাপ দিলেই AI প্রতিটা সিলেক্ট করা অ্যাকাউন্টের <b>category/niche</b> (Account Hub-এ সেভ করা), আপনার সেভ করা লিংক আর টেমপ্লেটের ইতিহাস দেখে নিজে টপিক বুঝে নেবে। প্রতিটা অ্যাকাউন্টের জন্য আলাদা ছোট ইংরেজি ক্যাপশন + হ্যাশট্যাগ বানিয়ে, লিংক ঘুরিয়ে বসিয়ে, পুরো কিউ তৈরি করে দেবে। ক্যাপশনে হাতে চাপ দিয়ে বসানোর দরকার নেই — সব অটো বসে যাবে।</li>
+        <li><span class="gt">একবারের সেটআপ:</span> কোনো অ্যাকাউন্টে category না থাকলে Auto Prepare একবারই সেটা লিখতে বলবে (যেমন Funny baby videos)। একবার সেভ হলে এরপর আর কখনো টপিক বা category লিখতে হবে না। Account Hub থেকেও যেকোনো সময় category বদলানো যায়।</li>
+        <li><span class="gt">প্রতি অ্যাকাউন্টে কয়টা:</span> 1 / 2 / 3 / 5 each বেছে নেওয়া যায়। Ready অ্যাকাউন্টগুলো আগে থেকেই সিলেক্ট থাকে।</li>
+        <li><span class="gt">শেষ ধাপ আপনার হাতে:</span> কিউ তৈরি হলে <b>Open X &amp; Post</b> চাপুন — Fast Mode-এ একে একে পোস্ট আসবে, X-এ শেষ <b>Post</b> বাটনটা আপনিই চাপবেন। সাইট নিজে পোস্ট করে না, অ্যাকাউন্টও বদলায় না।</li>
+        <li><span class="gt">AI-only:</span> ক্যাপশন শুধু আপনার সেভ করা Groq/Gemini key দিয়েই আসে। Key না থাকলে কিছুই তৈরি হবে না, local কোনো ক্যাপশন বানানো হয় না।</li>
+      </ul>
+    </div>
+
+    <div class="card guide">
+      <h2>৫ঙ. One-Tap Batch (নিজে টপিক লিখে)</h2>
       <p>One Post পেজের একদম উপরে <b>One-Tap Batch</b> কার্ডটা আছে — এটাই এখন সবচেয়ে দ্রুত পথ।</p>
       <ul>
         <li><span class="gt">এক ট্যাপে সব:</span> টপিক একবার লিখুন, অ্যাকাউন্ট সিলেক্ট করুন (Ready-গুলো আগে থেকেই সিলেক্ট থাকে), তারপর <b>Generate 10 + Create Queue</b> চাপুন। AI একবারের কলেই ১০টা আলাদা ছোট ইংরেজি ক্যাপশন + হ্যাশট্যাগ সেট বানাবে, Link Manager-এর সেভ করা লিংকগুলো একে একে ঘুরে বসবে, আর পোস্টগুলো সিলেক্ট করা অ্যাকাউন্টগুলোতে ভাগ হয়ে stagger সময়সহ কিউতে যাবে।</li>
@@ -1074,6 +1152,7 @@ function bulkAccounts(){
 }
 function delAccount(id){D.accounts=D.accounts.filter(function(a){return a.id!==id;});save();render();toast('Deleted');}
 function setStatus(id,s){D.accounts.forEach(function(a){if(a.id===id)a.status=s;});save();render();}
+function setCat(id,v){D.accounts.forEach(function(a){if(a.id===id)a.cat=(v||'').trim();});save();render();toast('Category saved — Auto Prepare will use it');}
 
 /* CONTENT */
 function addContent(){
@@ -1118,11 +1197,12 @@ function inlineProviders(){
 function refreshInlineSuggestHead(){
   var pill=document.getElementById('aiSugKeyPill');
   var bpill=document.getElementById('bKeyPill');
+  var apill=document.getElementById('autoKeyPill');
   var provs=inlineProviders();
   var txt,ok;
   if(!provs.length){txt='No AI key saved';ok=false;}
   else{txt=(provs[0].provider==='groq'?'Groq':'Gemini')+' key ready';ok=true;}
-  [pill,bpill].forEach(function(el){if(el){el.textContent=txt;el.classList.toggle('ok',ok);}});
+  [pill,bpill,apill].forEach(function(el){if(el){el.textContent=txt;el.classList.toggle('ok',ok);}});
 }
 function setInlineBody(open){
   var body=document.getElementById('aiSugBody'),tg=document.getElementById('aiSugToggle');
@@ -1498,6 +1578,7 @@ function renderBatch(){
     info.textContent=lb?('Last batch: “'+lb.topic+'” · '+fmtT(lb.at)+' · '+(lb.made||lb.count||0)+' posts · '+(lb.accounts?lb.accounts.length:0)+' accounts. Repeat reuses that setup with brand-new AI captions.'):'No batch yet — your first One-Tap Batch will be remembered here for one-tap repeat.';
   }
   updateBatchSummary();
+  if(typeof renderAuto==='function')renderAuto();
 }
 function batchStatus(kind,msg,withKeyBtn){
   var el=document.getElementById('bStatus');if(!el)return;
@@ -1549,9 +1630,10 @@ function parseBatchJson(txt){
 }
 function setBatchLoading(on,label){
   batchState.loading=on;
-  var go=document.getElementById('bGoBtn'),rp=document.getElementById('bRepeatBtn');
+  var go=document.getElementById('bGoBtn'),rp=document.getElementById('bRepeatBtn'),ag=document.getElementById('autoGoBtn');
   if(go){go.disabled=on;go.textContent=on?(label||'Working…'):('⚡ Generate '+batchState.count+' + Create Queue — One Tap');}
   if(rp)rp.disabled=on;
+  if(ag&&!(typeof autoState!=='undefined'&&autoState.loading))ag.disabled=on;
 }
 function startOneTapBatch(override){
   if(batchState.loading)return;
@@ -1708,6 +1790,372 @@ function repeatYesterdayBatch(){
   startOneTapBatch({topic:rec.topic,count:rec.count||10,cta:rec.cta||'',accounts:accounts});
 }
 
+/* AUTO PREPARE — zero-input posting prep. The user types NO topic and taps
+   NO caption: AI detects each selected account's topic from its saved
+   category/niche plus saved links/templates/recent history, writes
+   per-account short English captions + hashtags (saved Groq/Gemini key
+   only, NO local fallback), auto-fills caption/link/hashtags and creates
+   the queue in the same tap. Posting itself stays Fast Manual Mode: the
+   user taps Open X & Post and presses Post on X. No in-site browser, no
+   profiles, no cookie/password handling of any kind. */
+var autoState={loading:false,per:2,seq:0};
+function openAuto(){
+  go('onepost');
+  setTimeout(function(){
+    var c=document.getElementById('autoCard');
+    if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+  },80);
+}
+function startAutoFromHome(){
+  openAuto();
+  setTimeout(function(){startAutoPrepare();},160);
+}
+function autoSelectedAccounts(){
+  ensureBatchSel();
+  return D.accounts.filter(function(a){return batchSel[a.handle];});
+}
+function setAutoPer(n){
+  autoState.per=n;
+  document.querySelectorAll('.auto-per-chip').forEach(function(c){c.classList.toggle('on',+c.getAttribute('data-per')===n);});
+  renderAuto();
+}
+function autoLinkPool(){
+  var urls=D.links.map(function(l){return l.url;}).filter(Boolean);
+  var def=defaultLinkUrl();
+  if(def&&urls.indexOf(def)>0){urls=[def].concat(urls.filter(function(u){return u!==def;}));}
+  return urls;
+}
+function renderAuto(){
+  var list=document.getElementById('autoAccList');if(!list)return;
+  ensureBatchSel();
+  if(!D.accounts.length){
+    list.innerHTML='<div class="empty" style="width:100%;margin-top:0">No accounts yet. <button type="button" class="btn sm" onclick="go(\'accounts\')">Add Accounts</button></div>';
+  }else{
+    list.innerHTML=D.accounts.map(function(a,i){
+      var on=!!batchSel[a.handle];
+      return '<button type="button" class="batch-acc'+(on?' on':'')+'" aria-pressed="'+(on?'true':'false')+'" onclick="toggleBatchAcc('+i+')">'+(on?'✓ ':'')+esc(a.handle)+(a.cat?' · '+esc(a.cat):' · no category')+'</button>';
+    }).join('');
+  }
+  var sel=autoSelectedAccounts();
+  var cnt=document.getElementById('autoAccCount');
+  if(cnt)cnt.textContent='· '+sel.length+' of '+D.accounts.length+' selected';
+  var sum=document.getElementById('autoSummary');if(!sum)return;
+  if(!D.accounts.length){
+    sum.innerHTML='Add your accounts once (Step 1) with a category like “Funny baby videos” — after that, this button does everything.<span class="bnsub">একবার অ্যাকাউন্ট + category দিন, তারপর শুধু এই বাটন</span>';
+    return;
+  }
+  if(!sel.length){
+    sum.innerHTML='Select at least one account above — Ready accounts are selected automatically.<span class="bnsub">অন্তত একটা অ্যাকাউন্ট সিলেক্ট করুন</span>';
+    return;
+  }
+  var cats={},missing=0;
+  sel.forEach(function(a){
+    var c=(a.cat||'').trim();
+    if(!c)missing++;
+    else cats[c]=(cats[c]||0)+1;
+  });
+  var chips=Object.keys(cats).map(function(c){
+    return '<span class="catchip">'+esc(c)+(cats[c]>1?' ×'+cats[c]:'')+'</span>';
+  }).join('')+(missing?'<span class="catchip miss">'+missing+' account'+(missing===1?'':'s')+' without category</span>':'');
+  var pool=autoLinkPool();
+  var total=sel.length*autoState.per;
+  sum.innerHTML='AI will detect topics from:'+
+    '<span class="catline">'+chips+'</span>'+
+    '<span style="display:block;margin-top:6px">'+sel.length+' account'+(sel.length===1?'':'s')+' × '+autoState.per+' post'+(autoState.per===1?'':'s')+' = <b>'+total+' posts</b> · '+
+    (pool.length?(pool.length===1?'your saved link on every post':pool.length+' saved links rotating'):'no saved link yet (posts will have caption + hashtags only)')+
+    (D.settings.staggerMin?', '+D.settings.staggerMin+' min apart':'')+'.</span>'+
+    '<span class="bnsub">টপিক, ক্যাপশন, হ্যাশট্যাগ — সব AI নিজে বসিয়ে দেবে</span>';
+}
+function autoStatus(kind,msg,action){
+  var el=document.getElementById('autoStatus');if(!el)return;
+  if(!msg){el.className='aisug-status';el.innerHTML='';return;}
+  el.className='aisug-status show '+(kind==='ok'?'busy':kind);
+  if(kind==='ok'){el.style.background='#ecfdf5';el.style.color='#047857';el.style.borderColor='#a7f3d0';}
+  else{el.style.background='';el.style.color='';el.style.borderColor='';}
+  el.innerHTML=esc(msg)+
+    (action==='key'?' <button type="button" class="btn sm" style="margin:6px 0 2px" onclick="go(\'ai\')">Add a Key in AI Studio</button>':'')+
+    (action==='accounts'?' <button type="button" class="btn sm" style="margin:6px 0 2px" onclick="go(\'accounts\')">Add Accounts</button>':'');
+}
+function setAutoLoading(on,label){
+  autoState.loading=on;
+  var go=document.getElementById('autoGoBtn'),bg=document.getElementById('bGoBtn'),rp=document.getElementById('bRepeatBtn');
+  if(go){go.disabled=on;go.textContent=on?(label||'Working…'):'✦ Auto Prepare Posts';}
+  if(bg&&!batchState.loading)bg.disabled=on;
+  if(rp&&!batchState.loading)rp.disabled=on;
+}
+function autoHistoryContext(){
+  var lines=[];
+  if(D.links.length)lines.push('Saved links (names/notes hint at what the posts promote): '+D.links.slice(0,8).map(function(l){return l.name+(l.note?' ('+l.note+')':'');}).join('; '));
+  if(D.contents.length)lines.push('Saved templates (past post style/topics): '+D.contents.slice(0,5).map(function(c){return (c.title||c.caption||'').slice(0,80);}).filter(Boolean).join(' | '));
+  if(D.recent&&D.recent.length)lines.push('Recent captions used: '+D.recent.slice(0,5).join(' | '));
+  if(D.lastBatch&&D.lastBatch.topic)lines.push('Last batch topic: '+D.lastBatch.topic);
+  if(D.tagbank.length)lines.push('Saved hashtag sets: '+D.tagbank.slice(0,4).map(function(t){return t.name+': '+t.tags;}).join('; '));
+  return lines.length?('\nContext from the user\'s saved history (use only as niche hints — do NOT copy these captions):\n'+lines.join('\n')+'\n'):'';
+}
+function autoPromptText(accounts,per,cta){
+  var total=accounts.length*per;
+  var accLines=accounts.map(function(a){
+    return '- '+a.handle+' | category/niche: '+a.cat+(a.note?' | note: '+a.note:'')+' | needs '+per+' post'+(per===1?'':'s');
+  }).join('\n');
+  return 'You are a social media copywriter for X (Twitter). The user gave NO topic — you must detect it yourself.\n'+
+  'For EACH account below, infer a specific, fresh topic from its category/niche'+(D.links.length||D.contents.length?' and the saved-history context':'')+', then write its posts about that detected topic. Different accounts with different categories must get clearly different topics; accounts sharing a category still get different angles.\n'+
+  'Accounts:\n'+accLines+'\n'+autoHistoryContext()+
+  'Write exactly '+total+' posts in total ('+per+' per account). Every caption must be DIFFERENT — never a reworded copy of another. Each caption: 38-58 characters total, clear English'+(cta?(', MUST end with this exact honest call-to-action: " — '+cta+'" (the ending counts inside the characters)'):', ending with ONE honest call-to-action only — "Watch the video", "See the photo", "Watch till the end", "Check this out" or "See more inside"')+'. NO fake offers, NO countdown tricks, NO click-to-claim or win promises, NO invented discounts, numbers, results or testimonials, NO sensitive bait, and NO hashtags inside the captions.\n'+
+  'For EACH post also create its own SEO hashtag set of 3-5 tags (mix niche low-competition, medium and broad tags; every tag starts with #; sets must differ from each other).\n'+
+  'Reply with ONLY a JSON object — no markdown, no extra text — in exactly this shape, one entry per post, handle copied exactly:\n'+
+  '{"posts":[{"handle":"@account","topic":"the topic you detected for this post","caption":"","hashtags":["#tag","#tag","#tag"]}]}';
+}
+function parseAutoJson(txt){
+  if(!txt)throw new Error('empty');
+  var a=txt.indexOf('{'),b=txt.lastIndexOf('}');
+  if(a<0||b<=a)throw new Error('nojson');
+  var o=JSON.parse(txt.slice(a,b+1));
+  var raw=Array.isArray(o.posts)?o.posts:(Array.isArray(o.items)?o.items:[]);
+  var seen={},out=[];
+  raw.forEach(function(x){
+    var cap=String((x&&x.caption)||'').replace(/\s+/g,' ').trim();
+    if(!cap)return;
+    var key=cap.toLowerCase();
+    if(seen[key])return;
+    seen[key]=true;
+    var tags=[],tseen={};
+    (Array.isArray(x.hashtags)?x.hashtags:[]).forEach(function(t){
+      t=String(t).trim();if(!t)return;
+      if(t[0]!=='#')t='#'+t.replace(/^#+/,'');
+      t=t.replace(/\s+/g,'');
+      var tk=t.toLowerCase();
+      if(tseen[tk]||t.length<2)return;
+      tseen[tk]=true;tags.push(t);
+    });
+    var handle=String((x&&x.handle)||'').trim();
+    if(handle&&handle[0]!=='@')handle='@'+handle;
+    out.push({handle:handle,topic:String((x&&x.topic)||'').trim(),caption:cap,hashtags:tags.slice(0,5)});
+  });
+  if(!out.length)throw new Error('noposts');
+  return out;
+}
+/* One AI call with the same provider/key/model fallback chain as the batch:
+   preferred provider first, active key first, next model on quota/error,
+   next key only when a key is rejected. No local generation anywhere. */
+function callAiFallback(prompt,seq,isCurrent,onBusy,onOk,onErr){
+  var provs=inlineProviders();
+  var lastErr={type:'network'},pIdx=0;
+  function tryProvider(){
+    if(!isCurrent(seq))return;
+    if(pIdx>=provs.length){onErr(lastErr);return;}
+    var entry=provs[pIdx],kIdx=0;
+    function tryKey(){
+      if(!isCurrent(seq))return;
+      if(kIdx>=entry.keys.length){pIdx++;tryProvider();return;}
+      var keyItem=entry.keys[kIdx],mIdx=0,keyBad=false;
+      function tryModel(){
+        if(!isCurrent(seq))return;
+        if(keyBad){kIdx++;tryKey();return;}
+        if(mIdx>=AI_MODELS[entry.provider].length){pIdx++;tryProvider();return;}
+        var model=AI_MODELS[entry.provider][mIdx];
+        if(onBusy)onBusy(entry.provider,model);
+        var call=entry.provider==='groq'?callGroq(keyItem.key,model,prompt):callGemini(keyItem.key,model,prompt);
+        call.then(function(res){
+          if(!isCurrent(seq))return;
+          if(res.ok){onOk(res.text,entry.provider,model);return;}
+          if(res.status===401||res.status===403){lastErr={type:'auth'};keyBad=true;tryModel();return;}
+          if(res.status===429)lastErr={type:'quota'};else lastErr={type:'http',status:res.status};
+          mIdx++;tryModel();
+        }).catch(function(){lastErr={type:'network'};mIdx++;tryModel();});
+      }
+      tryModel();
+    }
+    tryKey();
+  }
+  tryProvider();
+}
+function aiErrMessage(lastErr){
+  if(lastErr.type==='auth')return 'Your AI key was rejected — check it in AI Studio (Secret Vault), or save a fresh key there.';
+  if(lastErr.type==='quota')return 'AI quota or rate limit reached on every model. Wait a while and tap again.';
+  if(lastErr.type==='parse')return 'The AI replied, but its answer could not be read. Tap again — this usually fixes itself.';
+  if(lastErr.type==='http')return 'The AI provider returned an error (HTTP '+lastErr.status+'). Wait a moment and tap again.';
+  return 'Network error — the request never reached the AI provider. Check your connection and tap again.';
+}
+function showMissingCats(missing){
+  var box=document.getElementById('autoCatFix'),rows=document.getElementById('autoCatFixRows');
+  if(!box||!rows)return;
+  rows.innerHTML=missing.map(function(a){
+    var idx=D.accounts.indexOf(a);
+    return '<div class="catfix-row"><b>'+esc(a.handle)+'</b><input id="catfix-'+idx+'" placeholder="e.g. Funny baby videos" aria-label="Category for '+esc(a.handle)+'"></div>';
+  }).join('');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  var first=rows.querySelector('input');if(first)first.focus();
+}
+function hideMissingCats(){
+  var box=document.getElementById('autoCatFix');
+  if(box)box.classList.remove('show');
+}
+function saveMissingCats(skip){
+  var sel=autoSelectedAccounts();
+  var missing=sel.filter(function(a){return !(a.cat||'').trim();});
+  if(skip){
+    missing.forEach(function(a){batchSel[a.handle]=false;});
+    hideMissingCats();renderBatch();
+    if(!autoSelectedAccounts().length){autoStatus('err','All selected accounts were skipped — select an account with a category, or set a category first.');return;}
+    startAutoPrepare();
+    return;
+  }
+  var empty=null;
+  missing.forEach(function(a){
+    var el=document.getElementById('catfix-'+D.accounts.indexOf(a));
+    var v=el?el.value.trim():'';
+    if(!v&&!empty)empty=el;
+    else if(v)a.cat=v;
+  });
+  if(empty){toast('Write a category for every account listed');empty.focus();return;}
+  log('Categories set for Auto Prepare: '+missing.map(function(a){return a.handle;}).join(', '));
+  save();hideMissingCats();render();
+  toast('Categories saved — Auto Prepare starting');
+  startAutoPrepare();
+}
+function startAutoPrepare(){
+  if(autoState.loading||batchState.loading)return;
+  var doneBar=document.getElementById('autoDone');
+  if(doneBar)doneBar.classList.remove('show');
+  if(!D.accounts.length){
+    autoStatus('err','No accounts yet — add your accounts once with a category, then this button does everything else.','accounts');
+    return;
+  }
+  var sel=autoSelectedAccounts();
+  if(!sel.length){
+    autoStatus('err','Select at least one account above — tap a handle to select it.');
+    return;
+  }
+  var missing=sel.filter(function(a){return !(a.cat||'').trim();});
+  if(missing.length){
+    autoStatus('nokey','Almost ready — '+missing.length+' selected account'+(missing.length===1?' has':'s have')+' no category yet. Set it once below and AI will detect the topic from it every time.');
+    showMissingCats(missing);
+    return;
+  }
+  hideMissingCats();
+  refreshInlineSuggestHead();
+  if(!inlineProviders().length){
+    autoStatus('nokey','No AI key saved yet — Auto Prepare captions come only from AI, so nothing is generated here without a key. Add your free Groq or Gemini key in AI Studio once, then tap again.', 'key');
+    return;
+  }
+  var ctaEl=document.getElementById('autoCta');
+  var cta=ctaEl?ctaEl.value:'';
+  var per=autoState.per;
+  /* Group by category, max 10 accounts per AI call so big hubs stay reliable */
+  var groups={},order=[];
+  sel.forEach(function(a){
+    var k=a.cat.trim().toLowerCase();
+    if(!groups[k]){groups[k]=[];order.push(k);}
+    groups[k].push(a);
+  });
+  var chunks=[];
+  order.forEach(function(k){
+    var g=groups[k];
+    for(var i=0;i<g.length;i+=10)chunks.push(g.slice(i,i+10));
+  });
+  var seq=++autoState.seq;
+  var isCurrent=function(s){return s===autoState.seq;};
+  setAutoLoading(true,'✦ AI is detecting topics…');
+  var resEl=document.getElementById('autoResult');if(resEl)resEl.innerHTML='';
+  var collected=[],seenCap={},chunkIdx=0,lastProvider='',lastModel='';
+  function fail(lastErr){
+    if(!isCurrent(seq))return;
+    setAutoLoading(false);
+    autoStatus('err',aiErrMessage(lastErr)+(collected.length?' ('+collected.length+' captions were already prepared but not queued — tap again to redo cleanly.)':''));
+  }
+  function nextChunk(){
+    if(!isCurrent(seq))return;
+    if(chunkIdx>=chunks.length){
+      setAutoLoading(false);
+      createAutoQueue(collected,sel,per,cta,lastProvider,lastModel);
+      return;
+    }
+    var chunk=chunks[chunkIdx];
+    var prompt=autoPromptText(chunk,per,cta);
+    callAiFallback(prompt,seq,isCurrent,function(provider,model){
+      autoStatus('busy','Asking '+(provider==='groq'?'Groq':'Gemini')+' · '+model+' — detecting topics for '+chunk.map(function(a){return a.handle;}).join(', ')+
+        (chunks.length>1?' (part '+(chunkIdx+1)+' of '+chunks.length+')':'')+'…');
+    },function(text,provider,model){
+      var posts;
+      try{posts=parseAutoJson(text);}
+      catch(e){fail({type:'parse'});return;}
+      lastProvider=provider;lastModel=model;
+      posts.forEach(function(p){
+        var k=p.caption.toLowerCase();
+        if(seenCap[k])return;
+        seenCap[k]=true;collected.push(p);
+      });
+      chunkIdx++;
+      nextChunk();
+    },fail);
+  }
+  nextChunk();
+}
+function createAutoQueue(posts,sel,per,cta,provider,model){
+  var byHandle={},leftover=[];
+  sel.forEach(function(a){byHandle[a.handle.toLowerCase()]=[];});
+  posts.forEach(function(p){
+    var k=(p.handle||'').toLowerCase();
+    if(k&&byHandle[k]&&byHandle[k].length<per)byHandle[k].push(p);
+    else leftover.push(p);
+  });
+  /* Fill any account the AI short-changed from the leftover pool */
+  sel.forEach(function(a){
+    var arr=byHandle[a.handle.toLowerCase()];
+    while(arr.length<per&&leftover.length)arr.push(leftover.shift());
+  });
+  var pool=autoLinkPool();
+  var gap=D.settings.staggerMin;
+  var now=Date.now(),made=0,skipped=0,created=[],linkIdx=0,slot=0,topics=[];
+  /* Round-robin by post number so every account's first post comes first */
+  for(var r=0;r<per;r++){
+    sel.forEach(function(a){
+      var post=byHandle[a.handle.toLowerCase()][r];
+      if(!post)return;
+      var link=pool.length?pool[linkIdx++%pool.length]:'';
+      var txt=fullText(post.caption,link,post.hashtags.join(' '));
+      if(post.topic&&topics.indexOf(post.topic)<0)topics.push(post.topic);
+      if(D.queue.some(function(q){return q.account===a.handle&&q.text===txt&&q.status==='Pending';})){skipped++;slot++;return;}
+      var entry={id:uid(),account:a.handle,text:txt,at:new Date(now+slot*gap*60000).toISOString(),status:'Pending'};
+      slot++;
+      D.queue.push(entry);created.push({entry:entry,post:post,link:link});made++;
+    });
+  }
+  if(!made){
+    autoStatus('err','Nothing new added — these exact posts are already queued for the selected accounts. Tap Auto Prepare again for fresh captions.');
+    return;
+  }
+  var record={id:uid(),at:new Date().toISOString(),topic:topics.slice(0,4).join(' · ')||'Auto-detected',count:made,cta:cta,accounts:sel.map(function(a){return a.handle;}),linkMode:'rotate',staggerMin:gap,made:made,auto:true};
+  D.lastBatch=record;
+  D.batches=[record].concat(D.batches||[]).slice(0,20);
+  created.slice(0,5).forEach(function(x){pushRecent(x.post.caption);});
+  /* Auto-fill the One Post fields with the first prepared post */
+  var first=created[0];
+  D.lastPost={caption:first.post.caption,link:first.link,tags:first.post.hashtags.join(' ')};
+  var capEl=document.getElementById('oCaption'),linkEl=document.getElementById('oLink'),tagEl=document.getElementById('oTags');
+  if(capEl)capEl.value=first.post.caption;
+  if(linkEl)linkEl.value=first.link;
+  if(tagEl)tagEl.value=first.post.hashtags.join(' ');
+  log('Auto Prepare → '+made+' posts queued for '+sel.length+' accounts (topics: '+record.topic.slice(0,60)+')');
+  save();render();updPreview();
+  autoStatus('ok','Done — AI ('+(provider==='groq'?'Groq':'Gemini')+' · '+model+') detected the topics and prepared '+made+' posts for '+sel.length+' account'+(sel.length===1?'':'s')+
+    (pool.length?', links rotating automatically':'')+(skipped?', '+skipped+' duplicate'+(skipped===1?'':'s')+' skipped':'')+
+    '. Caption, link and hashtags are already filled in below — now tap Open X & Post and press Post on X yourself.');
+  var doneBar=document.getElementById('autoDone'),doneTxt=document.getElementById('autoDoneText');
+  if(doneTxt)doneTxt.textContent='Posts ready ✓ '+made+' posts · '+sel.length+' accounts · topics auto-detected';
+  if(doneBar){doneBar.classList.add('show');doneBar.scrollIntoView({behavior:'smooth',block:'center'});}
+  var resEl=document.getElementById('autoResult');
+  if(resEl){
+    var show=created.slice(0,12);
+    resEl.innerHTML='<label style="margin-top:14px">Prepared posts — detected topic + caption</label>'+show.map(function(x){
+      return '<div class="batch-result-item"><b>'+esc(x.entry.account)+'</b> · '+esc(fmtT(x.entry.at))+
+        (x.post.topic?'<div class="m">Detected topic: '+esc(x.post.topic)+'</div>':'')+
+        '<div style="white-space:pre-wrap">'+esc(x.entry.text)+'</div></div>';
+    }).join('')+(created.length>show.length?'<p class="small" style="margin-top:8px">+ '+(created.length-show.length)+' more in the Queue.</p>':'');
+  }
+  toast(made+' posts ready — tap Open X & Post');
+}
 
 /* QUEUE */
 function openX(id){var q=D.queue.find(function(x){return x.id===id;});if(!q){toast('This entry is gone — refresh the queue');return;}if(!openCompose(q.text))toast('Popup blocked — use Copy, then paste on X');}
@@ -2360,8 +2808,9 @@ function render(){
   document.getElementById('accCount').textContent=D.accounts.length;
   document.getElementById('accList').innerHTML=D.accounts.length?D.accounts.map(function(a){
     return '<div class="item"><div class="row between"><span class="t">'+esc(a.handle)+'</span>'+pill(a.status)+'</div>'+
-    '<div class="m">'+esc(a.cat||'No category')+(a.note?' · '+esc(a.note):'')+'</div>'+
-    '<div class="row mt"><select style="width:auto;min-height:38px" onchange="setStatus(\''+a.id+'\',this.value)">'+['Ready','Testing','Login Issue','Dead'].map(function(s){return '<option '+(a.status===s?'selected':'')+'>'+s+'</option>';}).join('')+'</select>'+
+    '<div class="m">'+(a.cat?'Category: '+esc(a.cat):'<b style="color:#b45309">No category yet — Auto Prepare needs one</b>')+(a.note?' · '+esc(a.note):'')+'</div>'+
+    '<div class="row mt"><span class="cat-edit"><input value="'+esc(a.cat||'')+'" placeholder="Category / niche, e.g. Funny baby videos" aria-label="Category for '+esc(a.handle)+'" onchange="setCat(\''+a.id+'\',this.value)"></span>'+
+    '<select style="width:auto;min-height:38px" onchange="setStatus(\''+a.id+'\',this.value)">'+['Ready','Testing','Login Issue','Dead'].map(function(s){return '<option '+(a.status===s?'selected':'')+'>'+s+'</option>';}).join('')+'</select>'+
     '<button class="btn danger sm" onclick="delAccount(\''+a.id+'\')">Delete</button></div></div>';
   }).join(''):'<div class="empty">No accounts yet — add one above, or use Bulk Add for many at once.</div>';
   document.getElementById('oAccList').innerHTML=D.accounts.length?D.accounts.map(function(a){
