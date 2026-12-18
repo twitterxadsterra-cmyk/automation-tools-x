@@ -239,6 +239,27 @@ body{background:#f8fafc}
 .aisug-tag{border:1px solid #ddd6fe;background:#fff;color:#4f46e5;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer;font:inherit;transition:transform .12s}
 .aisug-tag:active{transform:scale(.96)}
 .aisug-tag.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(99,102,241,.25)}
+/* --- One-Tap Batch + Fast timer/next (v11) --- */
+.batch-card{border:1.5px solid #bae6fd;background:linear-gradient(180deg,#f0f9ff,#ffffff 46%);position:relative;overflow:hidden}
+.batch-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.batch-badge{display:inline-flex;align-items:center;gap:6px;background:var(--grad);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.batch-grid{display:grid;gap:10px}
+@media(min-width:760px){.batch-grid{grid-template-columns:1fr 1fr}}
+.batch-accwrap{display:flex;flex-wrap:wrap;gap:6px;max-height:138px;overflow-y:auto;padding:2px;margin-top:8px}
+.batch-acc{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:all .13s}
+.batch-acc.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(2,132,199,.22)}
+.batch-acc:active{transform:scale(.96)}
+.batch-summary{background:#fff;border:1.5px dashed #bae6fd;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px}
+.batch-summary .bnsub{font-weight:600}
+.batch-go{width:100%;min-height:58px;font-size:16.5px;border-radius:16px!important;margin-top:12px}
+.batch-go:disabled{opacity:.55;cursor:wait}
+.batch-result-item{border:1px solid var(--line);background:#fff;border-radius:13px;padding:9px 11px;margin-top:7px;font-size:13px;line-height:1.5;word-break:break-word}
+.batch-result-item .m{color:var(--muted);font-size:12px;word-break:break-all}
+.fast-timer{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.fast-timer .tpill{background:#f0f9ff;border:1px solid #bae6fd;color:var(--sky-d);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.nextbox{border:1.5px dashed var(--line);background:#fbfdff;border-radius:14px;padding:10px 12px;margin-top:12px;text-align:left}
+.nextlabel{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nexttext{font-size:13.5px;line-height:1.5;margin-top:3px;white-space:pre-wrap;word-break:break-word;color:#344054}
 </style>
 </head>
 <body>
@@ -279,6 +300,7 @@ body{background:#f8fafc}
       <button class="tile" onclick="go('settings')"><span class="tic">⚙</span><span class="tl">Settings</span><span class="tb">সেটিংস</span></button>
     </div>
     <div class="countline" id="homeCounts">0 accounts · 0 posts waiting</div>
+    <button class="btn" style="width:100%;min-height:54px;font-size:15.5px;margin-top:10px" onclick="openBatch()">⚡ One-Tap Batch — Topic Once, 10 Posts Queued<span class="bnsub">এক টপিকেই ১০টা পোস্টের কিউ</span></button>
     <div class="backup-banner" id="backupReminder"><b>No backup yet.</b> Your data lives only in this browser. Download a backup so a hard refresh or browser cleanup never costs you your work.<span class="bnsub">ব্যাকআপ নিন — ডেটা শুধু এই ব্রাউজারেই থাকে</span><button class="btn sm mt" onclick="backup()">Download Backup Now</button></div>
     <div class="card">
       <h2 style="font-size:17px">Waiting Posts<span class="bnsub">যেসব পোস্ট এখনো বাকি</span></h2>
@@ -417,6 +439,65 @@ body{background:#f8fafc}
 
   <!-- ONE POST — clean, one primary action -->
   <section class="page" id="p-onepost">
+    <div class="card batch-card" id="batchCard">
+      <div class="row between"><span class="batch-badge">⚡ FASTEST · ONE-TAP BATCH</span><span class="aisug-keypill" id="bKeyPill">checking key…</span></div>
+      <h2 style="margin-top:10px">Topic Once → 10 Posts Queued<span class="bnsub">একবার টপিক লিখুন — AI ১০টা আলাদা ক্যাপশন বানিয়ে সব অ্যাকাউন্টে কিউ করে দেবে</span></h2>
+      <p class="sub">One tap: AI writes 10 different short English captions + hashtag sets in a single call, your saved links rotate automatically, and posts are distributed across the selected accounts with stagger. Second tap starts Fast Mode — you still press Post on X yourself.</p>
+      <label>Topic — টপিক (একবারই লিখুন)</label>
+      <input id="bTopic" placeholder="e.g. Funny baby moments, Cricket highlights, Budget travel tips" onkeydown="if(event.key==='Enter'){event.preventDefault();startOneTapBatch();}">
+      <div class="batch-grid">
+        <div>
+          <label>How many AI captions?</label>
+          <div class="chiprow" style="margin-top:2px" role="group" aria-label="Caption count">
+            <button type="button" class="chip batch-count-chip" data-count="5" onclick="setBatchCount(5)">5</button>
+            <button type="button" class="chip batch-count-chip on" data-count="10" onclick="setBatchCount(10)">10 ★</button>
+            <button type="button" class="chip batch-count-chip" data-count="15" onclick="setBatchCount(15)">15</button>
+            <button type="button" class="chip batch-count-chip" data-count="20" onclick="setBatchCount(20)">20</button>
+          </div>
+          <label>Honest ending (every caption)</label>
+          <select id="bCta">
+            <option value="Watch the video">Watch the video</option>
+            <option value="See the photo">See the photo</option>
+            <option value="Watch till the end">Watch till the end</option>
+            <option value="Check this out">Check this out</option>
+            <option value="See more inside">See more inside</option>
+            <option value="">No ending — just the caption</option>
+          </select>
+        </div>
+        <div>
+          <label>Links</label>
+          <select id="bLinkMode" onchange="updateBatchSummary()">
+            <option value="rotate">Rotate all saved links (Link Manager)</option>
+            <option value="default">Default link only</option>
+            <option value="none">No link</option>
+          </select>
+          <label>Stagger gap between posts</label>
+          <div class="chiprow" style="margin-top:2px" role="group" aria-label="Batch stagger gap">
+            <button type="button" class="chip stag-chip" data-min="0" onclick="setStagger(0)">0 min</button>
+            <button type="button" class="chip stag-chip" data-min="1" onclick="setStagger(1)">1 min</button>
+            <button type="button" class="chip stag-chip on" data-min="5" onclick="setStagger(5)">5 min</button>
+            <button type="button" class="chip stag-chip" data-min="15" onclick="setStagger(15)">15 min</button>
+          </div>
+          <p class="small" style="margin-top:8px">Captions are AI-only (your saved Groq/Gemini key) — nothing is generated locally. No key = no batch.</p>
+        </div>
+      </div>
+      <div class="row between mt">
+        <h3 style="margin:0">Accounts <span class="small" id="bAccCount"></span></h3>
+        <div class="row" style="gap:6px">
+          <button type="button" class="btn ghost sm" onclick="batchSelMode('ready')">Ready Only</button>
+          <button type="button" class="btn ghost sm" onclick="batchSelMode('all')">All</button>
+          <button type="button" class="btn ghost sm" onclick="batchSelMode('none')">Clear</button>
+        </div>
+      </div>
+      <div class="batch-accwrap" id="bAccList"></div>
+      <div class="batch-summary" id="bSummary">—</div>
+      <button class="btn batch-go" id="bGoBtn" onclick="startOneTapBatch()">⚡ Generate 10 + Create Queue — One Tap</button>
+      <button class="btn ghost" id="bRepeatBtn" style="width:100%;min-height:50px;margin-top:8px" onclick="repeatYesterdayBatch()">↺ Repeat Yesterday's Batch — New Captions<span class="bnsub">গতকালের টপিক/অ্যাকাউন্ট/লিংক, নতুন AI ক্যাপশন</span></button>
+      <p class="small" id="bLastInfo" style="margin-top:8px"></p>
+      <div class="aisug-status" id="bStatus" style="margin-top:10px" aria-live="polite"></div>
+      <div class="successbar" id="bDone"><b id="bDoneText">Batch queue ready ✓</b><span class="bnsub">কিউ তৈরি — এখন দ্বিতীয় ট্যাপে Fast Mode শুরু করুন</span><button class="btn mt" style="width:100%;min-height:54px;font-size:16px" onclick="startFastMode()">▶ Start Fast Mode Now</button><button class="btn ghost sm mt" style="width:100%" onclick="go('queue')">View Queue Instead</button></div>
+      <div id="bResult"></div>
+    </div>
     <div class="card">
       <h2>One Post → All Accounts<span class="bnsub">এক পোস্ট, সব অ্যাকাউন্টে — সহজভাবে</span></h2>
       <p class="sub">Write one post. One tap creates the queue. You always press Post on X yourself.</p>
@@ -705,6 +786,19 @@ body{background:#f8fafc}
     </div>
 
     <div class="card guide">
+      <h2>৫ঙ. One-Tap Batch (সবচেয়ে দ্রুত পোস্টিং)</h2>
+      <p>One Post পেজের একদম উপরে <b>One-Tap Batch</b> কার্ডটা আছে — এটাই এখন সবচেয়ে দ্রুত পথ।</p>
+      <ul>
+        <li><span class="gt">এক ট্যাপে সব:</span> টপিক একবার লিখুন, অ্যাকাউন্ট সিলেক্ট করুন (Ready-গুলো আগে থেকেই সিলেক্ট থাকে), তারপর <b>Generate 10 + Create Queue</b> চাপুন। AI একবারের কলেই ১০টা আলাদা ছোট ইংরেজি ক্যাপশন + হ্যাশট্যাগ সেট বানাবে, Link Manager-এর সেভ করা লিংকগুলো একে একে ঘুরে বসবে, আর পোস্টগুলো সিলেক্ট করা অ্যাকাউন্টগুলোতে ভাগ হয়ে stagger সময়সহ কিউতে যাবে।</li>
+        <li><span class="gt">অ্যাকাউন্ট বেশি হলে:</span> অ্যাকাউন্ট ক্যাপশনের চেয়ে বেশি হলে ক্যাপশন ঘুরে আবার আসবে, কিন্তু লিংক আর হ্যাশট্যাগের ক্রম বদলে যাবে — প্রতিটা অ্যাকাউন্টই পোস্ট পাবে। অ্যাকাউন্ট কম হলে একেক অ্যাকাউন্ট একাধিক আলাদা ক্যাপশন পাবে। কার্ডের নিচের হিসাবের লাইনে আগেই দেখা যাবে মোট কয়টা পোস্ট কিউ হবে।</li>
+        <li><span class="gt">দ্বিতীয় ট্যাপ:</span> কিউ তৈরি হলেই <b>Start Fast Mode Now</b> বাটন আসবে — চাপলেই একে একে পোস্ট শুরু। শেষ <b>Post</b> বাটনটা X-এ আপনাকেই চাপতে হয়, আগের মতোই।</li>
+        <li><span class="gt">Repeat Yesterday's Batch:</span> গতকালের ব্যাচের টপিক, অ্যাকাউন্ট, লিংক মোড আর stagger মনে থাকে। এই বাটনে এক ট্যাপে একই সেটআপে <b>নতুন</b> AI ক্যাপশন দিয়ে আজকের কিউ তৈরি হয়ে যাবে — প্রতিদিন নতুন করে সাজাতে হবে না।</li>
+        <li><span class="gt">AI-only:</span> ক্যাপশন শুধু আপনার সেভ করা Groq/Gemini key দিয়েই আসে। Key না থাকলে ব্যাচ তৈরি হবে না, local কোনো ক্যাপশন বানানো হয় না।</li>
+        <li><span class="gt">Fast Mode টাইমার ও Next Preview:</span> Fast Mode-এ এখন session timer, মিনিটে কয়টা পোস্ট হচ্ছে (posts/min) আর এই গতিতে শেষ হতে কতক্ষণ লাগবে তা দেখায়। বর্তমান পোস্টের নিচে <b>Next up</b>-এ পরের পোস্টটা আগেই দেখা যায়, যাতে হাত থামে না।</li>
+      </ul>
+    </div>
+
+    <div class="card guide">
       <h2>৬. Link Manager ও Analytics</h2>
       <ul>
         <li><span class="gt">Link Manager:</span> যেসব লিংক বারবার ব্যবহার করেন, নাম-নোটসহ সেভ করে রাখুন, এক ট্যাপে কপি করুন।</li>
@@ -761,6 +855,8 @@ body{background:#f8fafc}
       <p class="sub" id="fastSwitchMeta" style="font-size:13.5px;margin:0">Account 1 of 1</p>
       <p style="font-family:'Hind Siliguri',sans-serif;font-size:15px;line-height:1.5;margin:12px 0 0;font-weight:600">নিচের বাটনে চাপুন → X-এ এই অ্যাকাউন্টটা সিলেক্ট করুন → ফিরে এসে Continue চাপুন</p>
       <p class="small" style="margin-top:6px">Switch to <b id="fastSwitchHandle2">@account</b> inside X. A web page cannot switch for you — X allows it only inside X.</p>
+      <div class="fast-timer" id="fastTimerSwitch"></div>
+      <div class="nextbox" id="fastSwitchPreview" style="display:none"><div class="nextlabel">First post for this account · এই অ্যাকাউন্টের প্রথম পোস্ট</div><div class="nexttext" id="fastSwitchPreviewText"></div></div>
       <div class="switch-note" style="margin-top:12px"><b style="font-family:'Hind Siliguri',sans-serif">কেন অটো হয় না?</b> <span style="font-family:'Hind Siliguri',sans-serif">ব্রাউজার পেজ বা এক্সটেনশন ছাড়া কোনো ওয়েবসাইট X-এর অ্যাকাউন্ট বদলাতে পারে না। তাই এই একটা ট্যাপ আপনাকেই করতে হয় — এটাই নিরাপদ পথ।</span></div>
       <button class="btn fast-primary" style="margin-top:14px" onclick="openSwitchPage()">Open X — Switch Account</button>
       <button class="btn ghost fast-secondary" style="margin-top:8px;width:100%" onclick="confirmSwitched()">✓ Switched — Continue</button>
@@ -772,9 +868,11 @@ body{background:#f8fafc}
         <span class="small" id="fastProgressLabel">0 of 0</span>
       </div>
       <div class="fast-progress-track"><div class="fast-progress-fill" id="fastProgressFill" style="width:0%"></div></div>
+      <div class="fast-timer" id="fastTimer"></div>
       <div class="fast-account" id="fastAccount">@account</div>
       <div class="m small" id="fastMeta">Scheduled: —</div>
       <div class="fast-text" id="fastText"></div>
+      <div class="nextbox" id="fastNextBox" style="display:none"><div class="nextlabel" id="fastNextLabel">Next up · পরের পোস্ট</div><div class="nexttext" id="fastNextText"></div></div>
       <p style="font-family:'Hind Siliguri',sans-serif;font-size:13.5px;line-height:1.55;margin-top:10px;color:var(--muted)">Open X চাপুন → X-এ <b>Post</b> নিজে চাপুন → ফিরে Done চাপুন</p>
       <div class="fast-actions">
         <button class="btn full fast-primary" onclick="fastOpenX()">Open X &amp; Post</button>
@@ -823,7 +921,7 @@ var BKKEY='atg_last_backup_v1';
 var D=load();
 function normalizeData(d){
   if(!d||typeof d!=='object')d={};
-  ['accounts','contents','queue','links','analytics','logs','tagbank','recent'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
+  ['accounts','contents','queue','links','analytics','logs','tagbank','recent','batches'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
   if(!d.settings||typeof d.settings!=='object')d.settings={};
   if(typeof d.settings.defaultLinkId!=='string')d.settings.defaultLinkId='';
   if(typeof d.settings.defaultTagSetId!=='string')d.settings.defaultTagSetId='';
@@ -831,6 +929,7 @@ function normalizeData(d){
   if(typeof d.settings.autoDefaults!=='boolean')d.settings.autoDefaults=true;
   if(typeof d.settings.lastSwitched!=='string')d.settings.lastSwitched='';
   if(!('lastPost' in d))d.lastPost=null;
+  if(!('lastBatch' in d))d.lastBatch=null;
   return d;
 }
 function pushRecent(cap){
@@ -945,7 +1044,7 @@ function go(p){
   if(p==='queue')renderQueue();
   if(p==='studio')renderTagBank();
   if(p==='links')renderDefaults();
-  if(p==='onepost'){renderRecent();syncStaggerChips();setTimeout(refreshInlineSuggestHead,50);}
+  if(p==='onepost'){renderRecent();renderBatch();syncStaggerChips();setTimeout(refreshInlineSuggestHead,50);}
   window.scrollTo(0,0);
 }
 function openMore(){document.getElementById('moreSheet').classList.add('open');}
@@ -1017,10 +1116,13 @@ function inlineProviders(){
   return order;
 }
 function refreshInlineSuggestHead(){
-  var pill=document.getElementById('aiSugKeyPill');if(!pill)return;
+  var pill=document.getElementById('aiSugKeyPill');
+  var bpill=document.getElementById('bKeyPill');
   var provs=inlineProviders();
-  if(!provs.length){pill.textContent='No AI key saved';pill.classList.remove('ok');}
-  else{pill.textContent=(provs[0].provider==='groq'?'Groq':'Gemini')+' key ready';pill.classList.add('ok');}
+  var txt,ok;
+  if(!provs.length){txt='No AI key saved';ok=false;}
+  else{txt=(provs[0].provider==='groq'?'Groq':'Gemini')+' key ready';ok=true;}
+  [pill,bpill].forEach(function(el){if(el){el.textContent=txt;el.classList.toggle('ok',ok);}});
 }
 function setInlineBody(open){
   var body=document.getElementById('aiSugBody'),tg=document.getElementById('aiSugToggle');
@@ -1207,7 +1309,7 @@ function renderDefaults(){
   if(ts){ts.innerHTML='<option value="">— None —</option>'+D.tagbank.map(function(t){return '<option value="'+t.id+'"'+(D.settings.defaultTagSetId===t.id?' selected':'')+'>'+esc(t.name)+'</option>';}).join('');}
   if(au)au.checked=!!D.settings.autoDefaults;
 }
-function setStagger(m){D.settings.staggerMin=m;save();syncStaggerChips();toast(m===0?'No stagger — all at the same time':('Stagger gap: '+m+' min'));}
+function setStagger(m){D.settings.staggerMin=m;save();syncStaggerChips();if(typeof updateBatchSummary==='function')updateBatchSummary();toast(m===0?'No stagger — all at the same time':('Stagger gap: '+m+' min'));}
 function syncStaggerChips(){document.querySelectorAll('.stag-chip').forEach(function(c){c.classList.toggle('on',+c.getAttribute('data-min')===D.settings.staggerMin);});}
 function renderRecent(){
   var w=document.getElementById('recentWrap'),r=document.getElementById('recentRow');if(!w||!r)return;
@@ -1296,6 +1398,316 @@ function duplicateTomorrow(){
   log('Queue duplicated to tomorrow: '+made+' posts');save();render();
   toast(made+' posts copied to tomorrow'+(skipped?' · '+skipped+' already there':''));
 }
+
+/* ONE-TAP BATCH — topic once -> AI (saved key only, ONE call) writes N different
+   short captions + hashtag sets -> saved links rotate -> posts distributed
+   across selected accounts with stagger -> queue created in the same tap.
+   No local caption fallback: without a saved Groq/Gemini key nothing is made. */
+var batchState={loading:false,count:10,seq:0};
+var batchSel={};
+function openBatch(){
+  go('onepost');
+  setTimeout(function(){
+    var c=document.getElementById('batchCard'),t=document.getElementById('bTopic');
+    if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+    if(t&&!t.value)t.focus();
+  },80);
+}
+function ensureBatchSel(){
+  var seen={};
+  D.accounts.forEach(function(a){
+    seen[a.handle]=true;
+    if(!(a.handle in batchSel))batchSel[a.handle]=(a.status==='Ready');
+  });
+  Object.keys(batchSel).forEach(function(h){if(!seen[h])delete batchSel[h];});
+}
+function batchSelectedAccounts(){
+  ensureBatchSel();
+  return D.accounts.filter(function(a){return batchSel[a.handle];}).map(function(a){return a.handle;});
+}
+function toggleBatchAcc(i){
+  var a=D.accounts[i];if(!a)return;
+  ensureBatchSel();
+  batchSel[a.handle]=!batchSel[a.handle];
+  renderBatch();
+}
+function batchSelMode(mode){
+  ensureBatchSel();
+  D.accounts.forEach(function(a){
+    batchSel[a.handle]=(mode==='all')?true:(mode==='ready'?(a.status==='Ready'):false);
+  });
+  renderBatch();
+}
+function setBatchCount(n){
+  batchState.count=n;
+  document.querySelectorAll('.batch-count-chip').forEach(function(c){c.classList.toggle('on',+c.getAttribute('data-count')===n);});
+  var btn=document.getElementById('bGoBtn');
+  if(btn&&!batchState.loading)btn.textContent='⚡ Generate '+n+' + Create Queue — One Tap';
+  updateBatchSummary();
+}
+function batchLinkPool(){
+  var modeEl=document.getElementById('bLinkMode');
+  var mode=modeEl?modeEl.value:'rotate';
+  if(mode==='none')return[];
+  if(mode==='default'){
+    var d=defaultLinkUrl();
+    if(d)return[d];
+    return D.links.length?[D.links[0].url]:[];
+  }
+  return D.links.map(function(l){return l.url;}).filter(Boolean);
+}
+function batchPlannedTotal(count,accCount){
+  if(!accCount)return 0;
+  return Math.max(count,accCount);
+}
+function updateBatchSummary(){
+  var el=document.getElementById('bSummary');if(!el)return;
+  var accs=batchSelectedAccounts();
+  var pool=batchLinkPool();
+  var total=batchPlannedTotal(batchState.count,accs.length);
+  var gap=D.settings.staggerMin;
+  if(!D.accounts.length){
+    el.innerHTML='No accounts yet — add accounts first (Step 1), then come back here.<span class="bnsub">আগে অ্যাকাউন্ট যোগ করুন</span>';
+    return;
+  }
+  if(!accs.length){
+    el.innerHTML='Select at least one account above — tap a handle to select it.<span class="bnsub">অন্তত একটা অ্যাকাউন্ট সিলেক্ট করুন</span>';
+    return;
+  }
+  var linkTxt=pool.length?(pool.length===1?'1 link on every post':pool.length+' saved links rotating'):'no link (add links in Link Manager to rotate them)';
+  var reuse=accs.length>batchState.count?' Captions rotate across accounts; links + hashtag order vary so posts are not identical.':' Each account gets different captions.';
+  el.innerHTML=batchState.count+' AI captions · '+accs.length+' account'+(accs.length===1?'':'s')+' · '+linkTxt+' → <b>'+total+' post'+(total===1?'':'s')+' queued</b>'+(gap?', '+gap+' min apart':'')+'.'+reuse+
+  '<span class="bnsub">এক ট্যাপেই কিউ তৈরি, তারপর Fast Mode-এ একে একে পোস্ট</span>';
+}
+function renderBatch(){
+  var list=document.getElementById('bAccList');if(!list)return;
+  ensureBatchSel();
+  if(!D.accounts.length){
+    list.innerHTML='<div class="empty" style="width:100%;margin-top:0">No accounts yet. <button type="button" class="btn sm" onclick="go(\'accounts\')">Add Accounts</button></div>';
+  }else{
+    list.innerHTML=D.accounts.map(function(a,i){
+      var on=!!batchSel[a.handle];
+      return '<button type="button" class="batch-acc'+(on?' on':'')+'" aria-pressed="'+(on?'true':'false')+'" onclick="toggleBatchAcc('+i+')">'+(on?'✓ ':'')+esc(a.handle)+'</button>';
+    }).join('');
+  }
+  var cnt=document.getElementById('bAccCount');
+  if(cnt)cnt.textContent='· '+batchSelectedAccounts().length+' of '+D.accounts.length+' selected';
+  var info=document.getElementById('bLastInfo');
+  if(info){
+    var lb=D.lastBatch||(D.batches&&D.batches[0]);
+    info.textContent=lb?('Last batch: “'+lb.topic+'” · '+fmtT(lb.at)+' · '+(lb.made||lb.count||0)+' posts · '+(lb.accounts?lb.accounts.length:0)+' accounts. Repeat reuses that setup with brand-new AI captions.'):'No batch yet — your first One-Tap Batch will be remembered here for one-tap repeat.';
+  }
+  updateBatchSummary();
+}
+function batchStatus(kind,msg,withKeyBtn){
+  var el=document.getElementById('bStatus');if(!el)return;
+  if(!msg){el.className='aisug-status';el.innerHTML='';return;}
+  el.className='aisug-status show '+kind;
+  el.innerHTML=esc(msg)+(withKeyBtn?' <button type="button" class="btn sm" style="margin:6px 0 2px" onclick="go(\'ai\')">Add a Key in AI Studio</button>':'');
+}
+function batchPromptText(topic,count,cta){
+  return 'You are a social media copywriter for X (Twitter).\n'+
+  'Topic / niche: '+topic+'\n'+
+  'Write exactly '+count+' DIFFERENT short English captions about this topic — every caption a different angle or hook, never a reworded copy of another. Each caption must be 38-58 characters total, in clear English'+(cta?(', and MUST end with this exact honest call-to-action: " — '+cta+'" (the ending counts inside the characters)'):', ending with ONE honest call-to-action only — "Watch the video", "See the photo", "Watch till the end", "Check this out" or "See more inside"')+'. NO fake offers, NO countdown tricks, NO click-to-claim or win promises, NO invented discounts, numbers, results or testimonials, NO sensitive bait, and NO hashtags inside the captions.\n'+
+  'For EACH caption also create its own SEO hashtag set of 3-5 tags (mix niche low-competition, medium and broad tags; every tag starts with #; sets must differ from each other).\n'+
+  'Reply with ONLY a JSON object — no markdown, no extra text — in exactly this shape:\n'+
+  '{"posts":[{"caption":"","hashtags":["#tag","#tag","#tag"]}]}';
+}
+function parseBatchJson(txt){
+  if(!txt)throw new Error('empty');
+  var a=txt.indexOf('{'),b=txt.lastIndexOf('}');
+  if(a<0||b<=a)throw new Error('nojson');
+  var o=JSON.parse(txt.slice(a,b+1));
+  var raw=[];
+  if(Array.isArray(o.posts))raw=o.posts;
+  else if(Array.isArray(o.items))raw=o.items;
+  else if(Array.isArray(o.captions)){
+    var h=o.hashtags||{};
+    var sets=[h.small||[],h.medium||[],h.large||[]];
+    raw=o.captions.map(function(c,i){return{caption:c,hashtags:sets[i%3]};});
+  }
+  var seen={},out=[];
+  raw.forEach(function(x){
+    var cap=String((x&&x.caption)||'').replace(/\s+/g,' ').trim();
+    if(!cap)return;
+    var key=cap.toLowerCase();
+    if(seen[key])return;
+    seen[key]=true;
+    var tags=[],tseen={};
+    (Array.isArray(x.hashtags)?x.hashtags:[]).forEach(function(t){
+      t=String(t).trim();if(!t)return;
+      if(t[0]!=='#')t='#'+t.replace(/^#+/,'');
+      t=t.replace(/\s+/g,'');
+      var tk=t.toLowerCase();
+      if(tseen[tk]||t.length<2)return;
+      tseen[tk]=true;tags.push(t);
+    });
+    out.push({caption:cap,hashtags:tags.slice(0,5)});
+  });
+  if(!out.length)throw new Error('noposts');
+  return out;
+}
+function setBatchLoading(on,label){
+  batchState.loading=on;
+  var go=document.getElementById('bGoBtn'),rp=document.getElementById('bRepeatBtn');
+  if(go){go.disabled=on;go.textContent=on?(label||'Working…'):('⚡ Generate '+batchState.count+' + Create Queue — One Tap');}
+  if(rp)rp.disabled=on;
+}
+function startOneTapBatch(override){
+  if(batchState.loading)return;
+  var topicEl=document.getElementById('bTopic');
+  var topic=override?override.topic:(topicEl?topicEl.value.trim():'');
+  var count=override?override.count:batchState.count;
+  var ctaEl=document.getElementById('bCta');
+  var cta=override?(override.cta||''):(ctaEl?ctaEl.value:'');
+  var accounts=override?override.accounts.slice():batchSelectedAccounts();
+  var doneBar=document.getElementById('bDone');
+  if(doneBar)doneBar.classList.remove('show');
+  if(!topic||topic.length<3){
+    batchStatus('err','Write the topic first — one line is enough, e.g. “Funny baby moments”.');
+    if(topicEl)topicEl.focus();
+    return;
+  }
+  if(!accounts.length){
+    batchStatus('err','Select at least one account above — tap a handle to select it.');
+    return;
+  }
+  refreshInlineSuggestHead();
+  var provs=inlineProviders();
+  if(!provs.length){
+    batchStatus('nokey','No AI key saved yet — batch captions come only from AI, so nothing is generated here without a key. Add your free Groq or Gemini key in AI Studio once, then tap again.',true);
+    return;
+  }
+  var seq=++batchState.seq;
+  setBatchLoading(true,'✦ AI is writing '+count+' captions…');
+  var resEl=document.getElementById('bResult');if(resEl)resEl.innerHTML='';
+  var prompt=batchPromptText(topic,count,cta);
+  var lastErr={type:'network'};
+  var pIdx=0;
+  function finishOk(posts,provider,model){
+    if(seq!==batchState.seq)return;
+    setBatchLoading(false);
+    createBatchQueue(posts,{topic:topic,count:count,cta:cta,accounts:accounts},provider,model);
+  }
+  function finishErr(){
+    if(seq!==batchState.seq)return;
+    setBatchLoading(false);
+    if(lastErr.type==='auth')batchStatus('err','Your AI key was rejected — check it in AI Studio (Secret Vault), or save a fresh key there.');
+    else if(lastErr.type==='quota')batchStatus('err','AI quota or rate limit reached on every model. Wait a while and tap again.');
+    else if(lastErr.type==='parse')batchStatus('err','The AI replied, but its answer could not be read. Tap again — this usually fixes itself.');
+    else if(lastErr.type==='http')batchStatus('err','The AI provider returned an error (HTTP '+lastErr.status+'). Wait a moment and tap again.');
+    else batchStatus('err','Network error — the request never reached the AI provider. Check your connection and tap again.');
+  }
+  function tryProvider(){
+    if(seq!==batchState.seq)return;
+    if(pIdx>=provs.length){finishErr();return;}
+    var entry=provs[pIdx],kIdx=0;
+    function tryKey(){
+      if(seq!==batchState.seq)return;
+      if(kIdx>=entry.keys.length){pIdx++;tryProvider();return;}
+      var keyItem=entry.keys[kIdx],mIdx=0,keyBad=false;
+      function tryModel(){
+        if(seq!==batchState.seq)return;
+        if(keyBad){kIdx++;tryKey();return;}
+        if(mIdx>=AI_MODELS[entry.provider].length){pIdx++;tryProvider();return;}
+        var model=AI_MODELS[entry.provider][mIdx];
+        batchStatus('busy','Asking '+(entry.provider==='groq'?'Groq':'Gemini')+' · '+model+' for '+count+' captions + hashtag sets in one call…');
+        var call=entry.provider==='groq'?callGroq(keyItem.key,model,prompt):callGemini(keyItem.key,model,prompt);
+        call.then(function(res){
+          if(seq!==batchState.seq)return;
+          if(res.ok){
+            try{finishOk(parseBatchJson(res.text),entry.provider,model);}
+            catch(e){lastErr={type:'parse'};mIdx++;tryModel();}
+            return;
+          }
+          if(res.status===401||res.status===403){lastErr={type:'auth'};keyBad=true;tryModel();return;}
+          if(res.status===429)lastErr={type:'quota'};else lastErr={type:'http',status:res.status};
+          mIdx++;tryModel();
+        }).catch(function(){lastErr={type:'network'};mIdx++;tryModel();});
+      }
+      tryModel();
+    }
+    tryKey();
+  }
+  tryProvider();
+}
+function createBatchQueue(posts,spec,provider,model){
+  posts=posts.slice(0,spec.count);
+  var accounts=spec.accounts;
+  var pool=batchLinkPool();
+  var gap=D.settings.staggerMin;
+  var total=batchPlannedTotal(posts.length,accounts.length);
+  var now=Date.now(),made=0,skipped=0,created=[];
+  for(var i=0;i<total;i++){
+    var post=posts[i%posts.length];
+    var cycle=Math.floor(i/posts.length);
+    var acc=accounts[i%accounts.length];
+    var tags=rotateTags(post.hashtags.join(' '),cycle);
+    var link=pool.length?pool[i%pool.length]:'';
+    var txt=fullText(post.caption,link,tags);
+    if(D.queue.some(function(q){return q.account===acc&&q.text===txt&&q.status==='Pending';})){skipped++;continue;}
+    var entry={id:uid(),account:acc,text:txt,at:new Date(now+i*gap*60000).toISOString(),status:'Pending'};
+    D.queue.push(entry);created.push(entry);made++;
+  }
+  if(!made){
+    batchStatus('err','Nothing new added — these exact posts are already queued for the selected accounts. Change the topic a little for fresh captions.');
+    return;
+  }
+  var modeEl=document.getElementById('bLinkMode');
+  var record={id:uid(),at:new Date().toISOString(),topic:spec.topic,count:posts.length,cta:spec.cta,accounts:accounts.slice(),linkMode:modeEl?modeEl.value:'rotate',staggerMin:gap,made:made};
+  D.lastBatch=record;
+  D.batches=[record].concat(D.batches||[]).slice(0,20);
+  posts.slice(0,5).forEach(function(x){pushRecent(x.caption);});
+  D.lastPost={caption:posts[0].caption,link:pool.length?pool[0]:'',tags:posts[0].hashtags.join(' ')};
+  log('One-Tap Batch → '+made+' posts queued for '+accounts.length+' accounts (topic: '+spec.topic.slice(0,40)+')');
+  save();render();
+  batchStatus('ok','Done — '+posts.length+' AI captions ('+(provider==='groq'?'Groq':'Gemini')+' · '+model+') became '+made+' queued posts across '+accounts.length+' account'+(accounts.length===1?'':'s')+(pool.length?', links rotating':'')+(skipped?', '+skipped+' duplicate'+(skipped===1?'':'s')+' skipped':'')+'. Read them below, then tap Start Fast Mode.');
+  var doneBar=document.getElementById('bDone'),doneTxt=document.getElementById('bDoneText');
+  if(doneTxt)doneTxt.textContent='Batch queue ready ✓ '+made+' posts · '+accounts.length+' accounts';
+  if(doneBar){doneBar.classList.add('show');doneBar.scrollIntoView({behavior:'smooth',block:'center'});}
+  var resEl=document.getElementById('bResult');
+  if(resEl){
+    var show=created.slice(0,12);
+    resEl.innerHTML='<label style="margin-top:14px">Queued posts — preview</label>'+show.map(function(q){
+      return '<div class="batch-result-item"><b>'+esc(q.account)+'</b> · '+esc(fmtT(q.at))+'<div style="white-space:pre-wrap">'+esc(q.text)+'</div></div>';
+    }).join('')+(created.length>show.length?'<p class="small" style="margin-top:8px">+ '+(created.length-show.length)+' more in the Queue.</p>':'');
+  }
+  toast(made+' posts queued — tap Start Fast Mode');
+}
+function localDateStr(d){return d.toLocaleDateString('en-CA');}
+function repeatYesterdayBatch(){
+  if(batchState.loading)return;
+  var y=new Date();y.setDate(y.getDate()-1);
+  var yStr=localDateStr(y);
+  var rec=(D.batches||[]).filter(function(b){return b.at&&localDateStr(new Date(b.at))===yStr;})[0]
+        ||D.lastBatch||(D.batches&&D.batches[0]);
+  if(!rec){
+    batchStatus('err','No previous batch yet — create your first One-Tap Batch above, and from tomorrow this button repeats it with new captions in one tap.');
+    return;
+  }
+  var accounts=(rec.accounts||[]).filter(function(h){
+    return D.accounts.some(function(a){return a.handle===h;});
+  });
+  if(!accounts.length){
+    batchStatus('err','The accounts from that batch are no longer in your Account Hub — select accounts above and run a fresh batch.');
+    return;
+  }
+  var isYesterday=rec.at&&localDateStr(new Date(rec.at))===yStr;
+  /* Restore the exact setup into the card, then run with NEW AI captions */
+  var topicEl=document.getElementById('bTopic');if(topicEl)topicEl.value=rec.topic||'';
+  setBatchCount(rec.count||10);
+  var ctaEl=document.getElementById('bCta');
+  if(ctaEl&&typeof rec.cta==='string')ctaEl.value=rec.cta;
+  var modeEl=document.getElementById('bLinkMode');
+  if(modeEl&&rec.linkMode)modeEl.value=rec.linkMode;
+  if(typeof rec.staggerMin==='number'){D.settings.staggerMin=rec.staggerMin;syncStaggerChips();}
+  ensureBatchSel();
+  D.accounts.forEach(function(a){batchSel[a.handle]=accounts.indexOf(a.handle)>=0;});
+  renderBatch();
+  batchStatus('busy',(isYesterday?'Repeating yesterday’s batch':'No batch from yesterday — repeating your last batch ('+fmtT(rec.at)+')')+': “'+rec.topic+'” with brand-new AI captions…');
+  startOneTapBatch({topic:rec.topic,count:rec.count||10,cta:rec.cta||'',accounts:accounts});
+}
+
 
 /* QUEUE */
 function openX(id){var q=D.queue.find(function(x){return x.id===id;});if(!q){toast('This entry is gone — refresh the queue');return;}if(!openCompose(q.text))toast('Popup blocked — use Copy, then paste on X');}
@@ -1391,7 +1803,7 @@ function toggleKeyVis(){
 }
 
 /* FAST MANUAL MODE — grouped by account, with a switch reminder between accounts */
-var fastState={active:false,groups:[],gi:0,idx:0,posted:0,skipped:0,total:0,needSwitch:true};
+var fastState={active:false,groups:[],gi:0,idx:0,posted:0,skipped:0,total:0,needSwitch:true,startedAt:0,timerId:null};
 function startFastMode(){
   var pend=D.queue.filter(function(q){return q.status==='Pending';}).sort(function(a,b){return a.at<b.at?-1:1;});
   if(!pend.length){toast('No pending posts — write a post in Step 2 first');go('queue');return;}
@@ -1401,12 +1813,71 @@ function startFastMode(){
   pend.forEach(function(q){if(!map[q.account]){map[q.account]=[];order.push(q.account);}map[q.account].push(q.id);});
   var firstAcc=order[0];
   var skipFirstSwitch=(firstAcc===D.settings.lastSwitched);
-  fastState={active:true,groups:order.map(function(a){return{account:a,ids:map[a]};}),gi:0,idx:0,posted:0,skipped:0,total:pend.length,needSwitch:!skipFirstSwitch};
+  fastState={active:true,groups:order.map(function(a){return{account:a,ids:map[a]};}),gi:0,idx:0,posted:0,skipped:0,total:pend.length,needSwitch:!skipFirstSwitch,startedAt:Date.now(),timerId:null};
   if(skipFirstSwitch)setTimeout(function(){toast('Already on '+firstAcc+' — switch screen skipped');},60);
   ov.style.display='block';ov.scrollTop=0;
   document.body.style.overflow='hidden';
   window.scrollTo(0,0);
   showFast();
+  startFastTimer();
+}
+/* Session timer + posts-per-minute pace + ETA */
+function fmtElapsed(ms){
+  var sec=Math.max(0,Math.floor(ms/1000));
+  var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),ss=sec%60;
+  function pad(n){return (n<10?'0':'')+n;}
+  return h?(h+':'+pad(m)+':'+pad(ss)):(pad(m)+':'+pad(ss));
+}
+function fastPace(){
+  var elapsedMs=fastState.startedAt?(Date.now()-fastState.startedAt):0;
+  var mins=elapsedMs/60000;
+  var ppm=(fastState.posted>0&&mins>0)?(fastState.posted/mins):0;
+  var remaining=Math.max(0,fastState.total-fastState.posted-fastState.skipped);
+  var etaMin=ppm>0?(remaining/ppm):0;
+  return{elapsedMs:elapsedMs,ppm:ppm,remaining:remaining,etaMin:etaMin};
+}
+function updateFastTimer(){
+  if(!fastState.active)return;
+  var pace=fastPace();
+  var ppmTxt=(fastState.posted&&pace.elapsedMs>=1000)?(pace.ppm>=10?Math.round(pace.ppm):pace.ppm.toFixed(1))+' posts/min':'— posts/min';
+  var etaTxt='';
+  if(pace.remaining>0&&pace.ppm>0){
+    etaTxt=pace.etaMin<1?'ETA <1 min':'ETA ~'+Math.ceil(pace.etaMin)+' min';
+  }else if(pace.remaining>0){
+    etaTxt=pace.remaining+' left';
+  }
+  var html='<span class="tpill">⏱ '+fmtElapsed(pace.elapsedMs)+'</span>'+
+    '<span class="tpill">⚡ '+ppmTxt+'</span>'+
+    '<span class="tpill">✓ '+fastState.posted+' posted</span>'+
+    (etaTxt?'<span class="tpill">'+etaTxt+'</span>':'');
+  ['fastTimer','fastTimerSwitch'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.innerHTML=html;
+  });
+}
+function startFastTimer(){
+  stopFastTimer();
+  updateFastTimer();
+  fastState.timerId=setInterval(updateFastTimer,1000);
+}
+function stopFastTimer(){
+  if(fastState.timerId){clearInterval(fastState.timerId);fastState.timerId=null;}
+}
+/* Next pending post after the current one, across account groups */
+function fastNext(){
+  for(var gi=fastState.gi;gi<fastState.groups.length;gi++){
+    var g=fastState.groups[gi];
+    var start=(gi===fastState.gi)?fastState.idx+1:0;
+    for(var i=start;i<g.ids.length;i++){
+      var q=D.queue.find(function(x){return x.id===g.ids[i];});
+      if(q&&q.status==='Pending')return q;
+    }
+  }
+  return null;
+}
+function snippet(t,n){
+  t=String(t||'');
+  return t.length>n?t.slice(0,n).trim()+'…':t;
 }
 function fastGroup(){return fastState.groups[fastState.gi]||null;}
 function fastCurrent(){
@@ -1430,7 +1901,11 @@ function showFast(){
   sw.style.display='none';mn.style.display='none';cp.style.display='none';
   if(!q){
     cp.style.display='block';
-    document.getElementById('fastCompleteText').textContent='You posted '+fastState.posted+' in this session'+(fastState.skipped?' · '+fastState.skipped+' skipped (still Pending)':'')+'.';
+    var pace=fastPace();
+    stopFastTimer();
+    document.getElementById('fastCompleteText').textContent='You posted '+fastState.posted+' in '+fmtElapsed(pace.elapsedMs)+
+      ((fastState.posted&&pace.elapsedMs>=1000)?' ('+(pace.ppm>=10?Math.round(pace.ppm):pace.ppm.toFixed(1))+' posts/min)':'')+
+      (fastState.skipped?' · '+fastState.skipped+' skipped (still Pending)':'')+'.';
     return;
   }
   var g=fastGroup();
@@ -1440,6 +1915,9 @@ function showFast(){
     document.getElementById('fastSwitchHandle2').textContent=g.account;
     var remaining=g.ids.filter(function(id){var x=D.queue.find(function(y){return y.id===id;});return x&&x.status==='Pending';}).length;
     document.getElementById('fastSwitchMeta').textContent='Account '+(fastState.gi+1)+' of '+fastState.groups.length+' · '+remaining+' post'+(remaining===1?'':'s')+' for this account';
+    var sp=document.getElementById('fastSwitchPreview'),spt=document.getElementById('fastSwitchPreviewText');
+    if(sp&&spt){sp.style.display='block';spt.textContent=snippet(q.text,220);}
+    updateFastTimer();
     document.getElementById('fastOverlay').scrollTop=0;
     return;
   }
@@ -1450,6 +1928,20 @@ function showFast(){
   document.getElementById('fastAccount').textContent=q.account;
   document.getElementById('fastMeta').textContent='Scheduled: '+fmtT(q.at)+'  ·  '+(fastState.total-doneCount-1)+' remaining after this one';
   document.getElementById('fastText').textContent=q.text;
+  var nxt=fastNext();
+  var nb=document.getElementById('fastNextBox'),nl=document.getElementById('fastNextLabel'),nt=document.getElementById('fastNextText');
+  if(nb&&nl&&nt){
+    if(nxt){
+      nb.style.display='block';
+      nl.textContent=(nxt.account!==q.account?'Next up · switch to '+nxt.account+' · পরের পোস্ট':'Next up · পরের পোস্ট');
+      nt.textContent=snippet(nxt.text,220);
+    }else{
+      nb.style.display='block';
+      nl.textContent='Last post · শেষ পোস্ট';
+      nt.textContent='Nothing after this one — finish it and you are done.';
+    }
+  }
+  updateFastTimer();
   document.getElementById('fastOverlay').scrollTop=0;
 }
 function confirmSwitched(){if(!fastState.active)return;var g=fastGroup();if(g){D.settings.lastSwitched=g.account;save();}fastState.needSwitch=false;showFast();}
@@ -1489,6 +1981,7 @@ function fastCopy(){
 }
 function exitFastMode(){
   var posted=fastState.posted;
+  stopFastTimer();
   fastState.active=false;
   document.getElementById('fastOverlay').style.display='none';
   document.body.style.overflow='';
@@ -1884,6 +2377,7 @@ function render(){
   if(document.getElementById('p-calendar').classList.contains('on'))renderCalendar();
   if(document.getElementById('p-links').classList.contains('on'))renderDefaults();
   if(document.getElementById('p-onepost').classList.contains('on'))renderRecent();
+  renderBatch();
   document.getElementById('linkList').innerHTML=D.links.length?D.links.map(function(l){
     return '<div class="item"><div class="t">'+esc(l.name)+'</div><div class="m">'+esc(l.url)+'</div>'+(l.note?'<div class="m">'+esc(l.note)+'</div>':'')+
     '<div class="row mt"><button class="btn ghost sm" onclick="copyLink(\''+l.id+'\')">Copy</button><button class="btn danger sm" onclick="delLink(\''+l.id+'\')">Delete</button></div></div>';
